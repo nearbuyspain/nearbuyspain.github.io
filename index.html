@@ -263,8 +263,8 @@
         <!-- Clean Navigation Links -->
         <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-nearbuy-charcoal/80">
           <a href="#ncommerce" class="hover:text-nearbuy-cobalt transition-colors" data-i18n="nav_ncommerce">N-commerce</a>
-          <a href="#community" class="hover:text-nearbuy-cobalt transition-colors" data-i18n="nav_community">Community</a>
           <a href="#how" class="hover:text-nearbuy-cobalt transition-colors" data-i18n="nav_how">How it works</a>
+          <a href="#community" class="hover:text-nearbuy-cobalt transition-colors" data-i18n="nav_community">Community</a>
           <a href="#shops" class="hover:text-nearbuy-cobalt transition-colors" data-i18n="nav_shops">For shops</a>
         </nav>
 
@@ -306,8 +306,8 @@
       <!-- Mobile Dropdown Menu -->
       <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-1.5">
         <a href="#ncommerce" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-nearbuy-charcoal hover:bg-slate-50" data-i18n="nav_ncommerce">N-commerce</a>
-        <a href="#community" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-nearbuy-charcoal hover:bg-slate-50" data-i18n="nav_community">Community</a>
         <a href="#how" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-nearbuy-charcoal hover:bg-slate-50" data-i18n="nav_how">How it works</a>
+        <a href="#community" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-nearbuy-charcoal hover:bg-slate-50" data-i18n="nav_community">Community</a>
         <a href="#shops" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-nearbuy-charcoal hover:bg-slate-50" data-i18n="nav_shops">For shops</a>
       </div>
     </header>
@@ -467,107 +467,70 @@
       </section>
 
       <!-- =====================================================================
-           3. SECTION 1: N-COMMERCE CONCEPT (WHITE)
+           3. SECTION 1: INTRODUCING N-COMMERCE (PURE WHITE #FFFFFF)
            ===================================================================== -->
       <section id="ncommerce" class="bg-white text-nearbuy-charcoal py-16 sm:py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
 
-            <!-- Left Column (6/12): Introducing n-commerce -->
-            <div class="lg:col-span-6 space-y-6">
-              <div>
-                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.1] tracking-tight text-nearbuy-charcoal">
-                  <span data-i18n="mission_title_prefix">Introducing</span>
-                  <span class="text-nearbuy-cobalt"> n-commerce.</span>
-                </h2>
+            <!-- Left Column on Desktop (5/12): Neighborhood Illustration -->
+            <div class="lg:col-span-5 lg:order-1 order-2">
+              <div class="rounded-3xl bg-white border border-[#487FC0]/20 p-3 sm:p-4 shadow-sm overflow-hidden">
+                <div class="relative aspect-[480/452] w-full rounded-2xl overflow-hidden bg-white flex items-center justify-center">
+                  <img
+                    id="neighborhood-img"
+                    src="./barrio.png"
+                    alt="Nearbuy Madrid neighborhood illustration"
+                    onerror="this.classList.add('hidden'); document.getElementById('neighborhood-fallback').classList.remove('hidden');"
+                    class="w-full h-full object-contain"
+                  />
+                  <!-- Clean SVG Fallback if barrio.png is not yet in the same folder -->
+                  <div id="neighborhood-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-slate-50/70">
+                    <svg viewBox="0 0 320 260" class="w-full max-w-[260px] h-auto text-[#487FC0]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="160,30 270,92 160,154 50,92" fill="#DAF8FA" fill-opacity="0.45" />
+                      <path d="M72 104v78l64 36v-78" />
+                      <path d="M136 140l48-27v78l-48 27" />
+                      <path d="M184 113l64-36v78l-64 36" />
+                      <path d="M90 128h18v20H90zM90 160h18v24H90zM204 128h22v22h-22z" fill="#FFFFFF" />
+                      <path d="M148 164l24-14v36l-24 14z" fill="#304EB0" fill-opacity="0.16" />
+                    </svg>
+                    <p class="mt-3 text-[11px] font-semibold text-slate-400" data-i18n="illustration_fallback_note">
+                      Preview fallback · Place barrio.png next to index.html
+                    </p>
+                  </div>
+                </div>
               </div>
+            </div>
 
-              <!-- 3 Pillars: NEAR, NOW, NEIGHBORHOOD -->
+            <!-- Right Column on Desktop (7/12): Introducing n-commerce + 3 Pillars -->
+            <div class="lg:col-span-7 lg:order-2 order-1 space-y-6">
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.12] tracking-tight text-nearbuy-charcoal">
+                <span data-i18n="mission_title_prefix">Introducing</span>
+                <span class="text-nearbuy-cobalt">n-commerce</span>.
+              </h2>
+
               <div class="space-y-3.5 pt-1">
                 <!-- NEAR -->
-                <div class="rounded-2xl bg-nearbuy-mint/55 border border-nearbuy-blue/15 px-5 py-4 sm:px-6 sm:py-4.5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5 transition-colors hover:bg-nearbuy-mint/75">
-                  <span class="sm:w-44 shrink-0 font-display font-extrabold text-base sm:text-lg tracking-wide text-nearbuy-cobalt uppercase">
-                    NEAR
-                  </span>
-                  <p class="text-sm sm:text-base font-medium text-nearbuy-charcoal/90 leading-snug" data-i18n="ncommerce_near_desc">
+                <div class="rounded-2xl bg-nearbuy-mint/55 border border-nearbuy-cobalt/15 px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-6">
+                  <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-nearbuy-cobalt sm:w-40 shrink-0">NEAR</span>
+                  <p class="text-sm sm:text-base text-nearbuy-charcoal/90 leading-relaxed" data-i18n="ncommerce_near_desc">
                     Buy what you need within walking distance, right around the corner.
                   </p>
                 </div>
 
                 <!-- NOW -->
-                <div class="rounded-2xl bg-nearbuy-mint/55 border border-nearbuy-blue/15 px-5 py-4 sm:px-6 sm:py-4.5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5 transition-colors hover:bg-nearbuy-mint/75">
-                  <span class="sm:w-44 shrink-0 font-display font-extrabold text-base sm:text-lg tracking-wide text-nearbuy-cobalt uppercase">
-                    NOW
-                  </span>
-                  <p class="text-sm sm:text-base font-medium text-nearbuy-charcoal/90 leading-snug" data-i18n="ncommerce_now_desc">
+                <div class="rounded-2xl bg-nearbuy-mint/55 border border-nearbuy-cobalt/15 px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-6">
+                  <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-nearbuy-cobalt sm:w-40 shrink-0">NOW</span>
+                  <p class="text-sm sm:text-base text-nearbuy-charcoal/90 leading-relaxed" data-i18n="ncommerce_now_desc">
                     Live stock confirmed by the shop owner, with no waiting for deliveries.
                   </p>
                 </div>
 
                 <!-- NEIGHBORHOOD -->
-                <div class="rounded-2xl bg-nearbuy-mint/55 border border-nearbuy-blue/15 px-5 py-4 sm:px-6 sm:py-4.5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5 transition-colors hover:bg-nearbuy-mint/75">
-                  <span class="sm:w-44 shrink-0 font-display font-extrabold text-base sm:text-lg tracking-wide text-nearbuy-cobalt uppercase">
-                    NEIGHBORHOOD
-                  </span>
-                  <p class="text-sm sm:text-base font-medium text-nearbuy-charcoal/90 leading-snug" data-i18n="ncommerce_neighbour_desc">
+                <div class="rounded-2xl bg-nearbuy-mint/55 border border-nearbuy-cobalt/15 px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-6">
+                  <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-nearbuy-cobalt sm:w-40 shrink-0">NEIGHBORHOOD</span>
+                  <p class="text-sm sm:text-base text-nearbuy-charcoal/90 leading-relaxed" data-i18n="ncommerce_neighbour_desc">
                     Independent shops keep 52% of revenue in the community, compared to 14% at big retail chains.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Column (6/12): Cropped HD Brandboard Neighborhood Illustration -->
-            <div class="lg:col-span-6">
-              <div class="relative rounded-2xl border border-[#487FC0]/20 shadow-lg overflow-hidden bg-white aspect-[480/452]">
-                <!-- High-Resolution Cropped Brandboard Illustration -->
-                <img
-                  id="neighborhood-img"
-                  src="./barrio.png"
-                  alt="Nearbuy isometric neighborhood illustration"
-                  class="w-full h-full object-cover block"
-                  onerror="this.classList.add('hidden'); const fb = document.getElementById('neighborhood-svg-fallback'); if (fb) fb.classList.remove('hidden');"
-                />
-
-                <!-- Graceful Inline SVG Fallback (shown only in local preview before barrio.png is uploaded) -->
-                <div id="neighborhood-svg-fallback" class="hidden w-full h-full bg-[#F8FBFF] flex flex-col justify-between p-4 sm:p-5">
-                  <div class="flex-1 flex items-center justify-center pt-6">
-                    <svg
-                      viewBox="0 0 640 480"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      class="w-full h-auto block"
-                      role="img"
-                      aria-label="Fallback isometric illustration of a Madrid neighborhood street"
-                    >
-                      <polygon points="320,446 42,296 320,146 598,296" fill="#DAF8FA" opacity="0.55" />
-                      <polygon points="154,356 42,296 290,162 402,222" fill="#FFFFFF" stroke="#487FC0" stroke-width="1.6" stroke-linejoin="round" />
-                      <polygon points="320,446 218,391 466,257 568,312" fill="#FFFFFF" stroke="#487FC0" stroke-width="1.6" stroke-linejoin="round" />
-                      <g stroke="#304EB0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-                        <polygon points="228,46 312,92 228,138 144,92" fill="#DAF8FA" />
-                        <polygon points="144,92 228,138 228,286 144,240" fill="#FFFFFF" />
-                        <polygon points="228,138 312,92 312,240 228,286" fill="#F2F7FD" />
-                        <polygon points="232,238 308,197 318,210 242,251" fill="#304EB0" />
-                      </g>
-                      <g stroke="#304EB0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-                        <polygon points="436,104 532,156 446,204 350,152" fill="#FFFFFF" />
-                        <polygon points="350,152 446,204 446,324 350,272" fill="#FFFFFF" />
-                        <polygon points="446,204 532,156 532,276 446,324" fill="#F2F7FD" />
-                        <polygon points="348,236 442,287 432,300 338,249" fill="#487FC0" />
-                      </g>
-                      <g stroke="#304EB0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-                        <polygon points="136,246 226,295 154,335 64,286" fill="#DAF8FA" />
-                        <polygon points="64,286 154,335 154,412 64,363" fill="#FFFFFF" />
-                        <polygon points="154,335 226,295 226,372 154,412" fill="#F2F7FD" />
-                        <polygon points="158,342 224,305 234,318 168,355" fill="#304EB0" />
-                      </g>
-                      <g transform="translate(388, 126)">
-                        <path d="M18 0C8.06 0 0 8.06 0 18C0 30.5 18 44 18 44C18 44 36 30.5 36 18C36 8.06 27.94 0 18 0Z" fill="#304EB0" />
-                        <circle cx="18" cy="17" r="7" fill="#DAF8FA" />
-                      </g>
-                    </svg>
-                  </div>
-                  <p class="text-[11px] text-slate-400 text-center font-medium pt-2" data-i18n="illustration_fallback_note">
-                    Preview fallback · Place barrio.png next to index.html
                   </p>
                 </div>
               </div>
@@ -578,9 +541,65 @@
       </section>
 
       <!-- =====================================================================
-           4. SECTION 2 — COMMUNITY & SENSE OF BELONGING (COBALT BLUE #304EB0)
+           4. SECTION 2: HOW IT WORKS + VIDEO (COBALT BLUE #304EB0)
            ===================================================================== -->
-      <section id="community" class="bg-nearbuy-cobalt text-white py-16 sm:py-24">
+      <section id="how" class="bg-nearbuy-cobalt text-white py-16 sm:py-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <!-- Centered Editorial Header -->
+          <div class="text-center max-w-2xl mx-auto space-y-3 mb-10 sm:mb-12">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-nearbuy-mint text-nearbuy-cobalt text-xs font-extrabold tracking-wider uppercase" data-i18n="how_eyebrow">
+              HOW IT WORKS
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.12] tracking-tight text-white" data-i18n="how_title">
+              See Nearbuy in 40 seconds.
+            </h2>
+            <p class="text-base sm:text-lg text-white/85 leading-relaxed" data-i18n="how_subtitle">
+              Lucía's charger just broke at 19:00. Watch how she finds one around the corner, reserves it in one tap, and picks it up in 5 minutes.
+            </p>
+          </div>
+
+          <!-- Centered Video Frame -->
+          <div class="max-w-4xl mx-auto">
+            <div class="rounded-3xl bg-white p-2 sm:p-3 shadow-phone border border-white/25 overflow-hidden">
+              <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-[#F4F8FC] flex items-center justify-center">
+                <video
+                  id="nearbuy-demo-video"
+                  class="w-full h-full object-cover rounded-2xl"
+                  controls
+                  playsinline
+                  preload="metadata"
+                >
+                  <source
+                    src="./nearbuy.mp4"
+                    type="video/mp4"
+                    onerror="document.getElementById('nearbuy-demo-video').classList.add('hidden'); document.getElementById('video-fallback').classList.remove('hidden');"
+                  />
+                </video>
+
+                <!-- Clean Fallback if nearbuy.mp4 is not yet in the same folder -->
+                <div id="video-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#F4F8FC]">
+                  <div class="w-16 h-16 rounded-full bg-nearbuy-cobalt/10 text-nearbuy-cobalt flex items-center justify-center mb-3">
+                    <svg class="w-8 h-8 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                  <p class="font-display font-bold text-base text-nearbuy-charcoal">nearbuy.mp4</p>
+                  <p class="mt-1 text-xs font-medium text-slate-500" data-i18n="video_fallback_note">
+                    Preview fallback · Place nearbuy.mp4 next to index.html
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           5. SECTION 3: COMMUNITY & SENSE OF BELONGING (PURE WHITE #FFFFFF)
+           ===================================================================== -->
+      <section id="community" class="bg-white text-nearbuy-charcoal py-16 sm:py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <!-- Header -->
@@ -588,10 +607,10 @@
             <span class="inline-block px-3.5 py-1 rounded-full bg-nearbuy-mint text-nearbuy-cobalt text-xs font-extrabold tracking-wider uppercase" data-i18n="comm_eyebrow">
               COMMUNITY &amp; BELONGING
             </span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-[1.12] tracking-tight text-white" data-i18n="comm_title">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-[1.12] tracking-tight text-nearbuy-charcoal" data-i18n="comm_title">
               A neighborhood isn't just where you live. It's who opens the door for you.
             </h2>
-            <p class="text-base sm:text-lg text-white/85 leading-relaxed" data-i18n="comm_subtitle">
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed" data-i18n="comm_subtitle">
               Behind every item on Nearbuy is a family business, a craft, and decades of street life worth protecting.
             </p>
           </div>
@@ -599,60 +618,60 @@
           <!-- 3 Clean Editorial Community Cards -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- Card 1 -->
-            <article class="bg-white/10 border border-white/20 rounded-2xl p-7 flex flex-col justify-between space-y-6">
+            <article class="bg-slate-50 border border-slate-200 rounded-2xl p-7 flex flex-col justify-between space-y-6">
               <div class="space-y-4">
-                <span class="inline-block px-3 py-1 rounded-full bg-nearbuy-mint/15 border border-nearbuy-mint/30 text-nearbuy-mint text-xs font-bold" data-i18n="comm_c1_badge">
+                <span class="inline-block px-3 py-1 rounded-full bg-nearbuy-mint text-nearbuy-cobalt text-xs font-bold" data-i18n="comm_c1_badge">
                   30+ years on the street
                 </span>
-                <p class="text-sm sm:text-base text-white/95 leading-relaxed" data-i18n="comm_c1_quote">
+                <p class="text-sm sm:text-base text-nearbuy-charcoal/90 leading-relaxed" data-i18n="comm_c1_quote">
                   "People walk past our window every day thinking they have to order online. When a neighbor discovers we had it right here all along, that conversation changes everything."
                 </p>
               </div>
-              <p class="text-xs font-semibold text-white/70 pt-4 border-t border-white/15" data-i18n="comm_c1_tag">
+              <p class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-200" data-i18n="comm_c1_tag">
                 Independent toy &amp; gift shops · Argüelles &amp; Tetuán
               </p>
             </article>
 
             <!-- Card 2 -->
-            <article class="bg-white/10 border border-white/20 rounded-2xl p-7 flex flex-col justify-between space-y-6">
+            <article class="bg-slate-50 border border-slate-200 rounded-2xl p-7 flex flex-col justify-between space-y-6">
               <div class="space-y-4">
-                <span class="inline-block px-3 py-1 rounded-full bg-nearbuy-mint/15 border border-nearbuy-mint/30 text-nearbuy-mint text-xs font-bold" data-i18n="comm_c2_badge">
+                <span class="inline-block px-3 py-1 rounded-full bg-nearbuy-mint text-nearbuy-cobalt text-xs font-bold" data-i18n="comm_c2_badge">
                   Personal advice, zero shipping
                 </span>
-                <p class="text-sm sm:text-base text-white/95 leading-relaxed" data-i18n="comm_c2_quote">
+                <p class="text-sm sm:text-base text-nearbuy-charcoal/90 leading-relaxed" data-i18n="comm_c2_quote">
                   "An algorithm can't recommend the right dress for your sister's wedding or remember what your kids liked last winter. We aren't warehouses, we are your neighbors."
                 </p>
               </div>
-              <p class="text-xs font-semibold text-white/70 pt-4 border-t border-white/15" data-i18n="comm_c2_tag">
+              <p class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-200" data-i18n="comm_c2_tag">
                 Local fashion &amp; specialty boutiques · Salamanca
               </p>
             </article>
 
             <!-- Card 3 -->
-            <article class="bg-white/10 border border-white/20 rounded-2xl p-7 flex flex-col justify-between space-y-6">
+            <article class="bg-slate-50 border border-slate-200 rounded-2xl p-7 flex flex-col justify-between space-y-6">
               <div class="space-y-4">
-                <span class="inline-block px-3 py-1 rounded-full bg-nearbuy-mint/15 border border-nearbuy-mint/30 text-nearbuy-mint text-xs font-bold" data-i18n="comm_c3_badge">
+                <span class="inline-block px-3 py-1 rounded-full bg-nearbuy-mint text-nearbuy-cobalt text-xs font-bold" data-i18n="comm_c3_badge">
                   100% local impact
                 </span>
-                <p class="text-sm sm:text-base text-white/95 leading-relaxed" data-i18n="comm_c3_quote">
+                <p class="text-sm sm:text-base text-nearbuy-charcoal/90 leading-relaxed" data-i18n="comm_c3_quote">
                   "When every high street has the same five global chains, a city stops feeling like yours. Buying five minutes from home keeps the lights on in your own block."
                 </p>
               </div>
-              <p class="text-xs font-semibold text-white/70 pt-4 border-t border-white/15" data-i18n="comm_c3_tag">
+              <p class="text-xs font-semibold text-slate-500 pt-4 border-t border-slate-200" data-i18n="comm_c3_tag">
                 Florists, bookshops &amp; neighborhood staples
               </p>
             </article>
           </div>
 
           <!-- Clean Bottom Community Strip -->
-          <div class="border-t border-white/20 pt-8 mt-10 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p class="font-display font-bold text-lg sm:text-xl text-white text-center sm:text-left" data-i18n="comm_strip_text">
+          <div class="border-t border-slate-200 pt-8 mt-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="font-display font-bold text-lg sm:text-xl text-nearbuy-charcoal text-center sm:text-left" data-i18n="comm_strip_text">
               Ready to rediscover what's five minutes from your door?
             </p>
             <button
               type="button"
               onclick="openFullscreenChat()"
-              class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white hover:bg-nearbuy-mint text-nearbuy-cobalt font-bold text-sm sm:text-base transition-colors cursor-pointer shadow-sm shrink-0"
+              class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-nearbuy-cobalt hover:bg-nearbuy-cobaltDark text-white font-bold text-sm sm:text-base transition-colors cursor-pointer shadow-sm shrink-0"
               data-i18n="hero_cta_primary"
             >
               Try the AI assistant
@@ -663,136 +682,30 @@
       </section>
 
       <!-- =====================================================================
-           5. SECTION 3 — HOW IT WORKS (PURE WHITE #FFFFFF)
+           6. SECTION 4: FOR LOCAL SHOPS (PURE WHITE #FFFFFF)
            ===================================================================== -->
-      <section id="how" class="bg-white text-nearbuy-charcoal py-16 sm:py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          <div class="max-w-2xl space-y-3 mb-12">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-nearbuy-mint text-nearbuy-cobalt text-xs font-extrabold tracking-wider uppercase" data-i18n="how_eyebrow">
-              HOW IT WORKS
-            </span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-nearbuy-charcoal" data-i18n="how_title">
-              From chat to your local counter in minutes.
-            </h2>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Step 01 -->
-            <div class="rounded-3xl border border-slate-200 bg-white p-7 flex flex-col justify-between space-y-5 shadow-sm">
-              <span class="inline-flex w-11 h-11 rounded-2xl bg-nearbuy-cobalt text-white font-display font-extrabold text-base items-center justify-center">01</span>
-              <div class="space-y-2">
-                <h3 class="font-display font-bold text-xl text-nearbuy-charcoal" data-i18n="step_1_title">Ask like you'd ask a neighbor</h3>
-                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step_1_desc">
-                  Type what you need and the Madrid area you're in. No endless filters.
-                </p>
-              </div>
+      <section id="shops" class="bg-white border-t border-slate-200 text-nearbuy-charcoal py-16 sm:py-24">
             </div>
 
-            <!-- Step 02 -->
-            <div class="rounded-3xl border border-slate-200 bg-white p-7 flex flex-col justify-between space-y-5 shadow-sm">
-              <span class="inline-flex w-11 h-11 rounded-2xl bg-nearbuy-cobalt text-white font-display font-extrabold text-base items-center justify-center">02</span>
-              <div class="space-y-2">
-                <h3 class="font-display font-bold text-xl text-nearbuy-charcoal" data-i18n="step_2_title">See real in-store stock</h3>
-                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step_2_desc">
-                  Live prices, photos, opening hours, and the story of the independent shop that has it today.
-                </p>
-              </div>
-            </div>
-
-            <!-- Step 03 -->
-            <div class="rounded-3xl border border-slate-200 bg-white p-7 flex flex-col justify-between space-y-5 shadow-sm">
-              <span class="inline-flex w-11 h-11 rounded-2xl bg-nearbuy-cobalt text-white font-display font-extrabold text-base items-center justify-center">03</span>
-              <div class="space-y-2">
-                <h3 class="font-display font-bold text-xl text-nearbuy-charcoal" data-i18n="step_3_title">Walk in &amp; keep your street alive</h3>
-                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step_3_desc">
-                  Pick it up in minutes, skip the cardboard box, and support a real local business.
-                </p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           6. SECTION 4 — JOIN THE NEIGHBORHOOD NETWORK / FOR LOCAL SHOPS (COBALT)
-           ===================================================================== -->
-      <section id="shops" class="bg-nearbuy-cobalt text-white py-16 sm:py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-
-          <!-- Header -->
-          <div class="max-w-2xl space-y-3">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-nearbuy-mint text-nearbuy-cobalt text-xs font-extrabold tracking-wider uppercase" data-i18n="shops_eyebrow">
-              FOR LOCAL SHOPS
-            </span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white" data-i18n="shops_title">
-              Built for solo shopkeepers, not tech teams.
-            </h2>
-            <p class="text-base text-white/85 leading-relaxed" data-i18n="shops_desc">
-              Keep your focus on the counter. Nearbuy connects directly to your existing POS system so neighbors searching online find your shelves automatically.
-            </p>
-          </div>
-
-          <!-- Clean 4-Step Visual POS Sync Flow -->
-          <div class="rounded-3xl bg-white/10 border border-white/20 p-5 sm:p-6">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-              <div class="rounded-2xl bg-white/10 border border-white/15 p-4 flex items-center gap-3">
-                <span class="w-8 h-8 rounded-full bg-nearbuy-mint text-nearbuy-cobalt font-display font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
-                <span class="font-bold text-sm text-white" data-i18n="tpv_1">Your current POS</span>
-              </div>
-              <div class="rounded-2xl bg-white/10 border border-white/15 p-4 flex items-center gap-3">
-                <span class="w-8 h-8 rounded-full bg-nearbuy-mint text-nearbuy-cobalt font-display font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
-                <span class="font-bold text-sm text-white" data-i18n="tpv_2">Automated inventory export</span>
-              </div>
-              <div class="rounded-2xl bg-white/10 border border-white/15 p-4 flex items-center gap-3">
-                <span class="w-8 h-8 rounded-full bg-nearbuy-mint text-nearbuy-cobalt font-display font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
-                <span class="font-bold text-sm text-white" data-i18n="tpv_3">Visible in Nearbuy AI</span>
-              </div>
-              <div class="rounded-2xl bg-white text-nearbuy-cobalt p-4 flex items-center gap-3">
-                <span class="w-8 h-8 rounded-full bg-nearbuy-cobalt text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0">4</span>
-                <span class="font-bold text-sm" data-i18n="tpv_4">Neighbors at your door</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Strictly Symmetric 3-Column Feature Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="rounded-2xl bg-white/10 border border-white/20 p-7 flex flex-col justify-between space-y-3">
+            <div class="rounded-2xl bg-white border border-slate-200 p-7 flex flex-col justify-between space-y-3 shadow-sm">
               <div class="w-10 h-10 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt flex items-center justify-center font-extrabold">✓</div>
-              <h3 class="font-display font-bold text-lg text-white" data-i18n="shop_feat_1_title">Automated POS sync</h3>
-              <p class="text-sm text-white/80 leading-relaxed" data-i18n="shop_feat_1_desc">
-                Automatic export of the digital inventory already in your POS/TPV. Zero manual uploads.
-              </p>
-            </div>
-
-            <div class="rounded-2xl bg-white/10 border border-white/20 p-7 flex flex-col justify-between space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt flex items-center justify-center font-extrabold">✓</div>
-              <h3 class="font-display font-bold text-lg text-white" data-i18n="shop_feat_2_title">5-minute onboarding</h3>
-              <p class="text-sm text-white/80 leading-relaxed" data-i18n="shop_feat_2_desc">
-                No website needed, no marketing department required. Built for shops with 1 to 5 people.
-              </p>
-            </div>
-
-            <div class="rounded-2xl bg-white/10 border border-white/20 p-7 flex flex-col justify-between space-y-3">
-              <div class="w-10 h-10 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt flex items-center justify-center font-extrabold">✓</div>
-              <h3 class="font-display font-bold text-lg text-white" data-i18n="shop_feat_3_title">Neighbors at your door</h3>
-              <p class="text-sm text-white/80 leading-relaxed" data-i18n="shop_feat_3_desc">
+              <h3 class="font-display font-bold text-lg text-nearbuy-charcoal" data-i18n="shop_feat_3_title">Neighbors at your door</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="shop_feat_3_desc">
                 High-intent local buyers who live or work minutes away walk straight into your shop.
               </p>
             </div>
           </div>
 
           <!-- Bottom CTA Bar -->
-          <div class="border-t border-white/20 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="border-t border-slate-200 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <p class="font-display font-bold text-lg text-white" data-i18n="shops_bar_title">Own an independent shop in Argüelles, Salamanca or Tetuán?</p>
-              <p class="text-sm text-white/75" data-i18n="shops_bar_sub">Join the growing community of Madrid shopkeepers putting their shelves on the map.</p>
+              <p class="font-display font-bold text-lg text-nearbuy-charcoal" data-i18n="shops_bar_title">Own an independent shop in Argüelles, Salamanca or Tetuán?</p>
+              <p class="text-sm text-slate-600" data-i18n="shops_bar_sub">Join the growing community of Madrid shopkeepers putting their shelves on the map.</p>
             </div>
             <a
               id="merchant-portal-cta"
               href="#shops"
-              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-nearbuy-mint text-nearbuy-cobalt font-bold text-sm sm:text-base transition-colors shadow-sm shrink-0"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-nearbuy-cobalt hover:bg-nearbuy-cobaltDark text-white font-bold text-sm sm:text-base transition-colors shadow-sm shrink-0"
               data-i18n="shops_cta"
             >
               Join the neighborhood network →
@@ -1140,13 +1053,9 @@
         comm_c3_tag: "Florists, bookshops & neighborhood staples",
         comm_strip_text: "Ready to rediscover what's five minutes from your door?",
         how_eyebrow: "HOW IT WORKS",
-        how_title: "From chat to your local counter in minutes.",
-        step_1_title: "Ask like you'd ask a neighbor",
-        step_1_desc: "Type what you need and the Madrid area you're in. No endless filters.",
-        step_2_title: "See real in-store stock",
-        step_2_desc: "Live prices, photos, opening hours, and the story of the independent shop that has it today.",
-        step_3_title: "Walk in & keep your street alive",
-        step_3_desc: "Pick it up in minutes, skip the cardboard box, and support a real local business.",
+        how_title: "See Nearbuy in 40 seconds.",
+        how_subtitle: "Lucía's charger just broke at 19:00. Watch how she finds one around the corner, reserves it in one tap, and picks it up in 5 minutes.",
+        video_fallback_note: "Preview fallback · Place nearbuy.mp4 next to index.html",
         shops_eyebrow: "FOR LOCAL SHOPS",
         shops_title: "Built for solo shopkeepers, not tech teams.",
         shops_desc: "Keep your focus on the counter. Nearbuy connects directly to your existing POS system so neighbors searching online find your shelves automatically.",
@@ -1216,13 +1125,9 @@
         comm_c3_tag: "Floristerías, librerías y comercios de toda la vida",
         comm_strip_text: "¿Listo para redescubrir lo que tienes a cinco minutos de casa?",
         how_eyebrow: "CÓMO FUNCIONA",
-        how_title: "Del chat al mostrador de tu barrio en minutos.",
-        step_1_title: "Pregunta como a un vecino",
-        step_1_desc: "Escribe lo que necesitas y el barrio de Madrid en el que estás. Sin filtros interminables.",
-        step_2_title: "Consulta stock real en tienda",
-        step_2_desc: "Precios actuales, fotos reales, horarios y la historia del comercio independiente que lo tiene hoy.",
-        step_3_title: "Pásate y mantén viva tu calle",
-        step_3_desc: "Recógelo en minutos, evita cajas de cartón y apoya a un negocio local de verdad.",
+        how_title: "Descubre Nearbuy en 40 segundos.",
+        how_subtitle: "A Lucía se le acaba de romper el cargador a las 19:00. Mira cómo encuentra uno a la vuelta de la esquina, lo reserva en un toque y lo recoge en 5 minutos.",
+        video_fallback_note: "Vista previa · Coloca nearbuy.mp4 junto a index.html",
         shops_eyebrow: "PARA COMERCIOS LOCALES",
         shops_title: "Hecho para tenderos de a pie, no para equipos técnicos.",
         shops_desc: "Céntrate en tu mostrador. Nearbuy se conecta directamente a tu TPV actual para que los vecinos que buscan desde el móvil encuentren tus estanterías automáticamente.",
