@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nearbuy — Find everything, nearby.</title>
+  <title>Nearbuy | Find everything, nearby.</title>
   <link rel="icon" type="image/png" href="./favicon.png" />
-  <meta name="description" content="Nearbuy (N-commerce) connects Madrid shoppers in Argüelles, Salamanca & Tetuán with real-time stock at independent local stores using AI." />
+  <meta name="description" content="Nearbuy (N-commerce) connects Madrid neighbors in Argüelles, Salamanca & Tetuán with real-time stock at independent local shops using AI." />
 
   <!-- Google Fonts: Bricolage Grotesque (Headings) & DM Sans (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,7 +40,7 @@
   </script>
 
   <style>
-    /* Base Typography & Overflow Safety (using clip to preserve sticky header) */
+    /* Base Typography & Overflow Safety (clip preserves sticky header) */
     html, body {
       font-family: "DM Sans", sans-serif;
       color: #1E1E1E;
@@ -52,7 +52,7 @@
       font-family: "Bricolage Grotesque", sans-serif;
     }
 
-    /* Hide horizontal scrollbar on chip strips */
+    /* Hide horizontal scrollbar on quick-chip strips */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -88,6 +88,8 @@
     #fullscreen-chat {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100dvh;
       z-index: 60;
       background: #F8FAFC;
       display: none;
@@ -116,7 +118,7 @@
       transform: translateY(0);
     }
 
-    /* Legal Modal */
+    /* Legal Modal Transition */
     #legal-modal {
       opacity: 0;
       pointer-events: none;
@@ -155,7 +157,7 @@
             ← Back to Nearbuy
           </button>
 
-          <!-- Brand & Status -->
+          <!-- Brand & Live Neighborhood Status -->
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-9 h-9 rounded-full bg-nearbuy-mint border border-nearbuy-cobalt/15 p-1 flex items-center justify-center shrink-0">
               <img id="fs-header-logo" alt="Nearbuy AI" class="w-full h-full object-contain" />
@@ -205,9 +207,9 @@
         </div>
       </header>
 
-      <!-- Centered Readable Chat Column -->
+      <!-- Centered Readable Chat Stream -->
       <div id="fs-chat-scroll" class="chat-scroll flex-1 overflow-y-auto">
-        <div id="fs-chat-messages" class="max-w-3xl mx-auto w-full px-4 sm:px-6 py-6 space-y-4">
+        <div id="fs-messages" class="max-w-3xl mx-auto w-full px-4 sm:px-6 py-6 space-y-4">
           <!-- Rendered dynamically by JS -->
         </div>
       </div>
@@ -243,37 +245,37 @@
   </section>
 
   <!-- =========================================================================
-       MAIN PAGE WRAPPER (FOR CAMERA POV DIVE-IN ANIMATION)
+       MAIN PAGE WRAPPER (FOR MACOS CAMERA POV DIVE-IN ANIMATION)
        ========================================================================= -->
   <div id="page-wrapper" class="origin-center will-change-transform">
 
     <!-- =======================================================================
-         1. HEADER (PURE WHITE #FFFFFF, STICKY)
+         1. HEADER (PURE WHITE #FFFFFF, STICKY, THIN BOTTOM BORDER)
          ======================================================================= -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-        <!-- Logo & Wordmark -->
+        <!-- Official Mascot + Bold Wordmark -->
         <a href="#" class="inline-flex items-center gap-2.5 shrink-0 group">
           <img id="header-logo-img" alt="Nearbuy Logo" class="w-9 h-9 sm:w-10 sm:h-10 object-contain transition-transform duration-200 group-hover:scale-105" />
           <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-nearbuy-cobalt">Nearbuy</span>
         </a>
 
-        <!-- Desktop Navigation Links -->
+        <!-- Clean Navigation Links -->
         <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-nearbuy-charcoal/80">
-          <a href="#mission" class="hover:text-nearbuy-cobalt transition-colors" data-i18n="nav_mission">N-commerce</a>
-          <a href="#how-it-works" class="hover:text-nearbuy-cobalt transition-colors" data-i18n="nav_how">How it works</a>
-          <a href="#for-shops" class="hover:text-nearbuy-cobalt transition-colors" data-i18n="nav_shops">For shops</a>
+          <a href="#ncommerce" class="hover:text-nearbuy-cobalt transition-colors" data-i18n="nav_ncommerce">N-commerce</a>
+          <a href="#community" class="hover:text-nearbuy-cobalt transition-colors" data-i18n="nav_community">Community</a>
+          <a href="#how" class="hover:text-nearbuy-cobalt transition-colors" data-i18n="nav_how">How it works</a>
+          <a href="#shops" class="hover:text-nearbuy-cobalt transition-colors" data-i18n="nav_shops">For shops</a>
         </nav>
 
-        <!-- Right Controls: Language Pill + CTA + Mobile Menu -->
+        <!-- Right Controls: EN | ES Pill Toggle + Mobile Menu -->
         <div class="flex items-center gap-2.5 sm:gap-3">
-          <!-- EN | ES Toggle -->
           <div class="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 p-0.5 text-xs font-bold" role="group" aria-label="Language switcher">
             <button
               type="button"
               id="lang-en"
               onclick="setLanguage('en')"
-              class="px-2.5 py-1.5 rounded-full bg-nearbuy-cobalt text-white transition-colors cursor-pointer"
+              class="px-3 py-1.5 rounded-full bg-nearbuy-cobalt text-white transition-colors cursor-pointer"
             >
               EN
             </button>
@@ -281,21 +283,11 @@
               type="button"
               id="lang-es"
               onclick="setLanguage('es')"
-              class="px-2.5 py-1.5 rounded-full text-nearbuy-charcoal/70 hover:text-nearbuy-charcoal transition-colors cursor-pointer"
+              class="px-3 py-1.5 rounded-full text-nearbuy-charcoal/70 hover:text-nearbuy-charcoal transition-colors cursor-pointer"
             >
               ES
             </button>
           </div>
-
-          <!-- Primary Cobalt CTA -->
-          <button
-            type="button"
-            onclick="openFullscreenChat()"
-            class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-nearbuy-cobalt hover:bg-nearbuy-cobaltDark text-white text-sm font-bold transition-colors cursor-pointer"
-            data-i18n="nav_cta"
-          >
-            Try the AI
-          </button>
 
           <!-- Mobile Menu Button -->
           <button
@@ -312,18 +304,11 @@
       </div>
 
       <!-- Mobile Dropdown Menu -->
-      <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2">
-        <a href="#mission" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-nearbuy-charcoal hover:bg-slate-50" data-i18n="nav_mission">N-commerce</a>
-        <a href="#how-it-works" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-nearbuy-charcoal hover:bg-slate-50" data-i18n="nav_how">How it works</a>
-        <a href="#for-shops" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-nearbuy-charcoal hover:bg-slate-50" data-i18n="nav_shops">For shops</a>
-        <button
-          type="button"
-          onclick="toggleMobileMenu(); openFullscreenChat();"
-          class="w-full mt-2 px-5 py-3 rounded-full bg-nearbuy-cobalt text-white font-bold text-sm"
-          data-i18n="nav_cta"
-        >
-          Try the AI
-        </button>
+      <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-1.5">
+        <a href="#ncommerce" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-nearbuy-charcoal hover:bg-slate-50" data-i18n="nav_ncommerce">N-commerce</a>
+        <a href="#community" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-nearbuy-charcoal hover:bg-slate-50" data-i18n="nav_community">Community</a>
+        <a href="#how" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-nearbuy-charcoal hover:bg-slate-50" data-i18n="nav_how">How it works</a>
+        <a href="#shops" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl font-medium text-nearbuy-charcoal hover:bg-slate-50" data-i18n="nav_shops">For shops</a>
       </div>
     </header>
 
@@ -337,24 +322,24 @@
 
             <!-- Left Column (7/12): Editorial Copy & CTAs -->
             <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-              <!-- Soft Translucent White/Mint Location Pill -->
+              <!-- Location Pill in Mint / Translucent -->
               <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-nearbuy-mint/35 text-nearbuy-mint text-xs sm:text-sm font-semibold tracking-tight">
                 <span class="w-2 h-2 rounded-full bg-nearbuy-mint shrink-0"></span>
                 <span data-i18n="hero_badge">Madrid: Argüelles, Salamanca &amp; Tetuán</span>
               </div>
 
-              <!-- Balanced Two-Line Hero Headline -->
+              <!-- Exact 2-Line Hero Headline -->
               <h1 class="font-display font-extrabold text-4xl sm:text-5xl xl:text-[3.35rem] leading-[1.08] tracking-tight">
-                <span class="block text-white xl:whitespace-nowrap" data-i18n="hero_title_1">The speed of e-commerce.</span>
-                <span class="block text-nearbuy-mint mt-2 xl:whitespace-nowrap" data-i18n="hero_title_2">The soul of your neighborhood.</span>
+                <span class="block text-white xl:whitespace-nowrap text-balance" data-i18n="hero_title_1">The speed of e-commerce.</span>
+                <span class="block text-[#DAF8FA] mt-2 xl:whitespace-nowrap text-balance" data-i18n="hero_title_2">The soul of your neighborhood.</span>
               </h1>
 
-              <!-- Concise Subtitle -->
+              <!-- Warm, Belonging-Focused Subtitle -->
               <p class="text-base sm:text-lg text-white/85 max-w-xl mx-auto lg:mx-0 leading-relaxed" data-i18n="hero_subtitle">
-                Nearbuy's AI checks real-time stock at independent Madrid shops so you find exactly what you need minutes from home—ready to pick up today.
+                Find what you need at local independent shops in seconds, and support the people who bring your streets to life.
               </p>
 
-              <!-- Primary CTA & Secondary Link -->
+              <!-- Primary CTA & Community Secondary Link -->
               <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
                 <button
                   type="button"
@@ -366,11 +351,11 @@
                 </button>
 
                 <a
-                  href="#for-shops"
-                  class="inline-flex items-center justify-center px-3 py-2 text-sm sm:text-base font-semibold text-white/90 hover:text-nearbuy-mint transition-colors"
+                  href="#community"
+                  class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-sm sm:text-base font-semibold text-white transition-colors"
                   data-i18n="hero_cta_secondary"
                 >
-                  Do you own a local shop? →
+                  Meet our neighborhood
                 </a>
               </div>
             </div>
@@ -378,10 +363,10 @@
             <!-- Right Column (5/12): Realistic 9:19.5 Smartphone (300x610) -->
             <div class="lg:col-span-5 flex justify-center lg:justify-end">
               <div class="relative flex items-center justify-center w-[300px] h-[610px] max-w-full">
-                <!-- Outer Hardware Chassis with macOS/iOS Hover Elevation -->
+                <!-- Outer Hardware Chassis with Tactile Hover Elevation -->
                 <div
-                  id="phone-shell"
-                  class="relative w-[300px] h-[610px] rounded-[46px] bg-[#14171F] p-[10px] shadow-phone transition-all duration-300 ease-out hover:scale-[1.04] hover:-translate-y-1.5 hover:shadow-[0_32px_70px_rgba(12,24,68,0.45)] border border-white/20 overflow-visible select-none"
+                  id="phone-mockup"
+                  class="relative w-[300px] h-[610px] rounded-[46px] bg-[#14171F] p-[10px] shadow-phone transition-all duration-300 ease-out hover:scale-[1.04] hover:-translate-y-1 hover:shadow-[0_30px_70px_rgba(12,24,68,0.45)] border border-white/20 overflow-visible select-none"
                 >
                   <!-- Left Hardware Buttons (Mute, Vol+, Vol-) -->
                   <span aria-hidden="true" class="absolute -left-[3px] top-[102px] w-[3px] h-[28px] rounded-l bg-[#2B303D]"></span>
@@ -434,19 +419,17 @@
                       </button>
                     </div>
 
-                    <!-- Scrollable Chat Messages Area -->
-                    <div id="chat-messages" class="chat-scroll flex-1 overflow-y-auto px-3.5 py-3.5 space-y-3 bg-[#F8FAFC]">
-                      <!-- Messages rendered dynamically by JS -->
+                    <!-- Scrollable Phone Messages Area (#phone-messages) -->
+                    <div id="phone-messages" class="chat-scroll flex-1 overflow-y-auto px-3.5 py-3.5 space-y-3 bg-[#F8FAFC]">
+                      <!-- Rendered dynamically by JS -->
                     </div>
 
                     <!-- Bottom Quick Chips + Input + Home Indicator -->
                     <div class="bg-white border-t border-slate-200/80 shrink-0">
-                      <!-- Quick Chips -->
                       <div id="quick-chips" class="no-scrollbar px-3 pt-2.5 pb-1.5 flex items-center gap-1.5 overflow-x-auto">
                         <!-- Rendered dynamically by JS -->
                       </div>
 
-                      <!-- Phone Input (Clicking dives into fullscreen chat) -->
                       <form id="chat-form" class="px-3 pb-2 pt-1 flex items-center gap-2">
                         <input
                           id="chat-input"
@@ -469,7 +452,7 @@
                         </button>
                       </form>
 
-                      <!-- Bottom Home Indicator -->
+                      <!-- Home Indicator -->
                       <div class="pb-2 pt-1 flex justify-center">
                         <div class="w-28 h-1 rounded-full bg-slate-300"></div>
                       </div>
@@ -484,107 +467,109 @@
       </section>
 
       <!-- =====================================================================
-           3. MISSION / N-COMMERCE SECTION (PURE WHITE #FFFFFF)
+           3. SECTION 1: N-COMMERCE CONCEPT (WHITE)
            ===================================================================== -->
-      <section id="mission" class="bg-white text-nearbuy-charcoal py-16 sm:py-24">
+      <section id="ncommerce" class="bg-white text-nearbuy-charcoal py-16 sm:py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
 
-          <!-- Section Header -->
-          <div class="max-w-2xl space-y-3 mb-12">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-nearbuy-mint text-nearbuy-cobalt text-xs font-extrabold tracking-wider uppercase" data-i18n="mission_eyebrow">
-              N-COMMERCE · NEARBY COMMERCE
-            </span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-[1.14] tracking-tight text-nearbuy-charcoal" data-i18n="mission_title">
-              Cities shouldn't all look the same.
-            </h2>
-            <p class="text-base text-slate-600 leading-relaxed" data-i18n="mission_desc">
-              Global chains and next-day delivery giants are turning vibrant streets into identical corridors. Nearbuy champions independent, family-run shops—bringing their real shelves online so your neighborhood stays alive.
-            </p>
-          </div>
-
-          <!-- 2-Column Editorial Split -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-
-            <!-- Left Column: Authentic Nearbuy Bags Photo + Compact Comparison Card -->
+            <!-- Left Column (6/12): Introducing n-commerce -->
             <div class="lg:col-span-6 space-y-6">
-              <div class="rounded-3xl overflow-hidden bg-nearbuy-cobalt shadow-md border border-slate-200/70">
-                <img
-                  id="bags-photo-img"
-                  alt="Nearbuy — Find everything, nearby."
-                  class="w-full h-auto object-cover block"
-                />
+              <div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.1] tracking-tight text-nearbuy-charcoal">
+                  <span data-i18n="mission_title_prefix">Introducing</span>
+                  <span class="text-nearbuy-cobalt"> n-commerce.</span>
+                </h2>
               </div>
 
-              <!-- Compact Comparison Card -->
-              <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="rounded-xl bg-white border border-slate-200/90 p-4 space-y-2.5">
-                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400" data-i18n="comp_old_label">Traditional E-commerce</p>
-                  <ul class="space-y-2 text-xs text-slate-600">
-                    <li class="flex items-start gap-2">
-                      <span class="text-slate-400 font-bold">✕</span>
-                      <span data-i18n="comp_old_1">24–48h waits &amp; excess cardboard</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <span class="text-slate-400 font-bold">✕</span>
-                      <span data-i18n="comp_old_2">Drains local street foot traffic</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <span class="text-slate-400 font-bold">✕</span>
-                      <span data-i18n="comp_old_3">No local specialist advice</span>
-                    </li>
-                  </ul>
+              <!-- 3 Pillars: NEAR, NOW, NEIGHBORHOOD -->
+              <div class="space-y-3.5 pt-1">
+                <!-- NEAR -->
+                <div class="rounded-2xl bg-nearbuy-mint/55 border border-nearbuy-blue/15 px-5 py-4 sm:px-6 sm:py-4.5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5 transition-colors hover:bg-nearbuy-mint/75">
+                  <span class="sm:w-44 shrink-0 font-display font-extrabold text-base sm:text-lg tracking-wide text-nearbuy-cobalt uppercase">
+                    NEAR
+                  </span>
+                  <p class="text-sm sm:text-base font-medium text-nearbuy-charcoal/90 leading-snug" data-i18n="ncommerce_near_desc">
+                    Buy what you need within walking distance, right around the corner.
+                  </p>
                 </div>
 
-                <div class="rounded-xl bg-nearbuy-cobalt text-white p-4 space-y-2.5">
-                  <p class="text-[11px] font-extrabold uppercase tracking-wider text-nearbuy-mint" data-i18n="comp_new_label">N-commerce · Nearbuy</p>
-                  <ul class="space-y-2 text-xs text-white/95">
-                    <li class="flex items-start gap-2">
-                      <span class="text-nearbuy-mint font-bold">✓</span>
-                      <span data-i18n="comp_new_1">In-stock items minutes on foot</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <span class="text-nearbuy-mint font-bold">✓</span>
-                      <span data-i18n="comp_new_2">Directly fuels Madrid families</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <span class="text-nearbuy-mint font-bold">✓</span>
-                      <span data-i18n="comp_new_3">Zero boxes, pickup today</span>
-                    </li>
-                  </ul>
+                <!-- NOW -->
+                <div class="rounded-2xl bg-nearbuy-mint/55 border border-nearbuy-blue/15 px-5 py-4 sm:px-6 sm:py-4.5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5 transition-colors hover:bg-nearbuy-mint/75">
+                  <span class="sm:w-44 shrink-0 font-display font-extrabold text-base sm:text-lg tracking-wide text-nearbuy-cobalt uppercase">
+                    NOW
+                  </span>
+                  <p class="text-sm sm:text-base font-medium text-nearbuy-charcoal/90 leading-snug" data-i18n="ncommerce_now_desc">
+                    Live stock confirmed by the shop owner, with no waiting for deliveries.
+                  </p>
+                </div>
+
+                <!-- NEIGHBORHOOD -->
+                <div class="rounded-2xl bg-nearbuy-mint/55 border border-nearbuy-blue/15 px-5 py-4 sm:px-6 sm:py-4.5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-5 transition-colors hover:bg-nearbuy-mint/75">
+                  <span class="sm:w-44 shrink-0 font-display font-extrabold text-base sm:text-lg tracking-wide text-nearbuy-cobalt uppercase">
+                    NEIGHBORHOOD
+                  </span>
+                  <p class="text-sm sm:text-base font-medium text-nearbuy-charcoal/90 leading-snug" data-i18n="ncommerce_neighbour_desc">
+                    Independent shops keep 52% of revenue in the community, compared to 14% at big retail chains.
+                  </p>
                 </div>
               </div>
             </div>
 
-            <!-- Right Column: 3 Crisp Editorial Pillars -->
-            <div class="lg:col-span-6 space-y-5">
-              <div class="rounded-2xl border border-slate-200 bg-white p-6 space-y-2">
-                <div class="flex items-center gap-3">
-                  <span class="w-9 h-9 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt font-display font-extrabold text-sm flex items-center justify-center shrink-0">01</span>
-                  <h3 class="font-display font-bold text-lg text-nearbuy-charcoal" data-i18n="pillar_1_title">Real-time local stock</h3>
-                </div>
-                <p class="text-sm text-slate-600 leading-relaxed pl-12" data-i18n="pillar_1_desc">
-                  Know what is genuinely sitting on a nearby shelf right now—with transparent prices, real photos, and live opening hours before you step outside.
-                </p>
-              </div>
+            <!-- Right Column (6/12): Cropped HD Brandboard Neighborhood Illustration -->
+            <div class="lg:col-span-6">
+              <div class="relative rounded-2xl border border-[#487FC0]/20 shadow-lg overflow-hidden bg-white aspect-[480/452]">
+                <!-- High-Resolution Cropped Brandboard Illustration -->
+                <img
+                  id="neighborhood-img"
+                  src="./barrio.png"
+                  alt="Nearbuy isometric neighborhood illustration"
+                  class="w-full h-full object-cover block"
+                  onerror="this.classList.add('hidden'); const fb = document.getElementById('neighborhood-svg-fallback'); if (fb) fb.classList.remove('hidden');"
+                />
 
-              <div class="rounded-2xl border border-slate-200 bg-white p-6 space-y-2">
-                <div class="flex items-center gap-3">
-                  <span class="w-9 h-9 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt font-display font-extrabold text-sm flex items-center justify-center shrink-0">02</span>
-                  <h3 class="font-display font-bold text-lg text-nearbuy-charcoal" data-i18n="pillar_2_title">Alive neighborhoods</h3>
+                <!-- Graceful Inline SVG Fallback (shown only in local preview before barrio.png is uploaded) -->
+                <div id="neighborhood-svg-fallback" class="hidden w-full h-full bg-[#F8FBFF] flex flex-col justify-between p-4 sm:p-5">
+                  <div class="flex-1 flex items-center justify-center pt-6">
+                    <svg
+                      viewBox="0 0 640 480"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="w-full h-auto block"
+                      role="img"
+                      aria-label="Fallback isometric illustration of a Madrid neighborhood street"
+                    >
+                      <polygon points="320,446 42,296 320,146 598,296" fill="#DAF8FA" opacity="0.55" />
+                      <polygon points="154,356 42,296 290,162 402,222" fill="#FFFFFF" stroke="#487FC0" stroke-width="1.6" stroke-linejoin="round" />
+                      <polygon points="320,446 218,391 466,257 568,312" fill="#FFFFFF" stroke="#487FC0" stroke-width="1.6" stroke-linejoin="round" />
+                      <g stroke="#304EB0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+                        <polygon points="228,46 312,92 228,138 144,92" fill="#DAF8FA" />
+                        <polygon points="144,92 228,138 228,286 144,240" fill="#FFFFFF" />
+                        <polygon points="228,138 312,92 312,240 228,286" fill="#F2F7FD" />
+                        <polygon points="232,238 308,197 318,210 242,251" fill="#304EB0" />
+                      </g>
+                      <g stroke="#304EB0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+                        <polygon points="436,104 532,156 446,204 350,152" fill="#FFFFFF" />
+                        <polygon points="350,152 446,204 446,324 350,272" fill="#FFFFFF" />
+                        <polygon points="446,204 532,156 532,276 446,324" fill="#F2F7FD" />
+                        <polygon points="348,236 442,287 432,300 338,249" fill="#487FC0" />
+                      </g>
+                      <g stroke="#304EB0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+                        <polygon points="136,246 226,295 154,335 64,286" fill="#DAF8FA" />
+                        <polygon points="64,286 154,335 154,412 64,363" fill="#FFFFFF" />
+                        <polygon points="154,335 226,295 226,372 154,412" fill="#F2F7FD" />
+                        <polygon points="158,342 224,305 234,318 168,355" fill="#304EB0" />
+                      </g>
+                      <g transform="translate(388, 126)">
+                        <path d="M18 0C8.06 0 0 8.06 0 18C0 30.5 18 44 18 44C18 44 36 30.5 36 18C36 8.06 27.94 0 18 0Z" fill="#304EB0" />
+                        <circle cx="18" cy="17" r="7" fill="#DAF8FA" />
+                      </g>
+                    </svg>
+                  </div>
+                  <p class="text-[11px] text-slate-400 text-center font-medium pt-2" data-i18n="illustration_fallback_note">
+                    Preview fallback · Place barrio.png next to index.html
+                  </p>
                 </div>
-                <p class="text-sm text-slate-600 leading-relaxed pl-12" data-i18n="pillar_2_desc">
-                  Specialty boutiques, independent toy shops, and artisan florists give Madrid its character. Every local purchase keeps your streets distinct and thriving.
-                </p>
-              </div>
-
-              <div class="rounded-2xl border border-slate-200 bg-white p-6 space-y-2">
-                <div class="flex items-center gap-3">
-                  <span class="w-9 h-9 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt font-display font-extrabold text-sm flex items-center justify-center shrink-0">03</span>
-                  <h3 class="font-display font-bold text-lg text-nearbuy-charcoal" data-i18n="pillar_3_title">Support local families</h3>
-                </div>
-                <p class="text-sm text-slate-600 leading-relaxed pl-12" data-i18n="pillar_3_desc">
-                  Keep spending circulating in your community instead of distant fulfillment warehouses—getting instant human advice and zero packaging waste.
-                </p>
               </div>
             </div>
 
@@ -593,137 +578,224 @@
       </section>
 
       <!-- =====================================================================
-           4. HOW IT WORKS SECTION (CORPORATE COBALT BLUE #304EB0)
+           4. SECTION 2 — COMMUNITY & SENSE OF BELONGING (COBALT BLUE #304EB0)
            ===================================================================== -->
-      <section id="how-it-works" class="bg-nearbuy-cobalt text-white py-16 sm:py-24">
+      <section id="community" class="bg-nearbuy-cobalt text-white py-16 sm:py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <!-- Header -->
+          <div class="max-w-3xl space-y-3 mb-12">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-nearbuy-mint text-nearbuy-cobalt text-xs font-extrabold tracking-wider uppercase" data-i18n="comm_eyebrow">
+              COMMUNITY &amp; BELONGING
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-[1.12] tracking-tight text-white" data-i18n="comm_title">
+              A neighborhood isn't just where you live. It's who opens the door for you.
+            </h2>
+            <p class="text-base sm:text-lg text-white/85 leading-relaxed" data-i18n="comm_subtitle">
+              Behind every item on Nearbuy is a family business, a craft, and decades of street life worth protecting.
+            </p>
+          </div>
+
+          <!-- 3 Clean Editorial Community Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <article class="bg-white/10 border border-white/20 rounded-2xl p-7 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-nearbuy-mint/15 border border-nearbuy-mint/30 text-nearbuy-mint text-xs font-bold" data-i18n="comm_c1_badge">
+                  30+ years on the street
+                </span>
+                <p class="text-sm sm:text-base text-white/95 leading-relaxed" data-i18n="comm_c1_quote">
+                  "People walk past our window every day thinking they have to order online. When a neighbor discovers we had it right here all along, that conversation changes everything."
+                </p>
+              </div>
+              <p class="text-xs font-semibold text-white/70 pt-4 border-t border-white/15" data-i18n="comm_c1_tag">
+                Independent toy &amp; gift shops · Argüelles &amp; Tetuán
+              </p>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="bg-white/10 border border-white/20 rounded-2xl p-7 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-nearbuy-mint/15 border border-nearbuy-mint/30 text-nearbuy-mint text-xs font-bold" data-i18n="comm_c2_badge">
+                  Personal advice, zero shipping
+                </span>
+                <p class="text-sm sm:text-base text-white/95 leading-relaxed" data-i18n="comm_c2_quote">
+                  "An algorithm can't recommend the right dress for your sister's wedding or remember what your kids liked last winter. We aren't warehouses, we are your neighbors."
+                </p>
+              </div>
+              <p class="text-xs font-semibold text-white/70 pt-4 border-t border-white/15" data-i18n="comm_c2_tag">
+                Local fashion &amp; specialty boutiques · Salamanca
+              </p>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="bg-white/10 border border-white/20 rounded-2xl p-7 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-nearbuy-mint/15 border border-nearbuy-mint/30 text-nearbuy-mint text-xs font-bold" data-i18n="comm_c3_badge">
+                  100% local impact
+                </span>
+                <p class="text-sm sm:text-base text-white/95 leading-relaxed" data-i18n="comm_c3_quote">
+                  "When every high street has the same five global chains, a city stops feeling like yours. Buying five minutes from home keeps the lights on in your own block."
+                </p>
+              </div>
+              <p class="text-xs font-semibold text-white/70 pt-4 border-t border-white/15" data-i18n="comm_c3_tag">
+                Florists, bookshops &amp; neighborhood staples
+              </p>
+            </article>
+          </div>
+
+          <!-- Clean Bottom Community Strip -->
+          <div class="border-t border-white/20 pt-8 mt-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="font-display font-bold text-lg sm:text-xl text-white text-center sm:text-left" data-i18n="comm_strip_text">
+              Ready to rediscover what's five minutes from your door?
+            </p>
+            <button
+              type="button"
+              onclick="openFullscreenChat()"
+              class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white hover:bg-nearbuy-mint text-nearbuy-cobalt font-bold text-sm sm:text-base transition-colors cursor-pointer shadow-sm shrink-0"
+              data-i18n="hero_cta_primary"
+            >
+              Try the AI assistant
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           5. SECTION 3 — HOW IT WORKS (PURE WHITE #FFFFFF)
+           ===================================================================== -->
+      <section id="how" class="bg-white text-nearbuy-charcoal py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
           <div class="max-w-2xl space-y-3 mb-12">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-nearbuy-mint text-nearbuy-charcoal text-xs font-extrabold tracking-wider uppercase" data-i18n="how_eyebrow">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-nearbuy-mint text-nearbuy-cobalt text-xs font-extrabold tracking-wider uppercase" data-i18n="how_eyebrow">
               HOW IT WORKS
             </span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white" data-i18n="how_title">
-              From search to storefront in 3 steps.
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-nearbuy-charcoal" data-i18n="how_title">
+              From chat to your local counter in minutes.
             </h2>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <!-- Step 01 -->
-            <div class="rounded-3xl bg-white/10 border border-white/20 p-7 flex flex-col justify-between space-y-5">
-              <span class="inline-flex w-11 h-11 rounded-2xl bg-nearbuy-mint text-nearbuy-cobalt font-display font-extrabold text-base items-center justify-center">01</span>
+            <div class="rounded-3xl border border-slate-200 bg-white p-7 flex flex-col justify-between space-y-5 shadow-sm">
+              <span class="inline-flex w-11 h-11 rounded-2xl bg-nearbuy-cobalt text-white font-display font-extrabold text-base items-center justify-center">01</span>
               <div class="space-y-2">
-                <h3 class="font-display font-bold text-xl text-white" data-i18n="step_1_title">Ask naturally</h3>
-                <p class="text-sm text-white/80 leading-relaxed" data-i18n="step_1_desc">
-                  Tell Nearbuy what you need and which neighborhood you're in—just like texting a local friend.
+                <h3 class="font-display font-bold text-xl text-nearbuy-charcoal" data-i18n="step_1_title">Ask like you'd ask a neighbor</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step_1_desc">
+                  Type what you need and the Madrid area you're in. No endless filters.
                 </p>
               </div>
             </div>
 
             <!-- Step 02 -->
-            <div class="rounded-3xl bg-white/10 border border-white/20 p-7 flex flex-col justify-between space-y-5">
-              <span class="inline-flex w-11 h-11 rounded-2xl bg-nearbuy-mint text-nearbuy-cobalt font-display font-extrabold text-base items-center justify-center">02</span>
+            <div class="rounded-3xl border border-slate-200 bg-white p-7 flex flex-col justify-between space-y-5 shadow-sm">
+              <span class="inline-flex w-11 h-11 rounded-2xl bg-nearbuy-cobalt text-white font-display font-extrabold text-base items-center justify-center">02</span>
               <div class="space-y-2">
-                <h3 class="font-display font-bold text-xl text-white" data-i18n="step_2_title">Verified stock nearby</h3>
-                <p class="text-sm text-white/80 leading-relaxed" data-i18n="step_2_desc">
-                  Our AI matches your query against live inventories from independent stores in Argüelles, Salamanca &amp; Tetuán.
+                <h3 class="font-display font-bold text-xl text-nearbuy-charcoal" data-i18n="step_2_title">See real in-store stock</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step_2_desc">
+                  Live prices, photos, opening hours, and the story of the independent shop that has it today.
                 </p>
               </div>
             </div>
 
             <!-- Step 03 -->
-            <div class="rounded-3xl bg-white/10 border border-white/20 p-7 flex flex-col justify-between space-y-5">
-              <span class="inline-flex w-11 h-11 rounded-2xl bg-nearbuy-mint text-nearbuy-cobalt font-display font-extrabold text-base items-center justify-center">03</span>
+            <div class="rounded-3xl border border-slate-200 bg-white p-7 flex flex-col justify-between space-y-5 shadow-sm">
+              <span class="inline-flex w-11 h-11 rounded-2xl bg-nearbuy-cobalt text-white font-display font-extrabold text-base items-center justify-center">03</span>
               <div class="space-y-2">
-                <h3 class="font-display font-bold text-xl text-white" data-i18n="step_3_title">Walk in &amp; pick it up today</h3>
-                <p class="text-sm text-white/80 leading-relaxed" data-i18n="step_3_desc">
-                  Check exact prices, product photos, opening hours, and tap Google Maps to walk straight to the shop.
+                <h3 class="font-display font-bold text-xl text-nearbuy-charcoal" data-i18n="step_3_title">Walk in &amp; keep your street alive</h3>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step_3_desc">
+                  Pick it up in minutes, skip the cardboard box, and support a real local business.
                 </p>
               </div>
             </div>
           </div>
+
         </div>
       </section>
 
       <!-- =====================================================================
-           5. FOR LOCAL SHOPS SECTION (PURE WHITE #FFFFFF)
+           6. SECTION 4 — JOIN THE NEIGHBORHOOD NETWORK / FOR LOCAL SHOPS (COBALT)
            ===================================================================== -->
-      <section id="for-shops" class="bg-white text-nearbuy-charcoal py-16 sm:py-24">
+      <section id="shops" class="bg-nearbuy-cobalt text-white py-16 sm:py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
-          <!-- Section Header -->
+          <!-- Header -->
           <div class="max-w-2xl space-y-3">
             <span class="inline-block px-3.5 py-1 rounded-full bg-nearbuy-mint text-nearbuy-cobalt text-xs font-extrabold tracking-wider uppercase" data-i18n="shops_eyebrow">
               FOR LOCAL SHOPS
             </span>
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-nearbuy-charcoal" data-i18n="shops_title">
-              Turn your existing POS into online visibility.
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-white" data-i18n="shops_title">
+              Built for solo shopkeepers, not tech teams.
             </h2>
-            <p class="text-base text-slate-600 leading-relaxed" data-i18n="shops_desc">
-              No manual catalog uploads or extra software to learn. Nearbuy connects directly to the digital inventory already running on your POS / TPV system.
+            <p class="text-base text-white/85 leading-relaxed" data-i18n="shops_desc">
+              Keep your focus on the counter. Nearbuy connects directly to your existing POS system so neighbors searching online find your shelves automatically.
             </p>
           </div>
 
-          <!-- 4-Step Horizontal Visual POS Pipeline -->
-          <div class="rounded-3xl border border-slate-200 bg-slate-50/80 p-5 sm:p-6">
+          <!-- Clean 4-Step Visual POS Sync Flow -->
+          <div class="rounded-3xl bg-white/10 border border-white/20 p-5 sm:p-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-              <div class="rounded-2xl bg-white border border-slate-200 p-4 flex items-center gap-3">
+              <div class="rounded-2xl bg-white/10 border border-white/15 p-4 flex items-center gap-3">
                 <span class="w-8 h-8 rounded-full bg-nearbuy-mint text-nearbuy-cobalt font-display font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
-                <span class="font-bold text-sm text-nearbuy-charcoal" data-i18n="tpv_1">Your current POS (TPV)</span>
+                <span class="font-bold text-sm text-white" data-i18n="tpv_1">Your current POS</span>
               </div>
-              <div class="rounded-2xl bg-white border border-slate-200 p-4 flex items-center gap-3">
+              <div class="rounded-2xl bg-white/10 border border-white/15 p-4 flex items-center gap-3">
                 <span class="w-8 h-8 rounded-full bg-nearbuy-mint text-nearbuy-cobalt font-display font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
-                <span class="font-bold text-sm text-nearbuy-charcoal" data-i18n="tpv_2">Automated stock export</span>
+                <span class="font-bold text-sm text-white" data-i18n="tpv_2">Automated inventory export</span>
               </div>
-              <div class="rounded-2xl bg-white border border-slate-200 p-4 flex items-center gap-3">
+              <div class="rounded-2xl bg-white/10 border border-white/15 p-4 flex items-center gap-3">
                 <span class="w-8 h-8 rounded-full bg-nearbuy-mint text-nearbuy-cobalt font-display font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
-                <span class="font-bold text-sm text-nearbuy-charcoal" data-i18n="tpv_3">Visible on Nearbuy AI</span>
+                <span class="font-bold text-sm text-white" data-i18n="tpv_3">Visible in Nearbuy AI</span>
               </div>
-              <div class="rounded-2xl bg-nearbuy-cobalt text-white p-4 flex items-center gap-3">
-                <span class="w-8 h-8 rounded-full bg-nearbuy-mint text-nearbuy-cobalt font-display font-extrabold text-xs flex items-center justify-center shrink-0">4</span>
-                <span class="font-bold text-sm" data-i18n="tpv_4">Walk-in customers today</span>
+              <div class="rounded-2xl bg-white text-nearbuy-cobalt p-4 flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full bg-nearbuy-cobalt text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0">4</span>
+                <span class="font-bold text-sm" data-i18n="tpv_4">Neighbors at your door</span>
               </div>
             </div>
           </div>
 
           <!-- Strictly Symmetric 3-Column Feature Grid -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="rounded-3xl border border-slate-200 bg-white p-7 flex flex-col justify-between space-y-3 shadow-sm">
-              <div class="w-10 h-10 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt flex items-center justify-center font-bold">✓</div>
-              <h3 class="font-display font-bold text-lg text-nearbuy-charcoal" data-i18n="shop_feat_1_title">Automated POS sync</h3>
-              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="shop_feat_1_desc">
-                Syncs your digital inventory directly from your existing TPV/POS without manual uploads or spreadsheets.
+            <div class="rounded-2xl bg-white/10 border border-white/20 p-7 flex flex-col justify-between space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt flex items-center justify-center font-extrabold">✓</div>
+              <h3 class="font-display font-bold text-lg text-white" data-i18n="shop_feat_1_title">Automated POS sync</h3>
+              <p class="text-sm text-white/80 leading-relaxed" data-i18n="shop_feat_1_desc">
+                Automatic export of the digital inventory already in your POS/TPV. Zero manual uploads.
               </p>
             </div>
 
-            <div class="rounded-3xl border border-slate-200 bg-white p-7 flex flex-col justify-between space-y-3 shadow-sm">
-              <div class="w-10 h-10 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt flex items-center justify-center font-bold">✓</div>
-              <h3 class="font-display font-bold text-lg text-nearbuy-charcoal" data-i18n="shop_feat_2_title">Live in 5 minutes</h3>
-              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="shop_feat_2_desc">
-                Connect your store profile, opening hours, and inventory feed in minutes—zero technical skills needed.
+            <div class="rounded-2xl bg-white/10 border border-white/20 p-7 flex flex-col justify-between space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt flex items-center justify-center font-extrabold">✓</div>
+              <h3 class="font-display font-bold text-lg text-white" data-i18n="shop_feat_2_title">5-minute onboarding</h3>
+              <p class="text-sm text-white/80 leading-relaxed" data-i18n="shop_feat_2_desc">
+                No website needed, no marketing department required. Built for shops with 1 to 5 people.
               </p>
             </div>
 
-            <div class="rounded-3xl border border-slate-200 bg-white p-7 flex flex-col justify-between space-y-3 shadow-sm">
-              <div class="w-10 h-10 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt flex items-center justify-center font-bold">✓</div>
-              <h3 class="font-display font-bold text-lg text-nearbuy-charcoal" data-i18n="shop_feat_3_title">Direct foot traffic</h3>
-              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="shop_feat_3_desc">
-                Brings high-intent neighborhood buyers straight to your door—zero shipping headaches or logistics.
+            <div class="rounded-2xl bg-white/10 border border-white/20 p-7 flex flex-col justify-between space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt flex items-center justify-center font-extrabold">✓</div>
+              <h3 class="font-display font-bold text-lg text-white" data-i18n="shop_feat_3_title">Neighbors at your door</h3>
+              <p class="text-sm text-white/80 leading-relaxed" data-i18n="shop_feat_3_desc">
+                High-intent local buyers who live or work minutes away walk straight into your shop.
               </p>
             </div>
           </div>
 
-          <!-- Clean CTA Bar -->
-          <div class="rounded-3xl border border-slate-200 bg-slate-50/80 p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <!-- Bottom CTA Bar -->
+          <div class="border-t border-white/20 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <p class="font-display font-bold text-lg text-nearbuy-charcoal" data-i18n="shops_bar_title">Ready to put your neighborhood store on Nearbuy?</p>
-              <p class="text-sm text-slate-600" data-i18n="shops_bar_sub">Currently onboarding independent shops across Argüelles, Salamanca &amp; Tetuán.</p>
+              <p class="font-display font-bold text-lg text-white" data-i18n="shops_bar_title">Own an independent shop in Argüelles, Salamanca or Tetuán?</p>
+              <p class="text-sm text-white/75" data-i18n="shops_bar_sub">Join the growing community of Madrid shopkeepers putting their shelves on the map.</p>
             </div>
             <a
               id="merchant-portal-cta"
-              href="#for-shops"
-              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-nearbuy-cobalt hover:bg-nearbuy-cobaltDark text-white font-bold text-sm sm:text-base transition-colors shadow-sm shrink-0"
+              href="#shops"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-nearbuy-mint text-nearbuy-cobalt font-bold text-sm sm:text-base transition-colors shadow-sm shrink-0"
               data-i18n="shops_cta"
             >
-              Join as a local shop →
+              Join the neighborhood network →
             </a>
           </div>
 
@@ -732,7 +804,7 @@
     </main>
 
     <!-- =======================================================================
-         6. FOOTER (CHARCOAL #1E1E1E)
+         7. FOOTER (CHARCOAL #1E1E1E)
          ======================================================================= -->
     <footer class="bg-nearbuy-charcoal text-white py-12 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -744,11 +816,11 @@
             </div>
             <div>
               <p class="font-display font-extrabold text-xl tracking-tight text-white">Nearbuy</p>
-              <p class="text-sm text-white/65" data-i18n="footer_tagline">Find everything, nearby.</p>
+              <p class="text-sm text-white/65" data-i18n="footer_tagline">Find everything, nearby. · Madrid</p>
             </div>
           </div>
 
-          <!-- Cobalt Blue Instagram Pill -->
+          <!-- Official Instagram Button in Cobalt Blue -->
           <a
             id="instagram-link"
             href="https://www.instagram.com/nearbuyspain/"
@@ -776,7 +848,7 @@
   </div> <!-- End #page-wrapper -->
 
   <!-- =========================================================================
-       7. BILINGUAL LEGAL MODAL (TERMS & PRIVACY)
+       8. BILINGUAL LEGAL MODAL (TERMS & PRIVACY)
        ========================================================================= -->
   <div id="legal-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" aria-hidden="true" onclick="if (event.target === this) closeLegalModal()">
     <div id="legal-modal-card" class="bg-white rounded-3xl max-w-2xl w-full max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
@@ -798,22 +870,20 @@
   </div>
 
   <!-- =========================================================================
-       APPLICATION SCRIPT (CONFIG, EMBEDDED ASSETS, CATALOG, I18N, MACOS ZOOM)
+       APPLICATION SCRIPT (CONFIG, CATALOG WITH COMMUNITY TAGS, I18N, MACOS ZOOM)
        ========================================================================= -->
   <script>
     // =========================================================================
-    // 1. CONFIGURABLE CONSTANTS (READY FOR FASTAPI / BACKEND INTEGRATION)
+    // 1. CONFIGURABLE CONSTANTS (READY FOR FASTAPI agent.py INTEGRATION)
     // =========================================================================
     const BACKEND_API_URL = "";
-    const MERCHANT_PORTAL_URL = "#for-shops";
+    const MERCHANT_PORTAL_URL = "#shops";
     const INSTAGRAM_URL = "https://www.instagram.com/nearbuyspain/";
 
     // =========================================================================
-    // 2. EMBEDDED OFFICIAL BRAND ASSETS & FALLBACK SVG
+    // 2. OFFICIAL MASCOT LOGO & PRODUCT FALLBACK SVG
     // =========================================================================
     const MASCOT_IMG = "data:image/png;base64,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";
-
-    const BAGS_IMG = "data:image/webp;base64,UklGRi4TAABXRUJQVlA4ICITAACQeACdASoIAjkBPmEwlEgkIqIlo1Jo2LAMCWdu4WmgzlhLyObOJ+Azsh+nrcF86dp2FPMtr69X63juRPu6v+H56eGsvzAH+id55q498+j7xNvt3/R9g3xjdP4g6s/J+u8DxZsNPclD7k3/bGpPiAWCMbDX6s/m5M9BNii27I4Gn2pcC5Ya/VuxinP8pL2XkrM/6tAqEX6s/pHLRqPho73cx2ma/mLrFi3GLMGvx/nrXsO9P3jFLYyC+lxtGxDb7mJfW+EV4RATAzXfHQCNMivciNKmygP0aNc2Qzkn/vzzvkVlxh7l413p8CztpcYb6Ns8KUg6Ai6Mtjfm4nsiSJEBIg+zKMWAyyZkDF0o7KiQPfKhS/dsfSfjYw0EGmXesVQ81JZ4vxlDzMnIB0h3bhLi3jQ52LKnNAk96yastLwkx1iRsoHPxPS/vKHikOma/W5rv1H928K+QqmqFh+3K4156LqAeumTwK4cC9DYJ4D52uCosAnFtEIEN5ZqYv1aPcZocO2+a/UJ5jJObVtcjFDmNkiBlIP9BsUJAT1Ir9rPMWyl0wsYnv6jKWbQ4BXM71JYm7BsceFHy0JEBIgJDfE+2JVJiuK1VgI3ik7ZSmn2UwFAVRTYWhFporjx8tKfWlYk1ctttDGP0mp/6X11DNoZtC4Y5/UQbe378NKeV2KU88IEAsSuXiOkeCk1iKeFXFa+4RhaUADC43t8WXz7iRkyuERXY3zaiIjRFCGAHGVcnYB0XFhkqR1Ua5xYEoyBP08UiAkQXmBCthSQHpjC1cwMbBO94WwpA7WvRyf42KhSTg/P3qGujniDPP2pf7OmJsP30a90LdxDNoZtC3qQL4Iqxp+XJfnPSaDh0thbuVStVOWmFwCSDcLcZOz5AUJmcoBbxcmgw0IILWkm9836RASICRBnUTPVxDPMO0YVKwiPvaD8Rb5UsaPEws3XbyBc7wMAAjD9yMKa1bSUT1TwuULcji3tDNoZfju8LSCeHGzjDAtoxRoATdLQSXLviuYaE+7pvLBMsr/3uGhARHnaYaWdye+KVwqEPEFdetVIKlROIaNwwNR7huNwsFTMBPph1U85GthNNAgvLIJ6BfXYUpVWDfUL3Be4R4E/m2wpYIdudDek0luuzZ4DIgoKoyab3x//XTBbwLEYOJnSU2meA9yiE8BlrPEo1VQAOi1a/3Vgknq3wrDvjxCEKeaaok0LquFsxnYDCmw1+rP1Z+v8SNTS0GD/INB/w+CZfPuC9wXuDbGci/Vn+Cf4J+rP/YBod4qNnmvSJIdwYVyrPzgAAP76P4//+b7f+6n/up7eP/aX5o/HBdH1lNmSVlVh3xDRx5+O6R+7LaYpTUptfg5hJSYlC16zSeZqAFlraVOqzo+jmBr32iuek2WzwmJthyPz74OpWQ0MGAPVzxHm5+RqHrlHjlTf118sRjR8+kdodQrMc4Kj3ZXClYrgJiZMeDcQ5+SZD58z7jQltF4ku00kyPbzZC4Apds8hZsEiBPIq8r0mw9GiTxD9VftNusERBIxVHB4vWwVMJqV3wvoevrMx1b1s16FJxaa8yK8rexWJQPmkVwiUhio0obx+i8ZQ7yP4FikngYbStTnZ9QCwaNOB4sQkqDr0vAu+AXgVM8zDeBAXF6+P2Q8RlRhTwBkMZ9cWp1JtUFRU15UNezRrofHrSFcnoe7XufByDTwsvca5NR90crPVzTHAPb2Gy377i5QHbfCLo1gnRwOfklKMhq4fUjgOCD3g/fwFmlZsaKRYejZyJwwp0W2tydup4i3RAmN/sK+XDV00udkgaX46LpoIiXFwREEiaYnb2y3QcJMDxe6L8EPr7pxtP3B1jWeJdhRdwUzN49JA7OXKrEgM2nMooX2i5cUMd1838i5HYgKwUwgZwQ2p3i7Xz0cUlTTl/M6c53N0UX5EOccRkB/yNnx0HRXuUSRyF/ptGQ80Q0/jeg+ieLsuU9BAdaMcIhT/XEAgmCGEg5yxR2JHiMDCiUsehNt11bj9rPM1GhsowCIkxNst883eT2Xd30cXG2KPevcVHSTpR8x0RaDbHSUhFVMgD0azvFEelakfzn0cp3HY0XwieD3vu0xtMWn6b+/NfsPvLX0f2nSzR/Mzx9frg9lwROhTHie4TDhHb9NrummGX2Bt3XPuqJlg884b+mCJPAOOcP3zeFUbdMsDm862hHlp0IKzn2nozqsGNAKsXzCFXtieXYsvak7n/2nKDTre0t0c6R4UPa75RB3n7EwrXGTGBre2u+qqFYmnT7nTTEdxo/bG6e4ZF6ygs63WVplE4t+BMF3Dad8N/ZCoAAMCvzSushIAODeZjJdQacLbdZL632G5BQGbdGgC0jSo/4adKZP431RAFgoMnQhwhav0mcoksSa4fivTe4CLfrr/Lj9IafeOH6yPqV4/Ox+rkngeQA5Be0OXnzlPsDtO7wV3Sr+3ZJrk7NIxu7E/vOUIN3CbJZikwiudHIVFMMh+bV7VCC8HporeIqBT9ht9o4LBQBsNUYS+rxE9H5tZrV4gkZY6FsmxvPfWx63nZHvYX/c4tmvr2DiUN0DlzGoWBZoAmlKlRmRx57dpOiPHw+C2cAzyJ0jRuX8YdL7vcH8PUej+6+7P7mOcTCjRwrZWfKVYDxTjydJnqNoYJITFWNvKTgD35i56qr4WcneQL1uyW+pqmA/D+duBTtfthZXs2zBQww/5WKkJNbO66SSXNAXMcwI7xSFf8ayPZU7x4cJkoDnrOgOfxo09CXHJA7AEVb5Mr+nWFE7aPNu0rAsfKsZeJl3y4MDfCPkHn3N3u5VYsKsMm7AgLX2F/+lXrwQtBT9d0CHHVsvRX+FArzvSTngISMoPJ/2FG3yf1bXjmuzL1wH2yMQ5ANjhX9FLtkHwADTxm7TxZij7hlcyFOEDIwkAOJJzUjbgdEb/Z1dS3TxFoIBGHFkyAaAhHYl60AFCBzS73EzH/zIX64YJElyBHxpxd9/RgeFcHLMZKy72CNl17NXYogNTUJtxi+Wan2Rbu1wi8l7T9vyldyAoi/E6ErKS2EQUUO5aANFUi4Noc6FddZMCUMAAvlhEYUNPjr9/5lWQXH1g2O95WlG2E2msmQwsVUaJt3wDh3TLntnkJ+EhPnv58c6wcE6Mb3PbmvZqdJZZeMQW9rr6nYBCXAQ0w4DzGdrTZbbBoRCWE/IquNoaGydbIdIdfN6+1OL9Iucr/wOkf1C3kFEHU6zuDxqkxyyuVD/Wxo+PNzUjGQqT447jcSIssvBvDqwJiN2MU+yoo+KB1RjPg3Y97bWC8b4ZUIi+qMzsK9KDwNzhtwcu+5SMt2OW2IPT5dOGVVblAWHFCeZbmiJ6X0nvboWqW/tFBpOORKfTQrrQLLb13RaW1I9OB66tgH3pdnPy9gyCxZf7pEYQRGXdt9nxksKLDspwxogN2uBX+WrAghDZ83bdDPheNKyBX8SzXpjLuLyl3zIrs2E2dejVg8cw8RStcp4TAI0hCUVgI31fn3q/JsYhfw3CTwiaeW/8Sk2XVH8b4hRQrzbUHCjkPlcahL8JieMdLRs/MXsCEZp72SD+wXWN7VcRaE3vS7MaLBwYMsKJJi8TXBhaarHRNd7APFL9EJXrGxLLb49CXDorEnHuC+nD2conV2NF/jfpLe2Vk9JWkrvVX9Of2SHYmGpxe0aO8hUlv694V6uSy1B3tulwiPTo6nCE7LUXSGFRSV9zNQGsCkhC5+pNvqCajnv9Tk+YMh4qzicTD6AmtMTNHDmlhz2eHKf+Oy93x6290XYInwXE8hDJ3C1YbkKXMjckI7Iq40FK1fQhbu53XEUhQHgnNJYjokBJ5bG0KxxIVkBatI5u1EkSIgyTqAbQDdifTfeK9Ke7gIk1soktPcyPlWZG+HjBaEW/sAnjWtjiJ86D04LjOMqLy4IFVn9kSebis/kaOsmXirN37HQFWja6rc4Ta4X4k57rd8zer/uQIn9bMnmdAuY4g7XLHN/8ELpBqlQFBKyvcdnNQIOmQ/P6y67sXRKqrUCdXcQgACR7m/Xjvbb3drjZjee3LAphwnvbeoMgEvdZ0cnFlMWkGRPfP/4fz7Kx0uMKP/Q9sQ5JfDRlre2HvxMlureEH7u7U7cs2xb/vpq6hsYIOL2Se9NoKAykb+6rFVk1kfHvhvG6h7ZAFkBnuNeHWOuty+CrbD8/ogHlZYShOXhy0t+4dKuMngljJ3cutfpnx0ityQfeXo1irayUzIf9B5rX8S6ydj8XKRcG8LIuPyE7bD/O6+SxzIw7u9V4dpAkIQGMArS8rRGiEwXWl+OgWQrwysn4W7/ossXfKXZWi8srsTjVCHAj25mmWhY4WY9Nv4CD7FRenJOYUmv+OxIzXhPcjQmm8Esk9MySm2ufc6bbcMhFlQ9nSjh8oFA61ABzG9g4yuL0zbuYXPqQIL4FtvpUw14wkFPuvFjZVd6oD9OnPyzAg9Om1J68Cp9tw6d99mEOyyQSIvcrHVAIqn+YsuNCzItK0J5BcFLBB4cOAIAnUL2Zos4VowocIr9wQpKr/CAFlDUEaWO6dDiHtHSj5BHYB5inNb6hMlUgovEFU3b27Jg5wk4kmynu7Uhx2gLhr6lOtMYMMAf2+8AZGQtk29/KQNGQlmoFTA2pazHgnRMC1iNaAmgvgCUzxslvTn8FtKA6QD06wDZ1ydAmsJX2UK+v+wXf6wC+daadeOCm+vy6nJlNNIrYcJSW+Nng7Udyoob7VGNVP2BiGHgTgK4f1ET8dO/ljhAkm78C48KImod4tQn/4KTyERvRMg8wMAAGnJBENoOXmoKG3C6LS/fUcshlSmc1PAYfiS2F6IBQvQ+8xBIAMSLAFh1KUv6QpqBJS1W5/2RVM1GDvup9C+iGwqH/jui5aqbgLut4M9cN23pCURqlSXEvWPA6A0RMscxUYN1r5/YGDlR6FAUeLxL/O4PqABs+u0Luj7YYOQzRThBJwCgeNVZ68A+896DCGToELLDC0NQ9DMJBvIsFWDXSj1cN/bOedDh5T1kYqn3u34rwsjfGwUE658t+H2XRmeoneRkf9v7+XMb+7JlYThiyVnXDQzIgwATXKH1MSqddCaB2q1VViTaA8vnXcX/ksCwahwh478oNc3bsxY+eX0SQRpvaWBZVtlkhBu0n2F7+ccykffmc0JrOQ9U1WnyL1oY+WaEGWJK+PVVkOBMzpM7qMLZ78ZbU/JbtCCBGftTz/dt+3cNUNJd9Mt8gf5ShbhpAhaqLtqZqquMSVmXgChEWPP2lUgBCm41yMf9Zhe6U35HXGkeAdV67hyV94npEoHhTXMMEhTlll+ok/X3Hz2xbb4N507Qmob40Z960lDbWBAJzGfp/mg4imSQF0PpSOyP41u4cd/gUDqHZhSLtLWDJPU49Wn1nbwHjj0kkC2YAh3m2O+xV/20rauKvXQd2/n5nsbBvXkA3hQD093Y7ZmWyhBZ8FFONmFmnj48KmNhy/5SM15kw9/Ikt/ccCGngzBHE/9hkc4B4xAXvdi/JoaTggteoLmwIoKUpuIacUVnfTbgg1Kq+HQEH/ymdsy4rNW56msSUm0VWHQ1eAyQK2Kyzz95TA5e6HPbt2HORAGiQB9jGK+kAD6WCM3NrOxh0D2hoqKgGXdQpeSdxQcYO3Wuk28nQffLwJXzSPJSE0aAlVvXml1ryc7N3o7wXyyfrAnn1Za6Ae1wA0f+hh+OZ8gJAzs1uOUaQVBu8DTF9vGwnCSSMYhpMb6W9wyLk6zoATQ9KWHP+AxMvM2eqKDkW43z7g/p9U33g/CMn7LinF1IqCzT9gTXBQIOVcdLk8jf5Wjrystl3Sl5sqKsMCU1a2b0m08zGqxGvdjiI8ayaa8uAztsIdw/UYY2A5WBSyXy1h1ddyXUZ1xKHVjGRyEhysa5vWTv+gZVMyb2v1wD+u8BXHC2lRlxL2GNMsh69c5wAlbisZvymb5KDkoFf+NXMZMecJV9qFIh8N1fJwDxm5FpWeVT0fWF3pgAEubq8eu8VoW3i0upGyMcsZgQP2V2bhRU36/lrccMUnhxhMeZR8wi73lH0ZF5mmSmo8/u8QZtOaH08bvWe4UubzJZZG4X/qereT0e8QtuQUH/bJyGUrgCNM+nvxvrZhrKEI7DUFesLM7hAtR07bC1FOCgWe1kofbAySx0ZX8IsgrtDNcs18YXUzmeLuF7iqNG9lPT2GRZ+GJwtGi3F2KFugJBPmDcHHMg/gy5tf7kiA8OMR1g4vkFHW+E5LHKjAu0amRB6m5bOfZNC2XjhrvmHalrWEXtpSnSW8qYfL3fDAG+jSykEC+Z8gwfmhDPOJDOC4jsgGYbBjyPgHjHWZxQfEFKbchPqrt+j1XOjrN9gS9TmRV5yYoKy0fwUmyC2Qxmgb6tybZg0/vmDJhS5XNwcpHCtKFSNsy8I47ys/xm1XdV3nTwWs7TjaBLxNlMT65P4AZagumpZFRRVrq2bqZkWXgdvBRCtK1uWAKcQBZAAAAAAUXy/MlV9ASUgKp90CK0Znva0/CwiktWBSIE3MXYm57IAA==";
 
     const FALLBACK_PRODUCT_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">' +
@@ -825,7 +895,7 @@
     );
 
     // =========================================================================
-    // 3. REAL MADRID PRODUCT CATALOG (12 SCRAPED LOCAL PRODUCTS)
+    // 3. EXACT 12 REAL SCRAPED MADRID PRODUCTS + COMMUNITY IDENTITY TAGS
     // =========================================================================
     const LOCAL_CATALOG = [
       {
@@ -834,6 +904,9 @@
         district: "Argüelles",
         product_name: "Vestido Carminia",
         price: 550.00,
+        stock: 1,
+        communityTag_en: "Independent Atelier · Argüelles",
+        communityTag_es: "Atelier Independiente · Argüelles",
         address: "Calle de Ferraz, Argüelles, Madrid",
         hours_en: "Open today · 10:30–20:00",
         hours_es: "Abierto hoy · 10:30–20:00",
@@ -847,6 +920,9 @@
         district: "Argüelles",
         product_name: "Vestido Largo Cuadros Antracita",
         price: 30.95,
+        stock: 9,
+        communityTag_en: "Neighborhood Boutique · Argüelles",
+        communityTag_es: "Boutique de Barrio · Argüelles",
         address: "Calle de Princesa, Argüelles, Madrid",
         hours_en: "Open today · 10:00–20:30",
         hours_es: "Abierto hoy · 10:00–20:30",
@@ -860,6 +936,9 @@
         district: "Salamanca",
         product_name: "Vestido África estampado",
         price: 99.00,
+        stock: 2,
+        communityTag_en: "Neighborhood Boutique · Salamanca",
+        communityTag_es: "Boutique de Barrio · Salamanca",
         address: "Calle de Ayala, Salamanca, Madrid",
         hours_en: "Open today · 10:30–20:30",
         hours_es: "Abierto hoy · 10:30–20:30",
@@ -871,47 +950,59 @@
         id: 4,
         store_name: "Boutique Franci love",
         district: "Argüelles",
-        product_name: "Bailarinas de Piel",
+        product_name: "BAILARINAS DE PIEL",
         price: 36.00,
+        stock: 25,
+        communityTag_en: "Local Shoe Boutique · Argüelles",
+        communityTag_es: "Zapatería de Barrio · Argüelles",
         address: "Calle de Alberto Aguilera, Argüelles, Madrid",
         hours_en: "Open today · 10:30–20:30",
         hours_es: "Abierto hoy · 10:30–20:30",
         category: "shoes",
-        keywords: ["shoes", "zapatos", "calzado", "bailarinas", "flats", "piel", "leather", "arguelles", "argüelles", "franci"],
+        keywords: ["shoes", "zapatos", "calzado", "bailarinas", "bailarina", "flats", "piel", "leather", "arguelles", "argüelles", "franci"],
         image_url: "https://cms.trackntake.com/image/productfinder/images/product/1765417272_693a213823f9c_IMG-2463-scaled.webp?filter=q60_fill_webp"
       },
       {
         id: 5,
         store_name: "Cremades",
         district: "Argüelles",
-        product_name: "Bailarina Beige y Negro",
+        product_name: "BAILARINA BEIGE Y NEGRO - 76054",
         price: 49.00,
+        stock: 1,
+        communityTag_en: "Family Footwear Shop · Argüelles",
+        communityTag_es: "Zapatería Familiar · Argüelles",
         address: "Calle de Princesa, Argüelles, Madrid",
         hours_en: "Open today · 10:00–20:30",
         hours_es: "Abierto hoy · 10:00–20:30",
         category: "shoes",
-        keywords: ["shoes", "zapatos", "calzado", "bailarina", "flats", "beige", "negro", "arguelles", "argüelles", "cremades"],
+        keywords: ["shoes", "zapatos", "calzado", "bailarina", "bailarinas", "flats", "beige", "negro", "arguelles", "argüelles", "cremades"],
         image_url: "https://cms.trackntake.com/image/productfinder/images/product/1790799797_6abd6fb58ec57_76054-BAILARINABEIGEYNEGRO.jpg?filter=q60_fill_webp"
       },
       {
         id: 6,
         store_name: "Mimao",
         district: "Salamanca",
-        product_name: "Sandalias planas de piel Adriana",
+        product_name: "ADRIANA - Sandalias planas de piel MARRON",
         price: 44.25,
+        stock: 8,
+        communityTag_en: "Spanish Footwear Brand · Salamanca",
+        communityTag_es: "Calzado Artesanal · Salamanca",
         address: "Calle de Goya, Salamanca, Madrid",
         hours_en: "Open today · 10:00–21:00",
         hours_es: "Abierto hoy · 10:00–21:00",
         category: "shoes",
-        keywords: ["shoes", "zapatos", "calzado", "sandals", "sandalias", "adriana", "piel", "leather", "salamanca", "mimao"],
+        keywords: ["shoes", "zapatos", "calzado", "sandals", "sandalias", "sandalia", "adriana", "piel", "leather", "salamanca", "mimao"],
         image_url: "https://cms.trackntake.com/image/productfinder/images/product/1783698742_6a511536c4798_26176MARRONGRIS.jpg?filter=q60_fill_webp"
       },
       {
         id: 7,
         store_name: "Juguetería Rey Mago",
         district: "Tetuán",
-        product_name: "100 Juegos Reunidos Falomir +6",
+        product_name: "100 Juegos Reunidos Falomir +6 años",
         price: 14.99,
+        stock: 1,
+        communityTag_en: "Family Toy Shop · Tetuán",
+        communityTag_es: "Juguetería Familiar · Tetuán",
         address: "Calle de Bravo Murillo, Tetuán, Madrid",
         hours_en: "Open today · 10:00–20:30",
         hours_es: "Abierto hoy · 10:00–20:30",
@@ -925,6 +1016,9 @@
         district: "Argüelles",
         product_name: "Aetherya",
         price: 22.45,
+        stock: 1,
+        communityTag_en: "Specialty Board Game Shop · Argüelles",
+        communityTag_es: "Tienda de Juegos de Mesa · Argüelles",
         address: "Calle de Fernández de los Ríos, Argüelles, Madrid",
         hours_en: "Open today · 10:30–20:30",
         hours_es: "Abierto hoy · 10:30–20:30",
@@ -934,23 +1028,29 @@
       },
       {
         id: 9,
-        store_name: "Petit Abú",
-        district: "Salamanca",
-        product_name: "Álbum de fotos Stella Lilliputiens",
-        price: 24.99,
-        address: "Calle de Ayala, Salamanca, Madrid",
+        store_name: "El Jardin de la Abuela",
+        district: "Argüelles",
+        product_name: "Peluche",
+        price: 10.00,
+        stock: 1,
+        communityTag_en: "Neighborhood Gift Shop · Argüelles",
+        communityTag_es: "Tienda de Regalos de Barrio · Argüelles",
+        address: "Calle de Princesa, Argüelles, Madrid",
         hours_en: "Open today · 10:30–20:30",
         hours_es: "Abierto hoy · 10:30–20:30",
         category: "toys",
-        keywords: ["toy", "toys", "juguete", "juguetes", "album", "fotos", "stella", "lilliputiens", "baby", "bebe", "kids", "niños", "regalo", "gift", "salamanca", "petit"],
-        image_url: "https://cms.trackntake.com/image/productfinder/images/product/1787221400_6a86d59836984_funciones-df6e0462-c3e5-4ae6-b567-3d5d2d3e047b.jpg?filter=q60_fill_webp"
+        keywords: ["toy", "toys", "juguete", "juguetes", "peluche", "plush", "kids", "niños", "regalo", "gift", "arguelles", "argüelles", "abuela"],
+        image_url: "https://cms.trackntake.com/image/productfinder/images/product/1784902638_6a6373ee06d76_PELUCHE-1.png?filter=q60_fill_webp"
       },
       {
         id: 10,
         store_name: "AR Boutique Floral",
         district: "Argüelles",
-        product_name: "Bouquet Calma",
+        product_name: "Bouquet calma",
         price: 75.00,
+        stock: 2,
+        communityTag_en: "Local Floral Studio · Argüelles",
+        communityTag_es: "Taller Floral Local · Argüelles",
         address: "Calle de Marqués de Urquijo, Argüelles, Madrid",
         hours_en: "Open today · 10:00–20:30",
         hours_es: "Abierto hoy · 10:00–20:30",
@@ -964,6 +1064,9 @@
         district: "Salamanca",
         product_name: "10 Hortensias Blancas Luxury",
         price: 120.00,
+        stock: 1,
+        communityTag_en: "Artisan Florist · Salamanca",
+        communityTag_es: "Floristería Artesanal · Salamanca",
         address: "Calle de Velázquez, Salamanca, Madrid",
         hours_en: "Open today · 09:30–20:30",
         hours_es: "Abierto hoy · 09:30–20:30",
@@ -973,16 +1076,19 @@
       },
       {
         id: 12,
-        store_name: "Azul de Mar",
+        store_name: "Letrimagia",
         district: "Argüelles",
-        product_name: "Anillo Dolma",
-        price: 9.95,
-        address: "Calle de Princesa, Argüelles, Madrid",
+        product_name: "Libro Atrapa monstruos: Cuaderno de creatividad",
+        price: 7.00,
+        stock: 2,
+        communityTag_en: "Independent Bookshop · Argüelles",
+        communityTag_es: "Librería Independiente · Argüelles",
+        address: "Calle de Hilarión Eslava, Argüelles, Madrid",
         hours_en: "Open today · 10:30–20:30",
         hours_es: "Abierto hoy · 10:30–20:30",
-        category: "jewelry",
-        keywords: ["ring", "anillo", "jewelry", "joya", "joyas", "joyeria", "dolma", "regalo", "gift", "arguelles", "argüelles"],
-        image_url: "https://cms.trackntake.com/image/productfinder/images/product/1786112962_6a75ebc2b4779_anillo-dolma.jpg?filter=q60_fill_webp"
+        category: "books",
+        keywords: ["book", "books", "libro", "libros", "cuaderno", "creatividad", "monstruos", "kids", "niños", "regalo", "gift", "letrimagia", "arguelles", "argüelles"],
+        image_url: "https://cms.trackntake.com/image/productfinder/images/product/1759135473_68da46f184e42_50D632CF-350D-4376-A97D-EF2A0EA2D952-e1625486722122.jpeg?filter=q60_fill_webp"
       }
     ];
 
@@ -991,23 +1097,23 @@
     // =========================================================================
     const TRANSLATIONS = {
       en: {
-        nav_mission: "N-commerce",
+        nav_ncommerce: "N-commerce",
+        nav_community: "Community",
         nav_how: "How it works",
         nav_shops: "For shops",
-        nav_cta: "Try the AI",
         hero_badge: "Madrid: Argüelles, Salamanca & Tetuán",
         hero_title_1: "The speed of e-commerce.",
         hero_title_2: "The soul of your neighborhood.",
-        hero_subtitle: "Nearbuy's AI checks real-time stock at independent Madrid shops so you find exactly what you need minutes from home—ready to pick up today.",
+        hero_subtitle: "Find what you need at local independent shops in seconds, and support the people who bring your streets to life.",
         hero_cta_primary: "Try the AI assistant",
-        hero_cta_secondary: "Do you own a local shop? →",
+        hero_cta_secondary: "Meet our neighborhood",
         back_to_nearbuy: "← Back to Nearbuy",
         phone_title: "Nearbuy AI",
         phone_online: "Online",
         phone_live_api: "Live API connected",
         chat_placeholder: "Ask for a product & area...",
-        chat_welcome: "Hi! I'm Nearbuy AI. Tell me what you're looking for in Argüelles, Salamanca, or Tetuán and I'll find real in-stock items nearby.",
-        stock_badge: "In stock",
+        chat_welcome: "Hi! I'm Nearbuy AI. Tell me what you're looking for in Argüelles, Salamanca, or Tetuán and I'll find real in-stock items at independent neighborhood shops nearby.",
+        stock_label: "in stock",
         maps_cta: "Open in Google Maps →",
         chips: [
           "Dress in Salamanca",
@@ -1015,170 +1121,197 @@
           "Bouquet of flowers",
           "Umbrella near María de Molina"
         ],
-        mission_eyebrow: "N-COMMERCE · NEARBY COMMERCE",
-        mission_title: "Cities shouldn't all look the same.",
-        mission_desc: "Global chains and next-day delivery giants are turning vibrant streets into identical corridors. Nearbuy champions independent, family-run shops—bringing their real shelves online so your neighborhood stays alive.",
-        pillar_1_title: "Real-time local stock",
-        pillar_1_desc: "Know what is genuinely sitting on a nearby shelf right now—with transparent prices, real photos, and live opening hours before you step outside.",
-        pillar_2_title: "Alive neighborhoods",
-        pillar_2_desc: "Specialty boutiques, independent toy shops, and artisan florists give Madrid its character. Every local purchase keeps your streets distinct and thriving.",
-        pillar_3_title: "Support local families",
-        pillar_3_desc: "Keep spending circulating in your community instead of distant fulfillment warehouses—getting instant human advice and zero packaging waste.",
-        comp_old_label: "Traditional E-commerce",
-        comp_old_1: "24–48h waits & excess cardboard",
-        comp_old_2: "Drains local street foot traffic",
-        comp_old_3: "No local specialist advice",
-        comp_new_label: "N-commerce · Nearbuy",
-        comp_new_1: "In-stock items minutes on foot",
-        comp_new_2: "Directly fuels Madrid families",
-        comp_new_3: "Zero boxes, pickup today",
+        mission_title_prefix: "Introducing",
+        ncommerce_near_desc: "Buy what you need within walking distance, right around the corner.",
+        ncommerce_now_desc: "Live stock confirmed by the shop owner, with no waiting for deliveries.",
+        ncommerce_neighbour_desc: "Independent shops keep 52% of revenue in the community, compared to 14% at big retail chains.",
+        illustration_fallback_note: "Preview fallback · Place barrio.png next to index.html",
+        comm_eyebrow: "COMMUNITY & BELONGING",
+        comm_title: "A neighborhood isn't just where you live. It's who opens the door for you.",
+        comm_subtitle: "Behind every item on Nearbuy is a family business, a craft, and decades of street life worth protecting.",
+        comm_c1_badge: "30+ years on the street",
+        comm_c1_quote: "\"People walk past our window every day thinking they have to order online. When a neighbor discovers we had it right here all along, that conversation changes everything.\"",
+        comm_c1_tag: "Independent toy & gift shops · Argüelles & Tetuán",
+        comm_c2_badge: "Personal advice, zero shipping",
+        comm_c2_quote: "\"An algorithm can't recommend the right dress for your sister's wedding or remember what your kids liked last winter. We aren't warehouses, we are your neighbors.\"",
+        comm_c2_tag: "Local fashion & specialty boutiques · Salamanca",
+        comm_c3_badge: "100% local impact",
+        comm_c3_quote: "\"When every high street has the same five global chains, a city stops feeling like yours. Buying five minutes from home keeps the lights on in your own block.\"",
+        comm_c3_tag: "Florists, bookshops & neighborhood staples",
+        comm_strip_text: "Ready to rediscover what's five minutes from your door?",
         how_eyebrow: "HOW IT WORKS",
-        how_title: "From search to storefront in 3 steps.",
-        step_1_title: "Ask naturally",
-        step_1_desc: "Tell Nearbuy what you need and which neighborhood you're in—just like texting a local friend.",
-        step_2_title: "Verified stock nearby",
-        step_2_desc: "Our AI matches your query against live inventories from independent stores in Argüelles, Salamanca & Tetuán.",
-        step_3_title: "Walk in & pick it up today",
-        step_3_desc: "Check exact prices, product photos, opening hours, and tap Google Maps to walk straight to the shop.",
+        how_title: "From chat to your local counter in minutes.",
+        step_1_title: "Ask like you'd ask a neighbor",
+        step_1_desc: "Type what you need and the Madrid area you're in. No endless filters.",
+        step_2_title: "See real in-store stock",
+        step_2_desc: "Live prices, photos, opening hours, and the story of the independent shop that has it today.",
+        step_3_title: "Walk in & keep your street alive",
+        step_3_desc: "Pick it up in minutes, skip the cardboard box, and support a real local business.",
         shops_eyebrow: "FOR LOCAL SHOPS",
-        shops_title: "Turn your existing POS into online visibility.",
-        shops_desc: "No manual catalog uploads or extra software to learn. Nearbuy connects directly to the digital inventory already running on your POS / TPV system.",
-        tpv_1: "Your current POS (TPV)",
-        tpv_2: "Automated stock export",
-        tpv_3: "Visible on Nearbuy AI",
-        tpv_4: "Walk-in customers today",
+        shops_title: "Built for solo shopkeepers, not tech teams.",
+        shops_desc: "Keep your focus on the counter. Nearbuy connects directly to your existing POS system so neighbors searching online find your shelves automatically.",
+        tpv_1: "Your current POS",
+        tpv_2: "Automated inventory export",
+        tpv_3: "Visible in Nearbuy AI",
+        tpv_4: "Neighbors at your door",
         shop_feat_1_title: "Automated POS sync",
-        shop_feat_1_desc: "Syncs your digital inventory directly from your existing TPV/POS without manual uploads or spreadsheets.",
-        shop_feat_2_title: "Live in 5 minutes",
-        shop_feat_2_desc: "Connect your store profile, opening hours, and inventory feed in minutes—zero technical skills needed.",
-        shop_feat_3_title: "Direct foot traffic",
-        shop_feat_3_desc: "Brings high-intent neighborhood buyers straight to your door—zero shipping headaches or logistics.",
-        shops_bar_title: "Ready to put your neighborhood store on Nearbuy?",
-        shops_bar_sub: "Currently onboarding independent shops across Argüelles, Salamanca & Tetuán.",
-        shops_cta: "Join as a local shop →",
-        footer_tagline: "Find everything, nearby.",
+        shop_feat_1_desc: "Automatic export of the digital inventory already in your POS/TPV. Zero manual uploads.",
+        shop_feat_2_title: "5-minute onboarding",
+        shop_feat_2_desc: "No website needed, no marketing department required. Built for shops with 1 to 5 people.",
+        shop_feat_3_title: "Neighbors at your door",
+        shop_feat_3_desc: "High-intent local buyers who live or work minutes away walk straight into your shop.",
+        shops_bar_title: "Own an independent shop in Argüelles, Salamanca or Tetuán?",
+        shops_bar_sub: "Join the growing community of Madrid shopkeepers putting their shelves on the map.",
+        shops_cta: "Join the neighborhood network →",
+        footer_tagline: "Find everything, nearby. · Madrid",
         footer_copy: "© 2026 Nearbuy · N-commerce Madrid. All rights reserved.",
         footer_terms: "Terms & Conditions",
         footer_privacy: "Privacy Policy",
-        chat_greeting_reply: "Hey there! Ask me for dresses, shoes, toys, board games, bouquets, or jewelry in Argüelles, Salamanca, or Tetuán.",
-        chat_not_found_umbrella: "I checked our connected shops near María de Molina and across Salamanca, Argüelles, and Tetuán, and none currently list umbrellas in stock. Would you like to explore dresses, shoes, flowers, or board games nearby?",
-        chat_not_found_generic: "I couldn't find an exact match for that item in our current Madrid pilot catalog (Argüelles, Salamanca & Tetuán). Try searching for a dress, shoes, board game, flowers, or ring!",
-        chat_found_prefix: "Here is what I found in stock at nearby independent Madrid shops:",
-        legal_terms_title: "Terms & Conditions",
-        legal_terms_html: `
-          <p><strong>1. About Nearbuy (N-commerce)</strong><br />Nearbuy is a local-product discovery platform connecting Madrid shoppers with real-time stock at independent neighborhood stores in Argüelles, Salamanca, and Tetuán.</p>
-          <p><strong>2. Inventory &amp; Pricing Accuracy</strong><br />Product availability, photos, and prices are synchronized directly from participating merchants' POS/TPV catalogs. Because items are sold in-store, final availability is confirmed at the shop.</p>
-          <p><strong>3. No Intermediary Sale</strong><br />Nearbuy acts as a discovery assistant and directs you to the physical store. Purchases, warranties, and returns are handled directly with the local merchant.</p>
-        `,
-        legal_privacy_title: "Privacy Policy",
-        legal_privacy_html: `
-          <p><strong>1. Data Minimization</strong><br />Nearbuy does not require account registration to search local products. Queries entered in the AI assistant are processed solely to return relevant nearby store recommendations.</p>
-          <p><strong>2. Location &amp; Maps</strong><br />We only use the neighborhood you mention in your prompt. Clicking a Google Maps link opens Google's service under their own privacy policy.</p>
-          <p><strong>3. Contact &amp; Rights (GDPR)</strong><br />Under EU GDPR regulations, you may request information or deletion of any merchant contact data shared with Nearbuy by reaching out via @nearbuyspain.</p>
-        `
+        greeting_reply: "Hi! Tell me what you're looking for (for example: a dress in Salamanca, a board game, shoes, flowers, or a book) and I'll check live neighborhood stock.",
+        found_intro: "Here is what I found in stock at nearby Madrid shops:",
+        no_umbrella_reply: "I checked our connected shops near María de Molina and across Argüelles, Salamanca, and Tetuán, and none currently have umbrellas in stock. Try asking for dresses, footwear, board games, flowers, or books!",
+        no_match_reply: "I couldn't find an exact match in stock right now across Argüelles, Salamanca, or Tetuán. In this live demo you can try searching for a dress, shoes, board game, toy, flowers, or a book."
       },
       es: {
-        nav_mission: "N-commerce",
+        nav_ncommerce: "N-commerce",
+        nav_community: "Comunidad",
         nav_how: "Cómo funciona",
         nav_shops: "Para comercios",
-        nav_cta: "Probar IA",
         hero_badge: "Madrid: Argüelles, Salamanca y Tetuán",
-        hero_title_1: "La inmediatez del e-commerce.",
+        hero_title_1: "La rapidez del e-commerce.",
         hero_title_2: "El alma de tu barrio.",
-        hero_subtitle: "La IA de Nearbuy consulta el stock real de tiendas independientes en Madrid para que encuentres lo que buscas a minutos de casa y lo recojas hoy.",
-        hero_cta_primary: "Probar el asistente IA",
-        hero_cta_secondary: "¿Tienes un comercio local? →",
+        hero_subtitle: "Encuentra lo que necesitas en tiendas locales independientes en segundos, y apoya a quienes dan vida a tus calles.",
+        hero_cta_primary: "Probar asistente IA",
+        hero_cta_secondary: "Conoce nuestro barrio",
         back_to_nearbuy: "← Volver a Nearbuy",
         phone_title: "Nearbuy IA",
         phone_online: "En línea",
-        phone_live_api: "API en vivo conectada",
-        chat_placeholder: "Busca un producto y barrio...",
-        chat_welcome: "¡Hola! Soy Nearbuy IA. Dime qué buscas en Argüelles, Salamanca o Tetuán y te enseño productos reales en stock cerca de ti.",
-        stock_badge: "En stock",
+        phone_live_api: "API en directo conectada",
+        chat_placeholder: "Pide un producto y zona...",
+        chat_welcome: "¡Hola! Soy Nearbuy IA. Dime qué buscas en Argüelles, Salamanca o Tetuán y encontraré stock real en tiendas independientes de tu barrio.",
+        stock_label: "en stock",
         maps_cta: "Abrir en Google Maps →",
         chips: [
           "Vestido en Salamanca",
           "Juego de mesa o juguete",
           "Ramo de flores",
-          "Paraguas en María de Molina"
+          "Paraguas cerca de María de Molina"
         ],
-        mission_eyebrow: "N-COMMERCE · NEARBY COMMERCE",
-        mission_title: "No todas las ciudades deberían ser iguales.",
-        mission_desc: "Las grandes cadenas y el envío masivo están convirtiendo nuestras calles en pasillos idénticos. Nearbuy impulsa a las tiendas familiares conectando sus estanterías reales para mantener vivo tu barrio.",
-        pillar_1_title: "Stock local en tiempo real",
-        pillar_1_desc: "Comprueba qué hay realmente en una tienda cercana ahora mismo, con precios claros, fotos reales y horarios en vivo antes de salir de casa.",
-        pillar_2_title: "Barrios con vida propia",
-        pillar_2_desc: "Boutiques de especialidad, jugueterías independientes y floristerías dan personalidad a Madrid. Cada compra local protege la esencia de tus calles.",
-        pillar_3_title: "Apoya a familias locales",
-        pillar_3_desc: "Haz que el valor se quede en tu comunidad en lugar de irse a macroalmacenes lejanos, con trato cercano y cero cajas de cartón.",
-        comp_old_label: "E-commerce tradicional",
-        comp_old_1: "Esperas de 24–48 h y cartón",
-        comp_old_2: "Vacía de vida el barrio",
-        comp_old_3: "Sin consejo especialista",
-        comp_new_label: "N-commerce · Nearbuy",
-        comp_new_1: "Stock real a minutos a pie",
-        comp_new_2: "Impulsa familias de Madrid",
-        comp_new_3: "Cero cajas, recogida hoy",
+        mission_title_prefix: "Te presentamos el",
+        ncommerce_near_desc: "Compra lo que necesitas a pocos minutos a pie, a la vuelta de la esquina.",
+        ncommerce_now_desc: "Stock en tiempo real confirmado por el comercio, sin esperar envíos.",
+        ncommerce_neighbour_desc: "Los comercios independientes devuelven el 52 % a tu barrio, frente al 14 % de las grandes cadenas.",
+        illustration_fallback_note: "Vista previa · Coloca barrio.png junto a index.html",
+        comm_eyebrow: "COMUNIDAD Y PERTENENCIA",
+        comm_title: "Un barrio no es solo donde vives. Es quien te abre la puerta.",
+        comm_subtitle: "Detrás de cada artículo en Nearbuy hay una familia, un oficio y décadas de vida de calle que merecen seguir abiertas.",
+        comm_c1_badge: "Más de 30 años a pie de calle",
+        comm_c1_quote: "\"La gente pasa cada día por delante del escaparate pensando que tiene que pedirlo online. Cuando un vecino descubre que lo teníamos aquí al lado, esa conversación lo cambia todo.\"",
+        comm_c1_tag: "Jugueterías y tiendas de regalos · Argüelles y Tetuán",
+        comm_c2_badge: "Trato cercano, cero envíos",
+        comm_c2_quote: "\"Un algoritmo no sabe qué vestido te sienta mejor para la boda de tu hermana ni recuerda qué les gustó a tus hijos el invierno pasado. No somos almacenes: somos tus vecinos.\"",
+        comm_c2_tag: "Moda local y boutiques de especialidad · Salamanca",
+        comm_c3_badge: "Impacto 100 % local",
+        comm_c3_quote: "\"Cuando todas las ciudades tienen las mismas cinco cadenas, dejan de sentirse tuyas. Comprar a cinco minutos de casa mantiene encendidas las luces de tu propia calle.\"",
+        comm_c3_tag: "Floristerías, librerías y comercios de toda la vida",
+        comm_strip_text: "¿Listo para redescubrir lo que tienes a cinco minutos de casa?",
         how_eyebrow: "CÓMO FUNCIONA",
-        how_title: "De tu búsqueda a la tienda en 3 pasos.",
-        step_1_title: "Pregunta con naturalidad",
-        step_1_desc: "Cuéntale a Nearbuy qué necesitas y en qué barrio estás, como si le escribieras a alguien de confianza.",
-        step_2_title: "Stock verificado cerca de ti",
-        step_2_desc: "Nuestra IA cruza tu petición con el inventario real de comercios independientes en Argüelles, Salamanca y Tetuán.",
-        step_3_title: "Acércate y recógelo hoy",
-        step_3_desc: "Consulta precios, fotos reales, horarios y abre Google Maps para ir directo a la puerta de la tienda.",
+        how_title: "Del chat al mostrador de tu barrio en minutos.",
+        step_1_title: "Pregunta como a un vecino",
+        step_1_desc: "Escribe lo que necesitas y el barrio de Madrid en el que estás. Sin filtros interminables.",
+        step_2_title: "Consulta stock real en tienda",
+        step_2_desc: "Precios actuales, fotos reales, horarios y la historia del comercio independiente que lo tiene hoy.",
+        step_3_title: "Pásate y mantén viva tu calle",
+        step_3_desc: "Recógelo en minutos, evita cajas de cartón y apoya a un negocio local de verdad.",
         shops_eyebrow: "PARA COMERCIOS LOCALES",
-        shops_title: "Convierte tu TPV actual en visibilidad online.",
-        shops_desc: "Sin subir catálogos a mano ni aprender programas nuevos. Nearbuy se conecta directamente al inventario digital que ya gestionas en tu TPV.",
+        shops_title: "Hecho para tenderos de a pie, no para equipos técnicos.",
+        shops_desc: "Céntrate en tu mostrador. Nearbuy se conecta directamente a tu TPV actual para que los vecinos que buscan desde el móvil encuentren tus estanterías automáticamente.",
         tpv_1: "Tu TPV actual",
         tpv_2: "Exportación automática de stock",
         tpv_3: "Visible en Nearbuy IA",
-        tpv_4: "Clientes en tu puerta hoy",
+        tpv_4: "Vecinos en tu puerta",
         shop_feat_1_title: "Sincronización TPV automática",
-        shop_feat_1_desc: "Sincroniza tu inventario digital directamente desde tu TPV habitual sin cargas manuales ni hojas de cálculo.",
-        shop_feat_2_title: "Activo en 5 minutos",
-        shop_feat_2_desc: "Conecta la ficha de tu tienda, tus horarios y tu inventario en minutos, sin conocimientos técnicos.",
-        shop_feat_3_title: "Visitas directas al local",
-        shop_feat_3_desc: "Atrae compradores de tu barrio directos a tu puerta, sin envíos ni complicaciones logísticas.",
-        shops_bar_title: "¿Listo para poner tu comercio de barrio en Nearbuy?",
-        shops_bar_sub: "Incorporando actualmente tiendas independientes en Argüelles, Salamanca y Tetuán.",
-        shops_cta: "Unirme como comercio local →",
-        footer_tagline: "Find everything, nearby.",
+        shop_feat_1_desc: "Exportación automatizada del inventario digital que ya tienes en tu TPV. Cero subidas manuales.",
+        shop_feat_2_title: "Alta en 5 minutos",
+        shop_feat_2_desc: "Sin necesidad de página web ni departamento de marketing. Pensado para equipos de 1 a 5 personas.",
+        shop_feat_3_title: "Vecinos en tu puerta",
+        shop_feat_3_desc: "Compradores locales con intención real que viven o trabajan a pocos minutos caminando.",
+        shops_bar_title: "¿Tienes un comercio independiente en Argüelles, Salamanca o Tetuán?",
+        shops_bar_sub: "Únete a la comunidad de comerciantes de Madrid que ya ponen sus estanterías en el mapa.",
+        shops_cta: "Únete a la red de comercios →",
+        footer_tagline: "Find everything, nearby. · Madrid",
         footer_copy: "© 2026 Nearbuy · N-commerce Madrid. Todos los derechos reservados.",
         footer_terms: "Términos y Condiciones",
         footer_privacy: "Política de Privacidad",
-        chat_greeting_reply: "¡Hola! Pregúntame por vestidos, calzado, juguetes, juegos de mesa, ramos de flores o anillos en Argüelles, Salamanca o Tetuán.",
-        chat_not_found_umbrella: "He revisado las tiendas conectadas cerca de María de Molina y en Salamanca, Argüelles y Tetuán, y ahora mismo ninguna tiene paraguas en stock. ¿Quieres ver vestidos, calzado, flores o juegos de mesa cercanos?",
-        chat_not_found_generic: "No he encontrado una coincidencia exacta en nuestro catálogo piloto actual de Madrid (Argüelles, Salamanca y Tetuán). Prueba buscando un vestido, zapatos, juego de mesa, flores o un anillo.",
-        chat_found_prefix: "Esto es lo que he encontrado disponible en tiendas independientes cercanas de Madrid:",
-        legal_terms_title: "Términos y Condiciones",
-        legal_terms_html: `
-          <p><strong>1. Sobre Nearbuy (N-commerce)</strong><br />Nearbuy es una plataforma de descubrimiento de producto local que conecta a compradores de Madrid con el stock real de tiendas independientes en Argüelles, Salamanca y Tetuán.</p>
-          <p><strong>2. Precisión de inventario y precios</strong><br />La disponibilidad, fotografías y precios se sincronizan directamente desde el TPV de los comercios adheridos. Al tratarse de venta en tienda física, la disponibilidad final se confirma en el establecimiento.</p>
-          <p><strong>3. Sin intermediación en la venta</strong><br />Nearbuy actúa como asistente de descubrimiento y te dirige al comercio físico. Las compras, garantías y devoluciones se gestionan directamente con la tienda local.</p>
-        `,
-        legal_privacy_title: "Política de Privacidad",
-        legal_privacy_html: `
-          <p><strong>1. Minimización de datos</strong><br />Nearbuy no exige registro para buscar productos locales. Las consultas introducidas en el asistente IA se procesan únicamente para devolver recomendaciones de tiendas cercanas.</p>
-          <p><strong>2. Ubicación y mapas</strong><br />Solo utilizamos el barrio que indicas en tu búsqueda. Al pulsar el enlace de Google Maps accederás al servicio de Google bajo su propia política de privacidad.</p>
-          <p><strong>3. Contacto y derechos (RGPD)</strong><br />De acuerdo con el RGPD europeo, puedes solicitar información o la eliminación de cualquier dato de contacto comercial escribiéndonos a través de @nearbuyspain.</p>
-        `
+        greeting_reply: "¡Hola! Dime qué necesitas (por ejemplo: un vestido en Salamanca, un juego de mesa, zapatos, flores o un libro) y miro el stock real de tu barrio.",
+        found_intro: "Esto es lo que he encontrado en stock en comercios cercanos de Madrid:",
+        no_umbrella_reply: "He revisado los comercios conectados cerca de María de Molina y en Argüelles, Salamanca y Tetuán, y ninguno tiene paraguas en stock ahora mismo. ¡Prueba buscando vestidos, calzado, juegos de mesa, flores o libros!",
+        no_match_reply: "No he encontrado una coincidencia exacta en stock ahora mismo en Argüelles, Salamanca o Tetuán. En esta demo puedes probar buscando un vestido, zapatos, juego de mesa, juguete, flores o un libro."
       }
     };
 
     // =========================================================================
-    // 5. APPLICATION STATE
+    // 5. BILINGUAL LEGAL CONTENT (TERMS & PRIVACY)
+    // =========================================================================
+    const LEGAL_CONTENT = {
+      terms: {
+        en: {
+          title: "Terms & Conditions",
+          body: `
+            <p><strong>Last updated:</strong> 2026 · Nearbuy (N-commerce Madrid MVP)</p>
+            <p><strong>1. Purpose of the platform:</strong> Nearbuy connects neighbors in Madrid (currently piloting in Argüelles, Salamanca, and Tetuán) with real-time product availability from independent local shops through an AI discovery assistant.</p>
+            <p><strong>2. In-store inventory &amp; pricing:</strong> Product photos, stock counts, opening hours, and prices are synced from participating merchants' POS/TPV systems or pilot catalogs. Because items are sold in physical stores, final availability is confirmed at the shop counter.</p>
+            <p><strong>3. No direct checkout:</strong> Nearbuy acts strictly as a local discovery bridge. Purchases, exchanges, and warranties take place directly between the customer and the neighborhood shop.</p>
+            <p><strong>4. Contact:</strong> For merchant onboarding or legal inquiries, reach out via Instagram at <strong>@nearbuyspain</strong>.</p>
+          `
+        },
+        es: {
+          title: "Términos y Condiciones",
+          body: `
+            <p><strong>Última actualización:</strong> 2026 · Nearbuy (MVP N-commerce Madrid)</p>
+            <p><strong>1. Objeto de la plataforma:</strong> Nearbuy conecta a vecinos de Madrid (actualmente en piloto en Argüelles, Salamanca y Tetuán) con la disponibilidad real de productos en comercios locales independientes mediante un asistente de descubrimiento con IA.</p>
+            <p><strong>2. Inventario y precios en tienda:</strong> Las fotografías, precios, horarios y unidades en stock proceden de la sincronización con los TPV de los comercios adheridos o catálogos piloto. Al tratarse de tiendas físicas, la disponibilidad final se confirma en el mostrador.</p>
+            <p><strong>3. Sin venta directa intermediada:</strong> Nearbuy actúa únicamente como puente de descubrimiento local. Las compras, cambios y garantías se realizan directamente entre el cliente y el comercio de barrio.</p>
+            <p><strong>4. Contacto:</strong> Para altas de comercios o consultas legales, escríbenos en Instagram a <strong>@nearbuyspain</strong>.</p>
+          `
+        }
+      },
+      privacy: {
+        en: {
+          title: "Privacy Policy",
+          body: `
+            <p><strong>Last updated:</strong> 2026 · Nearbuy (N-commerce Madrid MVP)</p>
+            <p><strong>1. Data we collect:</strong> When you interact with the Nearbuy AI assistant, we process only the search queries you type (product and neighborhood) to match you with local shop stock. We do not require account registration to browse.</p>
+            <p><strong>2. Location &amp; maps:</strong> Clicking "Open in Google Maps" redirects you to Google Maps in a new tab under Google's own privacy policy. Nearbuy does not track your background GPS location.</p>
+            <p><strong>3. Cookies &amp; third parties:</strong> This MVP does not sell personal data or run third-party advertising trackers. Merchant POS feeds contain strictly commercial inventory data.</p>
+            <p><strong>4. Your rights (GDPR):</strong> You may request access, correction, or deletion of any information shared with us by contacting <strong>@nearbuyspain</strong>.</p>
+          `
+        },
+        es: {
+          title: "Política de Privacidad",
+          body: `
+            <p><strong>Última actualización:</strong> 2026 · Nearbuy (MVP N-commerce Madrid)</p>
+            <p><strong>1. Datos que tratamos:</strong> Al usar el asistente de Nearbuy IA, procesamos únicamente las consultas que escribes (producto y zona) para localizar stock en comercios cercanos. No exigimos registro para buscar.</p>
+            <p><strong>2. Ubicación y mapas:</strong> Al pulsar «Abrir en Google Maps» se abre una pestaña externa sujeta a la política de privacidad de Google. Nearbuy no rastrea tu GPS en segundo plano.</p>
+            <p><strong>3. Cookies y terceros:</strong> Este MVP no vende datos personales ni utiliza rastreadores publicitarios. Las exportaciones de TPV de los comercios contienen exclusivamente datos de inventario comercial.</p>
+            <p><strong>4. Derechos RGPD:</strong> Puedes solicitar el acceso, rectificación o supresión de cualquier dato compartido contactando con <strong>@nearbuyspain</strong>.</p>
+          `
+        }
+      }
+    };
+
+    // =========================================================================
+    // 6. APPLICATION STATE
     // =========================================================================
     let currentLang = "en";
     let isFullscreenOpen = false;
-    let isAnimatingTransition = false;
-    let isWaitingResponse = false;
-    let currentLegalModalType = null;
-    let lastPhoneRect = null;
+    let isAnimatingModal = false;
+    let isTyping = false;
+    let activeLegalDoc = null;
     let chatHistory = [];
 
     // =========================================================================
-    // 6. UTILITY HELPERS
+    // 7. HELPER FUNCTIONS
     // =========================================================================
     function escapeHtml(str) {
       return String(str || "")
@@ -1197,640 +1330,581 @@
         .trim();
     }
 
-    function buildMapsUrl(storeName, address) {
-      const q = encodeURIComponent(`${storeName}, ${address}`);
-      return `https://www.google.com/maps/search/?api=1&query=${q}`;
+    function formatPrice(val) {
+      const num = Number(val);
+      if (Number.isNaN(num)) return "";
+      return num.toFixed(2).replace(".", ",") + " €";
+    }
+
+    function buildMapsUrl(item) {
+      const query = encodeURIComponent(`${item.store_name}, ${item.address || item.district + ", Madrid"}`);
+      return `https://www.google.com/maps/search/?api=1&query=${query}`;
     }
 
     // =========================================================================
-    // 7. LANGUAGE SWITCHING (SYNCED ACROSS PAGE, CHAT & MODALS)
+    // 8. LANGUAGE SWITCHING (EN DEFAULT | ES)
     // =========================================================================
     function setLanguage(lang) {
-      currentLang = lang === "es" ? "es" : "en";
-      document.documentElement.lang = currentLang;
-      const t = TRANSLATIONS[currentLang];
+      if (lang !== "en" && lang !== "es") return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
 
-      // Sync EN | ES pill styling in Header & Fullscreen Bar
-      const togglePairs = [
-        { en: document.getElementById("lang-en"), es: document.getElementById("lang-es"), pad: "px-2.5 py-1.5" },
-        { en: document.getElementById("fs-lang-en"), es: document.getElementById("fs-lang-es"), pad: "px-2.5 py-1" }
-      ];
-      togglePairs.forEach(({ en, es, pad }) => {
-        if (!en || !es) return;
-        if (currentLang === "en") {
-          en.className = `${pad} rounded-full bg-nearbuy-cobalt text-white transition-colors cursor-pointer`;
-          es.className = `${pad} rounded-full text-nearbuy-charcoal/70 hover:text-nearbuy-charcoal transition-colors cursor-pointer`;
-        } else {
-          es.className = `${pad} rounded-full bg-nearbuy-cobalt text-white transition-colors cursor-pointer`;
-          en.className = `${pad} rounded-full text-nearbuy-charcoal/70 hover:text-nearbuy-charcoal transition-colors cursor-pointer`;
-        }
-      });
+      const t = TRANSLATIONS[lang];
 
-      // Translate all [data-i18n] elements
+      // Update all data-i18n nodes
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        if (key && typeof t[key] === "string") {
+        if (t[key] !== undefined) {
           el.textContent = t[key];
         }
       });
 
-      // Update chat placeholders
-      ["chat-input", "fs-chat-input"].forEach((id) => {
-        const input = document.getElementById(id);
-        if (input) input.placeholder = t.chat_placeholder;
+      // Update input placeholders
+      const phoneInput = document.getElementById("chat-input");
+      const fsInput = document.getElementById("fs-chat-input");
+      if (phoneInput) phoneInput.placeholder = t.chat_placeholder;
+      if (fsInput) fsInput.placeholder = t.chat_placeholder;
+
+      // Update live API badge if configured
+      const statusText = document.getElementById("chat-status-text");
+      if (statusText) {
+        statusText.textContent = BACKEND_API_URL ? t.phone_live_api : t.phone_online;
+      }
+
+      // Update EN | ES pill states in both header & fullscreen top bar
+      const togglePairs = [
+        { en: document.getElementById("lang-en"), es: document.getElementById("lang-es") },
+        { en: document.getElementById("fs-lang-en"), es: document.getElementById("fs-lang-es") }
+      ];
+
+      togglePairs.forEach(({ en, es }) => {
+        if (!en || !es) return;
+        if (lang === "en") {
+          en.className = "px-3 py-1.5 rounded-full bg-nearbuy-cobalt text-white transition-colors cursor-pointer";
+          es.className = "px-3 py-1.5 rounded-full text-nearbuy-charcoal/70 hover:text-nearbuy-charcoal transition-colors cursor-pointer";
+        } else {
+          es.className = "px-3 py-1.5 rounded-full bg-nearbuy-cobalt text-white transition-colors cursor-pointer";
+          en.className = "px-3 py-1.5 rounded-full text-nearbuy-charcoal/70 hover:text-nearbuy-charcoal transition-colors cursor-pointer";
+        }
       });
 
-      // Update status text
-      const statusEl = document.getElementById("chat-status-text");
-      if (statusEl) {
-        statusEl.textContent = BACKEND_API_URL ? t.phone_live_api : t.phone_online;
+      // Keep welcome message translated if it is the initial greeting
+      if (chatHistory.length > 0 && chatHistory[0].isWelcome) {
+        chatHistory[0].text = t.chat_welcome;
       }
 
-      // Re-render quick chips & chat messages
       renderQuickChips();
-      if (chatHistory.length <= 1) {
-        resetChat();
-      } else {
-        if (chatHistory[0] && chatHistory[0].isWelcome) {
-          chatHistory[0].text = t.chat_welcome;
-        }
-        renderChatHistory();
-      }
+      renderAllMessages();
 
-      // If legal modal is open, re-render it in the active language
-      const legalModal = document.getElementById("legal-modal");
-      if (legalModal && legalModal.classList.contains("is-open") && currentLegalModalType) {
-        openLegalModal(currentLegalModalType);
+      // Re-render legal modal if currently open
+      if (activeLegalDoc) {
+        openLegalModal(activeLegalDoc);
       }
     }
 
     // =========================================================================
-    // 8. CINEMATIC MACOS-STYLE CAMERA POV DIVE-IN + WINDOW EXPANSION
+    // 9. CHAT RENDERING (SYNCED BETWEEN SMARTPHONE & FULLSCREEN VIEW)
     // =========================================================================
-    function getRestingPhoneScreenRect() {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
+    function renderQuickChips() {
+      const chips = TRANSLATIONS[currentLang].chips;
+      const phoneContainer = document.getElementById("quick-chips");
+      const fsContainer = document.getElementById("fs-quick-chips");
+
+      const makeChipHtml = (label, compact) => {
+        const cls = compact
+          ? "shrink-0 px-2.5 py-1 rounded-full bg-nearbuy-mint/80 hover:bg-nearbuy-cobalt text-nearbuy-cobalt hover:text-white text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap"
+          : "shrink-0 px-3.5 py-1.5 rounded-full bg-nearbuy-mint/80 hover:bg-nearbuy-cobalt text-nearbuy-cobalt hover:text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap";
+        return `<button type="button" class="${cls}" data-chip="${escapeHtml(label)}">${escapeHtml(label)}</button>`;
+      };
+
+      if (phoneContainer) {
+        phoneContainer.innerHTML = chips.map((c) => makeChipHtml(c, true)).join("");
+        phoneContainer.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const text = btn.getAttribute("data-chip");
+            openFullscreenChat(text);
+          });
+        });
+      }
+
+      if (fsContainer) {
+        fsContainer.innerHTML = chips.map((c) => makeChipHtml(c, false)).join("");
+        fsContainer.querySelectorAll("button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const text = btn.getAttribute("data-chip");
+            handleUserMessage(text);
+          });
+        });
+      }
+    }
+
+    function renderProductCardHtml(item, isFullscreen) {
+      const t = TRANSLATIONS[currentLang];
+      const tag = currentLang === "es" ? (item.communityTag_es || item.district) : (item.communityTag_en || item.district);
+      const hours = currentLang === "es" ? (item.hours_es || "") : (item.hours_en || "");
+      const imgSrc = item.image_url || FALLBACK_PRODUCT_IMG;
+      const mapsUrl = buildMapsUrl(item);
+
+      if (!isFullscreen) {
+        return `
+          <div class="rounded-2xl bg-white border border-slate-200 p-2.5 flex gap-2.5 shadow-sm">
+            <img
+              src="${escapeHtml(imgSrc)}"
+              alt="${escapeHtml(item.product_name)}"
+              onerror="this.onerror=null;this.src='${FALLBACK_PRODUCT_IMG}';"
+              class="w-14 h-14 rounded-xl object-cover bg-slate-100 shrink-0"
+            />
+            <div class="min-w-0 flex-1 space-y-1">
+              <p class="text-[10px] font-bold text-nearbuy-cobalt truncate">${escapeHtml(tag)}</p>
+              <p class="text-xs font-bold text-nearbuy-charcoal leading-snug line-clamp-2">${escapeHtml(item.product_name)}</p>
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <span class="text-xs font-extrabold text-nearbuy-cobalt">${escapeHtml(formatPrice(item.price))}</span>
+                <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">${escapeHtml(item.stock)} ${escapeHtml(t.stock_label)}</span>
+              </div>
+              <p class="text-[10px] text-slate-500 truncate">${escapeHtml(item.store_name)}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 flex flex-col sm:flex-row gap-3.5 shadow-sm hover:border-nearbuy-cobalt/40 transition-colors">
+          <img
+            src="${escapeHtml(imgSrc)}"
+            alt="${escapeHtml(item.product_name)}"
+            onerror="this.onerror=null;this.src='${FALLBACK_PRODUCT_IMG}';"
+            class="w-full sm:w-24 h-40 sm:h-24 rounded-xl object-cover bg-slate-100 shrink-0"
+          />
+          <div class="min-w-0 flex-1 flex flex-col justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-nearbuy-mint text-nearbuy-cobalt text-[11px] font-bold">${escapeHtml(tag)}</span>
+                <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">${escapeHtml(item.stock)} ${escapeHtml(t.stock_label)}</span>
+              </div>
+              <h4 class="font-display font-bold text-sm sm:text-base text-nearbuy-charcoal leading-snug">${escapeHtml(item.product_name)}</h4>
+              <p class="text-xs text-slate-600 font-medium">${escapeHtml(item.store_name)} · ${escapeHtml(item.address || item.district)}</p>
+              ${hours ? `<p class="text-[11px] text-slate-500">${escapeHtml(hours)}</p>` : ""}
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+              <span class="font-display font-extrabold text-base text-nearbuy-cobalt">${escapeHtml(formatPrice(item.price))}</span>
+              <a
+                href="${escapeHtml(mapsUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-bold text-nearbuy-cobalt hover:text-nearbuy-cobaltDark underline underline-offset-2"
+              >
+                ${escapeHtml(t.maps_cta)}
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildMessagesHtml(isFullscreen) {
+      const itemsHtml = chatHistory.map((msg) => {
+        if (msg.role === "user") {
+          const pad = isFullscreen ? "px-4 py-2.5 text-sm max-w-[80%]" : "px-3 py-2 text-xs max-w-[84%]";
+          return `
+            <div class="flex justify-end">
+              <div class="${pad} rounded-2xl rounded-br-sm bg-nearbuy-cobalt text-white leading-relaxed shadow-sm">
+                ${escapeHtml(msg.text)}
+              </div>
+            </div>
+          `;
+        }
+
+        const bubblePad = isFullscreen ? "px-4 py-3 text-sm" : "px-3 py-2.5 text-xs";
+        const avatarSize = isFullscreen ? "w-8 h-8" : "w-6 h-6";
+        const productsHtml = Array.isArray(msg.products) && msg.products.length > 0
+          ? `<div class="mt-2.5 space-y-2.5">${msg.products.map((p) => renderProductCardHtml(p, isFullscreen)).join("")}</div>`
+          : "";
+
+        return `
+          <div class="flex items-start gap-2.5">
+            <div class="${avatarSize} rounded-full bg-nearbuy-mint border border-nearbuy-cobalt/15 p-1 flex items-center justify-center shrink-0 mt-0.5">
+              <img src="${MASCOT_IMG}" alt="Nearbuy AI" class="w-full h-full object-contain" />
+            </div>
+            <div class="min-w-0 flex-1 max-w-[90%]">
+              <div class="${bubblePad} rounded-2xl rounded-tl-sm bg-white border border-slate-200 text-nearbuy-charcoal leading-relaxed shadow-sm">
+                ${escapeHtml(msg.text)}
+              </div>
+              ${productsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const typingHtml = isTyping ? `
+        <div class="flex items-start gap-2.5">
+          <div class="${isFullscreen ? "w-8 h-8" : "w-6 h-6"} rounded-full bg-nearbuy-mint border border-nearbuy-cobalt/15 p-1 flex items-center justify-center shrink-0">
+            <img src="${MASCOT_IMG}" alt="Nearbuy AI" class="w-full h-full object-contain" />
+          </div>
+          <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-white border border-slate-200 inline-flex items-center gap-1.5 shadow-sm">
+            <span class="typing-dot w-2 h-2 rounded-full bg-nearbuy-cobalt"></span>
+            <span class="typing-dot w-2 h-2 rounded-full bg-nearbuy-cobalt"></span>
+            <span class="typing-dot w-2 h-2 rounded-full bg-nearbuy-cobalt"></span>
+          </div>
+        </div>
+      ` : "";
+
+      return itemsHtml + typingHtml;
+    }
+
+    function renderAllMessages() {
+      const phoneBox = document.getElementById("phone-messages");
+      const fsBox = document.getElementById("fs-messages");
+      const fsScroll = document.getElementById("fs-chat-scroll");
+
+      if (phoneBox) {
+        phoneBox.innerHTML = buildMessagesHtml(false);
+        phoneBox.scrollTop = phoneBox.scrollHeight;
+      }
+      if (fsBox) {
+        fsBox.innerHTML = buildMessagesHtml(true);
+        if (fsScroll) fsScroll.scrollTop = fsScroll.scrollHeight;
+      }
+    }
+
+    function resetChat() {
+      isTyping = false;
+      chatHistory = [
+        {
+          role: "assistant",
+          isWelcome: true,
+          text: TRANSLATIONS[currentLang].chat_welcome,
+          products: []
+        }
+      ];
+      renderAllMessages();
+    }
+
+    // =========================================================================
+    // 10. LOCAL DEMO SEARCH & OPTIONAL FASTAPI BACKEND INTEGRATION
+    // =========================================================================
+    function searchLocalCatalog(rawQuery) {
+      const q = normalizeText(rawQuery);
+      const t = TRANSLATIONS[currentLang];
+
+      // Conversational greetings
+      if (/^(hola|hi|hello|hey|buenas|buenos dias|buenas tardes|good morning|good afternoon)[!.\s]*$/.test(q)) {
+        return { text: t.greeting_reply, products: [] };
+      }
+
+      // Honest out-of-stock case (umbrellas / paraguas)
+      if (q.includes("paraguas") || q.includes("umbrella")) {
+        return { text: t.no_umbrella_reply, products: [] };
+      }
+
+      // District detection
+      let requestedDistrict = null;
+      if (q.includes("salamanca")) requestedDistrict = "salamanca";
+      else if (q.includes("arguelles")) requestedDistrict = "arguelles";
+      else if (q.includes("tetuan")) requestedDistrict = "tetuan";
+
+      // Category detection
+      const categoryMatchers = [
+        { cat: "dress", terms: ["dress", "vestido", "vestidos", "ropa", "fashion", "moda"] },
+        { cat: "shoes", terms: ["shoe", "shoes", "zapato", "zapatos", "calzado", "sandal", "sandalia", "bailarina", "flats"] },
+        { cat: "toys", terms: ["toy", "toys", "juguete", "juguetes", "board", "game", "juego", "juegos", "peluche", "plush", "mesa"] },
+        { cat: "flowers", terms: ["flower", "flowers", "flor", "flores", "bouquet", "ramo", "rosa", "rosas", "hortensia"] },
+        { cat: "books", terms: ["book", "books", "libro", "libros", "cuaderno", "leer"] }
+      ];
+
+      let requestedCategory = null;
+      for (const m of categoryMatchers) {
+        if (m.terms.some((term) => q.includes(term))) {
+          requestedCategory = m.cat;
+          break;
+        }
+      }
+
+      // Score catalog items
+      const tokens = q.split(/[^a-z0-9ñ]+/).filter((w) => w.length >= 3);
+      let scored = LOCAL_CATALOG.map((item) => {
+        let score = 0;
+        const itemDistrict = normalizeText(item.district);
+        const itemName = normalizeText(item.product_name);
+        const itemStore = normalizeText(item.store_name);
+
+        if (requestedCategory && item.category === requestedCategory) score += 6;
+        if (requestedDistrict && itemDistrict === requestedDistrict) score += 4;
+
+        tokens.forEach((tok) => {
+          if (itemName.includes(tok)) score += 4;
+          if (itemStore.includes(tok)) score += 3;
+          if (item.keywords.some((kw) => normalizeText(kw).includes(tok))) score += 2;
+        });
+
+        return { item, score };
+      }).filter((entry) => entry.score > 0);
+
+      // If both category and district were asked, prioritize exact intersection
+      if (requestedCategory && requestedDistrict) {
+        const exact = scored.filter(
+          (e) => e.item.category === requestedCategory && normalizeText(e.item.district) === requestedDistrict
+        );
+        if (exact.length > 0) scored = exact;
+      }
+
+      scored.sort((a, b) => b.score - a.score);
+      const topProducts = scored.slice(0, 3).map((e) => e.item);
+
+      if (topProducts.length === 0) {
+        return { text: t.no_match_reply, products: [] };
+      }
+
+      return { text: t.found_intro, products: topProducts };
+    }
+
+    async function handleUserMessage(rawText) {
+      const text = String(rawText || "").trim();
+      if (!text || isTyping) return;
+
+      chatHistory.push({ role: "user", text, products: [] });
+      isTyping = true;
+      renderAllMessages();
+
+      try {
+        if (BACKEND_API_URL) {
+          const res = await fetch(BACKEND_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: text, language: currentLang })
+          });
+          if (!res.ok) throw new Error("Backend request failed");
+          const data = await res.json();
+          isTyping = false;
+          chatHistory.push({
+            role: "assistant",
+            text: data.reply || data.answer || TRANSLATIONS[currentLang].found_intro,
+            products: Array.isArray(data.products) ? data.products : []
+          });
+          renderAllMessages();
+          return;
+        }
+      } catch (err) {
+        console.warn("Falling back to local demo catalog:", err);
+      }
+
+      // Smooth simulated AI response delay for local MVP demo
+      setTimeout(() => {
+        const result = searchLocalCatalog(text);
+        isTyping = false;
+        chatHistory.push({
+          role: "assistant",
+          text: result.text,
+          products: result.products
+        });
+        renderAllMessages();
+      }, 480);
+    }
+
+    // =========================================================================
+    // 11. MACOS-STYLE CAMERA POV DIVE-IN & WINDOW EXPANSION ANIMATION
+    // =========================================================================
+    function getPhoneScreenClipInset() {
       const screen = document.getElementById("phone-screen");
-
-      if (screen) {
-        const r = screen.getBoundingClientRect();
-        const isVisibleInViewport = r.bottom > 48 && r.top < vh - 48 && r.right > 48 && r.left < vw - 48;
-        if (isVisibleInViewport) {
-          return {
-            top: r.top,
-            left: r.left,
-            right: r.right,
-            bottom: r.bottom,
-            width: r.width,
-            height: r.height
-          };
-        }
+      if (!screen) {
+        return { inset: "inset(15% 15% 15% 15% round 32px)", originX: "50%", originY: "50%" };
       }
-
-      // Clean centered fallback if user triggered from lower down the page
-      const w = Math.min(280, vw - 40);
-      const h = Math.min(580, vh - 64);
-      const left = (vw - w) / 2;
-      const top = (vh - h) / 2;
-      return { top, left, right: left + w, bottom: top + h, width: w, height: h };
+      const rect = screen.getBoundingClientRect();
+      const vw = window.innerWidth || 1;
+      const vh = window.innerHeight || 1;
+      const top = Math.max(0, rect.top);
+      const right = Math.max(0, vw - rect.right);
+      const bottom = Math.max(0, vh - rect.bottom);
+      const left = Math.max(0, rect.left);
+      const originX = `${Math.round(rect.left + rect.width / 2)}px`;
+      const originY = `${Math.round(rect.top + rect.height / 2)}px`;
+      return {
+        inset: `inset(${top}px ${right}px ${bottom}px ${left}px round 38px)`,
+        originX,
+        originY
+      };
     }
 
-    function buildClipInset(rect, vw, vh) {
-      const top = Math.max(0, Math.round(rect.top));
-      const right = Math.max(0, Math.round(vw - rect.right));
-      const bottom = Math.max(0, Math.round(vh - rect.bottom));
-      const left = Math.max(0, Math.round(rect.left));
-      return `inset(${top}px ${right}px ${bottom}px ${left}px round 34px)`;
-    }
-
-    function openFullscreenChat(initialQuery = null) {
-      const fsChat = document.getElementById("fullscreen-chat");
-      const fsInner = document.getElementById("fs-chat-inner");
-      const pageWrapper = document.getElementById("page-wrapper");
-      if (!fsChat || !fsInner || !pageWrapper) return;
-
-      if (isFullscreenOpen) {
-        if (initialQuery && typeof initialQuery === "string") {
-          sendChatMessage(initialQuery);
-        }
+    function openFullscreenChat(prefillQuery) {
+      if (isFullscreenOpen || isAnimatingModal) {
+        if (prefillQuery) handleUserMessage(prefillQuery);
         return;
       }
-      if (isAnimatingTransition) return;
 
+      isAnimatingModal = true;
       isFullscreenOpen = true;
-      isAnimatingTransition = true;
 
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const rect = getRestingPhoneScreenRect();
-      lastPhoneRect = rect;
+      const wrapper = document.getElementById("page-wrapper");
+      const overlay = document.getElementById("fullscreen-chat");
+      const inner = document.getElementById("fs-chat-inner");
+      const fsInput = document.getElementById("fs-chat-input");
 
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
+      const { inset, originX, originY } = getPhoneScreenClipInset();
 
-      // Step 1: Lock camera POV origin to smartphone screen center and dive in
-      pageWrapper.style.transformOrigin = `${cx}px ${cy}px`;
-      pageWrapper.style.transition = "transform 0.62s cubic-bezier(0.32, 0.72, 0, 1), filter 0.52s cubic-bezier(0.32, 0.72, 0, 1)";
-      void pageWrapper.offsetWidth;
-      pageWrapper.style.transform = "scale(1.38)";
-      pageWrapper.style.filter = "blur(8px)";
+      // Anchor page camera to the smartphone screen center
+      if (wrapper) {
+        wrapper.style.transformOrigin = `${originX} ${originY}`;
+        wrapper.style.transition = "transform 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 520ms cubic-bezier(0.22, 1, 0.36, 1)";
+      }
 
-      // Step 2: Position #fullscreen-chat clipped tightly to the smartphone screen
-      fsChat.style.transition = "none";
-      fsChat.style.display = "flex";
-      fsChat.style.pointerEvents = "auto";
-      fsChat.style.clipPath = buildClipInset(rect, vw, vh);
-      fsChat.style.transform = "scale(0.96)";
-      fsChat.style.opacity = "0";
-      fsChat.setAttribute("aria-hidden", "false");
-      fsInner.classList.remove("is-visible");
-
-      // Force single layout reflow to commit starting clip-path
-      void fsChat.offsetWidth;
+      // Prepare fullscreen overlay clipped exactly to the phone screen
+      overlay.style.display = "flex";
+      overlay.style.transition = "none";
+      overlay.style.clipPath = inset;
+      overlay.style.opacity = "0";
+      overlay.style.pointerEvents = "auto";
+      overlay.setAttribute("aria-hidden", "false");
+      if (inner) inner.classList.remove("is-visible");
 
       document.body.style.overflow = "hidden";
+      renderAllMessages();
 
-      // Step 3: ~90ms into the camera dive, seamlessly bloom window to fullscreen
-      setTimeout(() => {
-        if (!isFullscreenOpen) return;
-        fsChat.style.transition =
-          "clip-path 560ms cubic-bezier(0.22, 1, 0.36, 1), " +
-          "transform 560ms cubic-bezier(0.22, 1, 0.36, 1), " +
-          "opacity 360ms cubic-bezier(0.22, 1, 0.36, 1)";
-        fsChat.style.clipPath = "inset(0px 0px 0px 0px round 0px)";
-        fsChat.style.transform = "scale(1)";
-        fsChat.style.opacity = "1";
-      }, 90);
+      // Trigger synchronized macOS Camera POV dive-in + window expansion
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (wrapper) {
+            wrapper.style.transform = "scale(1.36)";
+            wrapper.style.filter = "blur(8px)";
+          }
+          overlay.style.transition = "clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease";
+          overlay.style.clipPath = "inset(0px 0px 0px 0px round 0px)";
+          overlay.style.opacity = "1";
 
-      // Step 4: Bloom inner chat interface cleanly like a native macOS app window
-      setTimeout(() => {
-        if (!isFullscreenOpen) return;
-        fsInner.classList.add("is-visible");
-        scrollChatToBottom();
-      }, 170);
-
-      // Step 5: Unlock animation guard, focus input, and dispatch chip query if any
-      setTimeout(() => {
-        isAnimatingTransition = false;
-        if (!isFullscreenOpen) return;
-        const fsInput = document.getElementById("fs-chat-input");
-        if (fsInput) fsInput.focus();
-        if (initialQuery && typeof initialQuery === "string") {
-          sendChatMessage(initialQuery);
-        }
-      }, 620);
+          setTimeout(() => {
+            if (inner) inner.classList.add("is-visible");
+            if (fsInput) fsInput.focus();
+            isAnimatingModal = false;
+            if (prefillQuery) handleUserMessage(prefillQuery);
+          }, 220);
+        });
+      });
     }
 
     function closeFullscreenChat() {
-      const fsChat = document.getElementById("fullscreen-chat");
-      const fsInner = document.getElementById("fs-chat-inner");
-      const pageWrapper = document.getElementById("page-wrapper");
-      if (!fsChat || !fsInner || !pageWrapper || !isFullscreenOpen || isAnimatingTransition) return;
+      if (!isFullscreenOpen || isAnimatingModal) return;
 
-      isFullscreenOpen = false;
-      isAnimatingTransition = true;
+      isAnimatingModal = true;
+      const wrapper = document.getElementById("page-wrapper");
+      const overlay = document.getElementById("fullscreen-chat");
+      const inner = document.getElementById("fs-chat-inner");
 
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const rect = lastPhoneRect || getRestingPhoneScreenRect();
+      if (inner) inner.classList.remove("is-visible");
 
-      // Step 1: Softly retract inner content & morph window back into smartphone screen
-      fsInner.classList.remove("is-visible");
-      fsChat.style.pointerEvents = "none";
-      fsChat.style.transition =
-        "clip-path 480ms cubic-bezier(0.32, 0.72, 0, 1), " +
-        "transform 480ms cubic-bezier(0.32, 0.72, 0, 1), " +
-        "opacity 420ms cubic-bezier(0.32, 0.72, 0, 1)";
-      fsChat.style.clipPath = buildClipInset(rect, vw, vh);
-      fsChat.style.transform = "scale(0.96)";
-      fsChat.style.opacity = "0";
-      fsChat.setAttribute("aria-hidden", "true");
+      // Compute return target (or centered fallback)
+      const { inset } = getPhoneScreenClipInset();
 
-      // Step 2: Simultaneously pull the camera back out on #page-wrapper
-      pageWrapper.style.transition = "transform 540ms cubic-bezier(0.32, 0.72, 0, 1), filter 540ms cubic-bezier(0.32, 0.72, 0, 1)";
-      pageWrapper.style.transform = "scale(1)";
-      pageWrapper.style.filter = "blur(0px)";
-
-      // Step 3: Clean up inline styles once reverse transition completes
-      setTimeout(() => {
-        isAnimatingTransition = false;
-        if (!isFullscreenOpen) {
-          fsChat.style.display = "none";
-          pageWrapper.style.transition = "";
-          pageWrapper.style.transform = "";
-          pageWrapper.style.filter = "";
-          pageWrapper.style.transformOrigin = "";
-          if (!currentLegalModalType) {
-            document.body.style.overflow = "";
-          }
-          scrollChatToBottom();
+      requestAnimationFrame(() => {
+        if (wrapper) {
+          wrapper.style.transition = "transform 460ms cubic-bezier(0.22, 1, 0.36, 1), filter 460ms cubic-bezier(0.22, 1, 0.36, 1)";
+          wrapper.style.transform = "scale(1)";
+          wrapper.style.filter = "blur(0px)";
         }
-      }, 550);
+
+        overlay.style.transition = "clip-path 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease 100ms";
+        overlay.style.clipPath = inset;
+        overlay.style.opacity = "0";
+        overlay.style.pointerEvents = "none";
+
+        setTimeout(() => {
+          overlay.style.display = "none";
+          overlay.setAttribute("aria-hidden", "true");
+          if (wrapper) {
+            wrapper.style.transform = "";
+            wrapper.style.filter = "";
+            wrapper.style.transition = "";
+            wrapper.style.transformOrigin = "";
+          }
+          document.body.style.overflow = "";
+          isFullscreenOpen = false;
+          isAnimatingModal = false;
+        }, 470);
+      });
     }
 
     // =========================================================================
-    // 9. MOBILE MENU & LEGAL MODALS
+    // 12. MOBILE MENU & LEGAL MODALS
     // =========================================================================
     function toggleMobileMenu() {
       const menu = document.getElementById("mobile-menu");
       if (menu) menu.classList.toggle("hidden");
     }
 
-    function openLegalModal(type) {
+    function openLegalModal(docKey) {
+      const doc = LEGAL_CONTENT[docKey] && LEGAL_CONTENT[docKey][currentLang];
+      if (!doc) return;
+      activeLegalDoc = docKey;
+
       const modal = document.getElementById("legal-modal");
       const titleEl = document.getElementById("legal-modal-title");
       const bodyEl = document.getElementById("legal-modal-body");
-      if (!modal || !titleEl || !bodyEl) return;
 
-      const t = TRANSLATIONS[currentLang];
-      currentLegalModalType = type;
+      if (titleEl) titleEl.textContent = doc.title;
+      if (bodyEl) bodyEl.innerHTML = doc.body;
 
-      if (type === "privacy") {
-        titleEl.textContent = t.legal_privacy_title;
-        bodyEl.innerHTML = t.legal_privacy_html;
-      } else {
-        titleEl.textContent = t.legal_terms_title;
-        bodyEl.innerHTML = t.legal_terms_html;
+      if (modal) {
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
       }
-
-      modal.classList.add("is-open");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
     }
 
     function closeLegalModal() {
+      activeLegalDoc = null;
       const modal = document.getElementById("legal-modal");
-      if (!modal) return;
-      modal.classList.remove("is-open");
-      modal.setAttribute("aria-hidden", "true");
-      currentLegalModalType = null;
-      if (!isFullscreenOpen) {
-        document.body.style.overflow = "";
+      if (modal) {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        if (!isFullscreenOpen) {
+          document.body.style.overflow = "";
+        }
       }
     }
 
     // =========================================================================
-    // 10. SYNCED CHAT ENGINE (SMARTPHONE + FULLSCREEN + LOCAL DEMO / LIVE API)
-    // =========================================================================
-    function renderQuickChips() {
-      const chips = TRANSLATIONS[currentLang].chips;
-
-      const phoneChips = document.getElementById("quick-chips");
-      if (phoneChips) {
-        phoneChips.innerHTML = "";
-        chips.forEach((chipText) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.textContent = chipText;
-          btn.className = "shrink-0 px-2.5 py-1 rounded-full bg-nearbuy-mint/85 hover:bg-nearbuy-mint text-nearbuy-cobalt text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap";
-          btn.addEventListener("click", () => openFullscreenChat(chipText));
-          phoneChips.appendChild(btn);
-        });
-      }
-
-      const fsChips = document.getElementById("fs-quick-chips");
-      if (fsChips) {
-        fsChips.innerHTML = "";
-        chips.forEach((chipText) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.textContent = chipText;
-          btn.className = "shrink-0 px-3.5 py-1.5 rounded-full bg-nearbuy-mint/85 hover:bg-nearbuy-mint text-nearbuy-cobalt text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap";
-          btn.addEventListener("click", () => sendChatMessage(chipText));
-          fsChips.appendChild(btn);
-        });
-      }
-    }
-
-    function scrollChatToBottom() {
-      const phoneScroll = document.getElementById("chat-messages");
-      if (phoneScroll) phoneScroll.scrollTop = phoneScroll.scrollHeight;
-
-      const fsScroll = document.getElementById("fs-chat-scroll");
-      if (fsScroll) fsScroll.scrollTop = fsScroll.scrollHeight;
-    }
-
-    function buildMessageHtml(msg, isFullscreen) {
-      const t = TRANSLATIONS[currentLang];
-
-      if (msg.role === "user") {
-        const bubbleClass = isFullscreen
-          ? "max-w-[82%] sm:max-w-[70%] rounded-2xl rounded-br-sm bg-nearbuy-cobalt text-white px-4 py-2.5 text-sm leading-relaxed shadow-sm"
-          : "max-w-[82%] rounded-2xl rounded-br-sm bg-nearbuy-cobalt text-white px-3.5 py-2 text-xs leading-relaxed shadow-sm";
-        return `
-          <div class="flex justify-end">
-            <div class="${bubbleClass}">${escapeHtml(msg.text)}</div>
-          </div>
-        `;
-      }
-
-      let cardsHtml = "";
-      if (Array.isArray(msg.items) && msg.items.length > 0) {
-        const gridClass = isFullscreen ? "mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3" : "mt-2 space-y-2";
-        cardsHtml = `<div class="${gridClass}">` + msg.items.map((item) => {
-          const hours = currentLang === "es" ? item.hours_es : item.hours_en;
-          const mapsUrl = buildMapsUrl(item.store_name, item.address);
-          const priceStr = typeof item.price === "number" ? `€${item.price.toFixed(2)}` : escapeHtml(item.price);
-
-          if (isFullscreen) {
-            return `
-              <div class="rounded-2xl bg-white border border-slate-200/90 p-3.5 flex gap-3.5 shadow-sm hover:border-nearbuy-cobalt/40 transition-colors">
-                <img
-                  src="${escapeHtml(item.image_url)}"
-                  alt="${escapeHtml(item.product_name)}"
-                  onerror="this.onerror=null;this.src='${FALLBACK_PRODUCT_IMG}';"
-                  class="w-20 h-20 rounded-xl object-cover bg-slate-100 shrink-0 border border-slate-100"
-                />
-                <div class="min-w-0 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div class="flex items-start justify-between gap-2">
-                      <p class="font-bold text-sm text-nearbuy-charcoal leading-snug">${escapeHtml(item.product_name)}</p>
-                      <span class="font-bold text-sm text-nearbuy-cobalt shrink-0">${priceStr}</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                      <span class="text-xs font-bold text-slate-700">${escapeHtml(item.store_name)}</span>
-                      <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">${escapeHtml(item.district)}</span>
-                      <span class="px-2 py-0.5 rounded-full bg-nearbuy-mint text-nearbuy-cobalt text-[10px] font-bold">${escapeHtml(t.stock_badge)}</span>
-                    </div>
-                    <p class="text-[11px] text-slate-500 mt-1 truncate">${escapeHtml(item.address)}</p>
-                    <p class="text-[11px] text-emerald-700 font-semibold mt-0.5">${escapeHtml(hours)}</p>
-                  </div>
-                  <a
-                    href="${mapsUrl}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-block mt-2 text-xs font-bold text-nearbuy-cobalt hover:underline"
-                  >
-                    ${escapeHtml(t.maps_cta)}
-                  </a>
-                </div>
-              </div>
-            `;
-          }
-
-          return `
-            <div class="rounded-xl bg-white border border-slate-200/90 p-2 flex gap-2.5 shadow-sm">
-              <img
-                src="${escapeHtml(item.image_url)}"
-                alt="${escapeHtml(item.product_name)}"
-                onerror="this.onerror=null;this.src='${FALLBACK_PRODUCT_IMG}';"
-                class="w-14 h-14 rounded-lg object-cover bg-slate-100 shrink-0 border border-slate-100"
-              />
-              <div class="min-w-0 flex-1 leading-snug">
-                <div class="flex items-start justify-between gap-1">
-                  <p class="font-bold text-[11px] text-nearbuy-charcoal truncate">${escapeHtml(item.product_name)}</p>
-                  <span class="font-bold text-[11px] text-nearbuy-cobalt shrink-0">${priceStr}</span>
-                </div>
-                <p class="text-[10px] font-semibold text-slate-600 truncate mt-0.5">${escapeHtml(item.store_name)} · ${escapeHtml(item.district)}</p>
-                <p class="text-[10px] text-emerald-700 font-medium mt-0.5">${escapeHtml(hours)}</p>
-                <a
-                  href="${mapsUrl}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-block mt-1 text-[10px] font-bold text-nearbuy-cobalt hover:underline"
-                >
-                  ${escapeHtml(t.maps_cta)}
-                </a>
-              </div>
-            </div>
-          `;
-        }).join("") + `</div>`;
-      }
-
-      const avatarSize = isFullscreen ? "w-8 h-8 p-1" : "w-6 h-6 p-0.5";
-      const containerWidth = isFullscreen ? "max-w-[90%] sm:max-w-[85%]" : "max-w-[85%]";
-      const bubbleClass = isFullscreen
-        ? "rounded-2xl rounded-tl-sm bg-white border border-slate-200/90 px-4 py-3 text-sm text-nearbuy-charcoal leading-relaxed shadow-sm"
-        : "rounded-2xl rounded-tl-sm bg-white border border-slate-200/90 px-3 py-2 text-xs text-nearbuy-charcoal leading-relaxed shadow-sm";
-
-      return `
-        <div class="flex items-start gap-2.5">
-          <div class="${avatarSize} rounded-full bg-nearbuy-mint border border-nearbuy-cobalt/15 flex items-center justify-center shrink-0 mt-0.5">
-            <img src="${MASCOT_IMG}" alt="Nearbuy" class="w-full h-full object-contain" />
-          </div>
-          <div class="${containerWidth} min-w-0">
-            <div class="${bubbleClass}">${escapeHtml(msg.text)}</div>
-            ${cardsHtml}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderChatHistory() {
-      const phoneMessages = document.getElementById("chat-messages");
-      const fsMessages = document.getElementById("fs-chat-messages");
-
-      if (phoneMessages) {
-        phoneMessages.innerHTML = chatHistory.map((m) => buildMessageHtml(m, false)).join("");
-      }
-      if (fsMessages) {
-        fsMessages.innerHTML = chatHistory.map((m) => buildMessageHtml(m, true)).join("");
-      }
-      scrollChatToBottom();
-    }
-
-    function showTypingIndicator() {
-      const targets = [
-        { el: document.getElementById("chat-messages"), fs: false },
-        { el: document.getElementById("fs-chat-messages"), fs: true }
-      ];
-      targets.forEach(({ el, fs }) => {
-        if (!el) return;
-        const loader = document.createElement("div");
-        loader.className = "chat-typing-indicator flex items-center gap-2.5";
-        const avatarSize = fs ? "w-8 h-8 p-1" : "w-6 h-6 p-0.5";
-        loader.innerHTML = `
-          <div class="${avatarSize} rounded-full bg-nearbuy-mint border border-nearbuy-cobalt/15 flex items-center justify-center shrink-0">
-            <img src="${MASCOT_IMG}" alt="Nearbuy" class="w-full h-full object-contain" />
-          </div>
-          <div class="rounded-2xl rounded-tl-sm bg-white border border-slate-200/90 px-3.5 py-2.5 flex items-center gap-1">
-            <span class="typing-dot w-1.5 h-1.5 rounded-full bg-nearbuy-cobalt"></span>
-            <span class="typing-dot w-1.5 h-1.5 rounded-full bg-nearbuy-cobalt"></span>
-            <span class="typing-dot w-1.5 h-1.5 rounded-full bg-nearbuy-cobalt"></span>
-          </div>
-        `;
-        el.appendChild(loader);
-      });
-      scrollChatToBottom();
-    }
-
-    function removeTypingIndicator() {
-      document.querySelectorAll(".chat-typing-indicator").forEach((el) => el.remove());
-    }
-
-    function resetChat() {
-      chatHistory = [{
-        role: "assistant",
-        text: TRANSLATIONS[currentLang].chat_welcome,
-        items: [],
-        isWelcome: true
-      }];
-      renderChatHistory();
-    }
-
-    function searchLocalCatalog(query) {
-      const t = TRANSLATIONS[currentLang];
-      const q = normalizeText(query);
-
-      // 1. Friendly conversational greetings
-      if (/^(hi|hello|hey|hola|buenas|buenos dias|buenas tardes)\b/.test(q) && q.split(/\s+/).length <= 4) {
-        return { text: t.chat_greeting_reply, items: [] };
-      }
-
-      // 2. Honest out-of-stock demo case (umbrella / paraguas)
-      if (q.includes("umbrella") || q.includes("paraguas")) {
-        return { text: t.chat_not_found_umbrella, items: [] };
-      }
-
-      // 3. Detect requested Madrid district
-      let districtFilter = null;
-      if (q.includes("arguelles")) districtFilter = "arguelles";
-      else if (q.includes("salamanca") || q.includes("goya") || q.includes("velazquez") || q.includes("ayala")) districtFilter = "salamanca";
-      else if (q.includes("tetuan") || q.includes("bravo murillo")) districtFilter = "tetuan";
-
-      // 4. Score catalog items against query tokens
-      const tokens = q.split(/[^a-z0-9]+/).filter((w) => w.length >= 2);
-      const scored = LOCAL_CATALOG.map((item) => {
-        let score = 0;
-        const itemDistrict = normalizeText(item.district);
-        const itemText = normalizeText(`${item.product_name} ${item.store_name} ${item.category} ${item.keywords.join(" ")}`);
-
-        tokens.forEach((tok) => {
-          if (item.keywords.some((kw) => normalizeText(kw) === tok)) {
-            score += 4;
-          } else if (itemText.includes(tok)) {
-            score += 2;
-          }
-        });
-
-        if (districtFilter && itemDistrict === districtFilter && score > 0) {
-          score += 5;
-        } else if (districtFilter && itemDistrict === districtFilter && tokens.length <= 3) {
-          score += 2;
-        }
-
-        return { item, score };
-      }).filter((entry) => entry.score > 0);
-
-      let matches = scored;
-      if (districtFilter) {
-        const districtOnly = scored.filter((e) => normalizeText(e.item.district) === districtFilter);
-        if (districtOnly.length > 0) {
-          matches = districtOnly;
-        }
-      }
-
-      matches.sort((a, b) => b.score - a.score);
-      const topItems = matches.slice(0, 4).map((e) => e.item);
-
-      if (topItems.length === 0) {
-        return { text: t.chat_not_found_generic, items: [] };
-      }
-
-      return { text: t.chat_found_prefix, items: topItems };
-    }
-
-    async function sendChatMessage(rawText) {
-      const text = String(rawText || "").trim();
-      if (!text || isWaitingResponse) return;
-
-      ["chat-input", "fs-chat-input"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.value = "";
-      });
-
-      isWaitingResponse = true;
-      chatHistory.push({ role: "user", text });
-      renderChatHistory();
-      showTypingIndicator();
-
-      try {
-        if (BACKEND_API_URL) {
-          // Live FastAPI backend integration (agent.py)
-          const response = await fetch(BACKEND_API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ message: text, lang: currentLang })
-          });
-          if (!response.ok) throw new Error("API error");
-          const data = await response.json();
-          removeTypingIndicator();
-          chatHistory.push({
-            role: "assistant",
-            text: data.reply || data.text || TRANSLATIONS[currentLang].chat_found_prefix,
-            items: Array.isArray(data.items) ? data.items : []
-          });
-          renderChatHistory();
-        } else {
-          // Local 12-product Madrid demo mode
-          await new Promise((resolve) => setTimeout(resolve, 460));
-          const result = searchLocalCatalog(text);
-          removeTypingIndicator();
-          chatHistory.push({
-            role: "assistant",
-            text: result.text,
-            items: result.items
-          });
-          renderChatHistory();
-        }
-      } catch (err) {
-        removeTypingIndicator();
-        const fallback = searchLocalCatalog(text);
-        chatHistory.push({
-          role: "assistant",
-          text: fallback.text,
-          items: fallback.items
-        });
-        renderChatHistory();
-      } finally {
-        isWaitingResponse = false;
-      }
-    }
-
-    // =========================================================================
-    // 11. INITIALIZATION
+    // 13. INITIALIZATION & EVENT LISTENERS
     // =========================================================================
     document.addEventListener("DOMContentLoaded", () => {
-      // Inject official mascot logo & shopping bags photo
+      // Inject official mascot logo across header, phone, fullscreen bar & footer
       ["header-logo-img", "phone-header-logo", "fs-header-logo", "footer-logo-img"].forEach((id) => {
         const img = document.getElementById(id);
         if (img) img.src = MASCOT_IMG;
       });
 
-      const bagsImg = document.getElementById("bags-photo-img");
-      if (bagsImg) bagsImg.src = BAGS_IMG;
-
-      // Apply configurable URLs
+      // Configure links from constants
       const merchantCta = document.getElementById("merchant-portal-cta");
-      if (merchantCta) merchantCta.href = MERCHANT_PORTAL_URL;
-
+      if (merchantCta && MERCHANT_PORTAL_URL) {
+        merchantCta.href = MERCHANT_PORTAL_URL;
+      }
       const igLink = document.getElementById("instagram-link");
-      if (igLink) igLink.href = INSTAGRAM_URL;
+      if (igLink && INSTAGRAM_URL) {
+        igLink.href = INSTAGRAM_URL;
+      }
 
-      // Smartphone form opens fullscreen chat with POV dive
-      const chatForm = document.getElementById("chat-form");
-      if (chatForm) {
-        chatForm.addEventListener("submit", (event) => {
-          event.preventDefault();
+      // Fullscreen chat composer submission
+      const fsForm = document.getElementById("fs-chat-form");
+      const fsInput = document.getElementById("fs-chat-input");
+      if (fsForm && fsInput) {
+        fsForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = fsInput.value.trim();
+          if (!val) return;
+          fsInput.value = "";
+          handleUserMessage(val);
+        });
+      }
+
+      // Prevent default on compact phone form & dive into fullscreen
+      const phoneForm = document.getElementById("chat-form");
+      if (phoneForm) {
+        phoneForm.addEventListener("submit", (e) => {
+          e.preventDefault();
           openFullscreenChat();
         });
       }
 
-      // Fullscreen form dispatches message
-      const fsChatForm = document.getElementById("fs-chat-form");
-      if (fsChatForm) {
-        fsChatForm.addEventListener("submit", (event) => {
-          event.preventDefault();
-          const input = document.getElementById("fs-chat-input");
-          if (input) sendChatMessage(input.value);
-        });
-      }
-
-      // Escape key closes active modal or pulls camera back from fullscreen chat
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-          const legalModal = document.getElementById("legal-modal");
-          if (legalModal && legalModal.classList.contains("is-open")) {
+      // Global Escape key handler
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (activeLegalDoc) {
             closeLegalModal();
           } else if (isFullscreenOpen) {
             closeFullscreenChat();
@@ -1838,7 +1912,8 @@
         }
       });
 
-      // Initialize in English ("en") by default
+      // Initialize chat history & default English language
+      resetChat();
       setLanguage("en");
     });
   </script>
