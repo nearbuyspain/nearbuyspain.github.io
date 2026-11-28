@@ -566,16 +566,30 @@
                 <video
                   id="nearbuy-demo-video"
                   class="w-full h-full object-cover rounded-2xl"
-                  controls
                   playsinline
-                  preload="metadata"
+                  preload="auto"
                 >
                   <source
                     src="./nearbuy.mp4"
                     type="video/mp4"
-                    onerror="document.getElementById('nearbuy-demo-video').classList.add('hidden'); document.getElementById('video-fallback').classList.remove('hidden');"
+                    onerror="document.getElementById('nearbuy-demo-video').classList.add('hidden'); document.getElementById('video-play-overlay').classList.add('hidden'); document.getElementById('video-fallback').classList.remove('hidden');"
                   />
                 </video>
+
+                <!-- Large Centered Play Button Overlay -->
+                <button
+                  type="button"
+                  id="video-play-overlay"
+                  onclick="playDemoVideo()"
+                  aria-label="Play Nearbuy demo video"
+                  class="group absolute inset-0 z-10 w-full h-full flex items-center justify-center bg-[#304EB0]/10 hover:bg-[#304EB0]/15 transition-colors cursor-pointer focus:outline-none"
+                >
+                  <span class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-nearbuy-cobalt group-hover:bg-nearbuy-cobaltDark text-white shadow-xl ring-8 ring-white/80 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+                    <svg class="w-9 h-9 sm:w-11 sm:h-11 translate-x-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                </button>
 
                 <!-- Clean Fallback if nearbuy.mp4 is not yet in the same folder -->
                 <div id="video-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#F4F8FC]">
@@ -685,6 +699,59 @@
            6. SECTION 4: FOR LOCAL SHOPS (PURE WHITE #FFFFFF)
            ===================================================================== -->
       <section id="shops" class="bg-white border-t border-slate-200 text-nearbuy-charcoal py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+          <!-- Header -->
+          <div class="max-w-3xl space-y-3">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-nearbuy-mint text-nearbuy-cobalt text-xs font-extrabold tracking-wider uppercase" data-i18n="shops_eyebrow">
+              FOR LOCAL SHOPS
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-[1.12] tracking-tight text-nearbuy-charcoal" data-i18n="shops_title">
+              Built for solo shopkeepers, not tech teams.
+            </h2>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed" data-i18n="shops_desc">
+              Keep your focus on the counter. Nearbuy connects directly to your existing POS system so neighbors searching online find your shelves automatically.
+            </p>
+          </div>
+
+          <!-- 4-Step Automated TPV Sync Flow -->
+          <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+              <div class="rounded-2xl bg-white border border-slate-200 p-4 flex items-center gap-3 shadow-sm">
+                <span class="w-9 h-9 rounded-xl bg-nearbuy-cobalt text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+                <p class="font-display font-bold text-sm text-nearbuy-charcoal" data-i18n="tpv_1">Your current POS</p>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-200 p-4 flex items-center gap-3 shadow-sm">
+                <span class="w-9 h-9 rounded-xl bg-nearbuy-cobalt text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+                <p class="font-display font-bold text-sm text-nearbuy-charcoal" data-i18n="tpv_2">Automated inventory export</p>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-200 p-4 flex items-center gap-3 shadow-sm">
+                <span class="w-9 h-9 rounded-xl bg-nearbuy-cobalt text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+                <p class="font-display font-bold text-sm text-nearbuy-charcoal" data-i18n="tpv_3">Visible in Nearbuy AI</p>
+              </div>
+              <div class="rounded-2xl bg-nearbuy-mint/70 border border-nearbuy-cobalt/20 p-4 flex items-center gap-3 shadow-sm">
+                <span class="w-9 h-9 rounded-xl bg-nearbuy-cobalt text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0">4</span>
+                <p class="font-display font-bold text-sm text-nearbuy-cobalt" data-i18n="tpv_4">Neighbors at your door</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Symmetric 3-Column Merchant Benefits -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="rounded-2xl bg-white border border-slate-200 p-7 flex flex-col justify-between space-y-3 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt flex items-center justify-center font-extrabold">✓</div>
+              <h3 class="font-display font-bold text-lg text-nearbuy-charcoal" data-i18n="shop_feat_1_title">Automated POS sync</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="shop_feat_1_desc">
+                Automatic export of the digital inventory already in your POS/TPV. Zero manual uploads.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-7 flex flex-col justify-between space-y-3 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt flex items-center justify-center font-extrabold">✓</div>
+              <h3 class="font-display font-bold text-lg text-nearbuy-charcoal" data-i18n="shop_feat_2_title">5-minute onboarding</h3>
+              <p class="text-sm text-slate-600 leading-relaxed" data-i18n="shop_feat_2_desc">
+                No website needed, no marketing department required. Built for shops with 1 to 5 people.
+              </p>
             </div>
 
             <div class="rounded-2xl bg-white border border-slate-200 p-7 flex flex-col justify-between space-y-3 shadow-sm">
@@ -1214,12 +1281,13 @@
     let isTyping = false;
     let activeLegalDoc = null;
     let chatHistory = [];
+    let hasStartedDemoVideo = false;
 
     // =========================================================================
     // 7. HELPER FUNCTIONS
     // =========================================================================
     function escapeHtml(str) {
-      return String(str || "")
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -1235,28 +1303,26 @@
         .trim();
     }
 
-    function formatPrice(val) {
-      const num = Number(val);
-      if (Number.isNaN(num)) return "";
-      return num.toFixed(2).replace(".", ",") + " €";
+    function formatPrice(price) {
+      return Number(price).toFixed(2).replace(".", ",") + " €";
     }
 
     function buildMapsUrl(item) {
-      const query = encodeURIComponent(`${item.store_name}, ${item.address || item.district + ", Madrid"}`);
-      return `https://www.google.com/maps/search/?api=1&query=${query}`;
+      const q = encodeURIComponent(`${item.store_name}, ${item.address}`);
+      return `https://www.google.com/maps/search/?api=1&query=${q}`;
     }
 
     // =========================================================================
-    // 8. LANGUAGE SWITCHING (EN DEFAULT | ES)
+    // 8. BILINGUAL I18N CONTROLLER
     // =========================================================================
     function setLanguage(lang) {
-      if (lang !== "en" && lang !== "es") return;
+      if (!TRANSLATIONS[lang]) return;
       currentLang = lang;
-      document.documentElement.lang = lang;
-
       const t = TRANSLATIONS[lang];
 
-      // Update all data-i18n nodes
+      document.documentElement.lang = lang;
+
+      // Translate all static [data-i18n] nodes
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (t[key] !== undefined) {
@@ -1270,204 +1336,323 @@
       if (phoneInput) phoneInput.placeholder = t.chat_placeholder;
       if (fsInput) fsInput.placeholder = t.chat_placeholder;
 
-      // Update live API badge if configured
-      const statusText = document.getElementById("chat-status-text");
-      if (statusText) {
-        statusText.textContent = BACKEND_API_URL ? t.phone_live_api : t.phone_online;
+      // Update online / live API status label
+      const statusEl = document.getElementById("chat-status-text");
+      if (statusEl) {
+        statusEl.textContent = BACKEND_API_URL ? t.phone_live_api : t.phone_online;
       }
 
-      // Update EN | ES pill states in both header & fullscreen top bar
-      const togglePairs = [
-        { en: document.getElementById("lang-en"), es: document.getElementById("lang-es") },
-        { en: document.getElementById("fs-lang-en"), es: document.getElementById("fs-lang-es") }
-      ];
+      // Sync EN | ES pill states in both header and fullscreen bar
+      [
+        ["lang-en", "lang-es"],
+        ["fs-lang-en", "fs-lang-es"]
+      ].forEach(([enId, esId]) => {
+        const enBtn = document.getElementById(enId);
+        const esBtn = document.getElementById(esId);
+        if (!enBtn || !esBtn) return;
 
-      togglePairs.forEach(({ en, es }) => {
-        if (!en || !es) return;
         if (lang === "en") {
-          en.className = "px-3 py-1.5 rounded-full bg-nearbuy-cobalt text-white transition-colors cursor-pointer";
-          es.className = "px-3 py-1.5 rounded-full text-nearbuy-charcoal/70 hover:text-nearbuy-charcoal transition-colors cursor-pointer";
+          enBtn.className = "px-3 py-1.5 rounded-full bg-nearbuy-cobalt text-white transition-colors cursor-pointer";
+          esBtn.className = "px-3 py-1.5 rounded-full text-nearbuy-charcoal/70 hover:text-nearbuy-charcoal transition-colors cursor-pointer";
         } else {
-          es.className = "px-3 py-1.5 rounded-full bg-nearbuy-cobalt text-white transition-colors cursor-pointer";
-          en.className = "px-3 py-1.5 rounded-full text-nearbuy-charcoal/70 hover:text-nearbuy-charcoal transition-colors cursor-pointer";
+          esBtn.className = "px-3 py-1.5 rounded-full bg-nearbuy-cobalt text-white transition-colors cursor-pointer";
+          enBtn.className = "px-3 py-1.5 rounded-full text-nearbuy-charcoal/70 hover:text-nearbuy-charcoal transition-colors cursor-pointer";
         }
       });
 
-      // Keep welcome message translated if it is the initial greeting
-      if (chatHistory.length > 0 && chatHistory[0].isWelcome) {
+      // Update initial welcome message if present
+      if (chatHistory.length > 0 && chatHistory[0].type === "welcome") {
         chatHistory[0].text = t.chat_welcome;
       }
 
+      // Re-render chips and chat messages
       renderQuickChips();
-      renderAllMessages();
+      renderChat();
 
-      // Re-render legal modal if currently open
+      // Update legal modal live if open
       if (activeLegalDoc) {
-        openLegalModal(activeLegalDoc);
+        const doc = LEGAL_CONTENT[activeLegalDoc][lang];
+        const titleEl = document.getElementById("legal-modal-title");
+        const bodyEl = document.getElementById("legal-modal-body");
+        if (titleEl) titleEl.textContent = doc.title;
+        if (bodyEl) bodyEl.innerHTML = doc.body;
       }
     }
 
     // =========================================================================
-    // 9. CHAT RENDERING (SYNCED BETWEEN SMARTPHONE & FULLSCREEN VIEW)
+    // 9. CHAT RENDERING (SYNCED SMARTPHONE + FULLSCREEN VIEW)
     // =========================================================================
     function renderQuickChips() {
-      const chips = TRANSLATIONS[currentLang].chips;
-      const phoneContainer = document.getElementById("quick-chips");
-      const fsContainer = document.getElementById("fs-quick-chips");
+      const chips = TRANSLATIONS[currentLang].chips || [];
+      const phoneStrip = document.getElementById("quick-chips");
+      const fsStrip = document.getElementById("fs-quick-chips");
 
-      const makeChipHtml = (label, compact) => {
-        const cls = compact
-          ? "shrink-0 px-2.5 py-1 rounded-full bg-nearbuy-mint/80 hover:bg-nearbuy-cobalt text-nearbuy-cobalt hover:text-white text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap"
-          : "shrink-0 px-3.5 py-1.5 rounded-full bg-nearbuy-mint/80 hover:bg-nearbuy-cobalt text-nearbuy-cobalt hover:text-white text-xs font-bold transition-colors cursor-pointer whitespace-nowrap";
-        return `<button type="button" class="${cls}" data-chip="${escapeHtml(label)}">${escapeHtml(label)}</button>`;
-      };
+      if (phoneStrip) {
+        phoneStrip.innerHTML = chips
+          .map((chip) => {
+            const safe = escapeHtml(chip);
+            return `<button type="button" data-chip="${safe}" class="phone-chip shrink-0 px-2.5 py-1 rounded-full bg-nearbuy-mint/75 hover:bg-nearbuy-cobalt hover:text-white text-nearbuy-cobalt text-[11px] font-semibold transition-colors cursor-pointer">${safe}</button>`;
+          })
+          .join("");
 
-      if (phoneContainer) {
-        phoneContainer.innerHTML = chips.map((c) => makeChipHtml(c, true)).join("");
-        phoneContainer.querySelectorAll("button").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const text = btn.getAttribute("data-chip");
-            openFullscreenChat(text);
-          });
+        phoneStrip.querySelectorAll(".phone-chip").forEach((btn) => {
+          btn.addEventListener("click", () => openFullscreenChat(btn.getAttribute("data-chip")));
         });
       }
 
-      if (fsContainer) {
-        fsContainer.innerHTML = chips.map((c) => makeChipHtml(c, false)).join("");
-        fsContainer.querySelectorAll("button").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const text = btn.getAttribute("data-chip");
-            handleUserMessage(text);
-          });
+      if (fsStrip) {
+        fsStrip.innerHTML = chips
+          .map((chip) => {
+            const safe = escapeHtml(chip);
+            return `<button type="button" data-chip="${safe}" class="fs-chip shrink-0 px-3.5 py-1.5 rounded-full bg-nearbuy-mint/80 hover:bg-nearbuy-cobalt hover:text-white text-nearbuy-cobalt text-xs font-semibold transition-colors cursor-pointer">${safe}</button>`;
+          })
+          .join("");
+
+        fsStrip.querySelectorAll(".fs-chip").forEach((btn) => {
+          btn.addEventListener("click", () => handleUserMessage(btn.getAttribute("data-chip")));
         });
       }
     }
 
-    function renderProductCardHtml(item, isFullscreen) {
+    function renderProductCard(item, compact) {
       const t = TRANSLATIONS[currentLang];
-      const tag = currentLang === "es" ? (item.communityTag_es || item.district) : (item.communityTag_en || item.district);
-      const hours = currentLang === "es" ? (item.hours_es || "") : (item.hours_en || "");
-      const imgSrc = item.image_url || FALLBACK_PRODUCT_IMG;
+      const tag = currentLang === "es" ? item.communityTag_es : item.communityTag_en;
+      const hours = currentLang === "es" ? item.hours_es : item.hours_en;
       const mapsUrl = buildMapsUrl(item);
 
-      if (!isFullscreen) {
+      if (compact) {
         return `
-          <div class="rounded-2xl bg-white border border-slate-200 p-2.5 flex gap-2.5 shadow-sm">
+          <div class="rounded-2xl bg-white border border-slate-200 p-2.5 flex items-center gap-2.5 shadow-sm">
             <img
-              src="${escapeHtml(imgSrc)}"
+              src="${escapeHtml(item.image_url)}"
               alt="${escapeHtml(item.product_name)}"
-              onerror="this.onerror=null;this.src='${FALLBACK_PRODUCT_IMG}';"
-              class="w-14 h-14 rounded-xl object-cover bg-slate-100 shrink-0"
+              onerror="this.onerror=null; this.src='${FALLBACK_PRODUCT_IMG}';"
+              class="w-12 h-12 rounded-xl object-cover bg-slate-100 shrink-0"
             />
-            <div class="min-w-0 flex-1 space-y-1">
-              <p class="text-[10px] font-bold text-nearbuy-cobalt truncate">${escapeHtml(tag)}</p>
-              <p class="text-xs font-bold text-nearbuy-charcoal leading-snug line-clamp-2">${escapeHtml(item.product_name)}</p>
-              <div class="flex items-center justify-between gap-2 pt-0.5">
-                <span class="text-xs font-extrabold text-nearbuy-cobalt">${escapeHtml(formatPrice(item.price))}</span>
-                <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">${escapeHtml(item.stock)} ${escapeHtml(t.stock_label)}</span>
+            <div class="min-w-0 flex-1 leading-snug">
+              <p class="font-display font-bold text-[11px] text-nearbuy-charcoal truncate">${escapeHtml(item.product_name)}</p>
+              <p class="text-[10px] text-slate-500 truncate">${escapeHtml(item.store_name)} · ${escapeHtml(item.district)}</p>
+              <div class="mt-1 flex items-center justify-between gap-1">
+                <span class="font-bold text-[11px] text-nearbuy-cobalt">${formatPrice(item.price)}</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[9px] font-bold">${item.stock} ${escapeHtml(t.stock_label)}</span>
               </div>
-              <p class="text-[10px] text-slate-500 truncate">${escapeHtml(item.store_name)}</p>
             </div>
           </div>
         `;
       }
 
       return `
-        <div class="rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 flex flex-col sm:flex-row gap-3.5 shadow-sm hover:border-nearbuy-cobalt/40 transition-colors">
+        <article class="rounded-2xl bg-white border border-slate-200 p-3.5 sm:p-4 flex flex-col sm:flex-row gap-3.5 shadow-sm hover:border-nearbuy-cobalt/35 transition-colors">
           <img
-            src="${escapeHtml(imgSrc)}"
+            src="${escapeHtml(item.image_url)}"
             alt="${escapeHtml(item.product_name)}"
-            onerror="this.onerror=null;this.src='${FALLBACK_PRODUCT_IMG}';"
-            class="w-full sm:w-24 h-40 sm:h-24 rounded-xl object-cover bg-slate-100 shrink-0"
+            onerror="this.onerror=null; this.src='${FALLBACK_PRODUCT_IMG}';"
+            class="w-full sm:w-24 h-36 sm:h-24 rounded-xl object-cover bg-slate-100 shrink-0"
           />
           <div class="min-w-0 flex-1 flex flex-col justify-between gap-2">
-            <div class="space-y-1">
+            <div>
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="inline-block px-2.5 py-0.5 rounded-full bg-nearbuy-mint text-nearbuy-cobalt text-[11px] font-bold">${escapeHtml(tag)}</span>
-                <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">${escapeHtml(item.stock)} ${escapeHtml(t.stock_label)}</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  ${item.stock} ${escapeHtml(t.stock_label)}
+                </span>
               </div>
-              <h4 class="font-display font-bold text-sm sm:text-base text-nearbuy-charcoal leading-snug">${escapeHtml(item.product_name)}</h4>
-              <p class="text-xs text-slate-600 font-medium">${escapeHtml(item.store_name)} · ${escapeHtml(item.address || item.district)}</p>
-              ${hours ? `<p class="text-[11px] text-slate-500">${escapeHtml(hours)}</p>` : ""}
+              <h4 class="mt-1.5 font-display font-bold text-sm sm:text-base text-nearbuy-charcoal leading-snug">${escapeHtml(item.product_name)}</h4>
+              <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(item.store_name)} · ${escapeHtml(item.address)}</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(hours)}</p>
             </div>
-            <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
-              <span class="font-display font-extrabold text-base text-nearbuy-cobalt">${escapeHtml(formatPrice(item.price))}</span>
+            <div class="pt-1 flex items-center justify-between gap-3 border-t border-slate-100">
+              <span class="font-display font-extrabold text-base text-nearbuy-cobalt">${formatPrice(item.price)}</span>
               <a
-                href="${escapeHtml(mapsUrl)}"
+                href="${mapsUrl}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-xs font-bold text-nearbuy-cobalt hover:text-nearbuy-cobaltDark underline underline-offset-2"
+                class="inline-flex items-center gap-1 text-xs font-bold text-nearbuy-cobalt hover:text-nearbuy-cobaltDark transition-colors"
               >
                 ${escapeHtml(t.maps_cta)}
               </a>
             </div>
           </div>
-        </div>
+        </article>
       `;
     }
 
-    function buildMessagesHtml(isFullscreen) {
-      const itemsHtml = chatHistory.map((msg) => {
-        if (msg.role === "user") {
-          const pad = isFullscreen ? "px-4 py-2.5 text-sm max-w-[80%]" : "px-3 py-2 text-xs max-w-[84%]";
-          return `
-            <div class="flex justify-end">
-              <div class="${pad} rounded-2xl rounded-br-sm bg-nearbuy-cobalt text-white leading-relaxed shadow-sm">
-                ${escapeHtml(msg.text)}
+    function renderChat() {
+      const phoneBox = document.getElementById("phone-messages");
+      const fsBox = document.getElementById("fs-messages");
+
+      const buildStreamHtml = (compact) => {
+        const bubbleTextSize = compact ? "text-[11.5px]" : "text-sm";
+        const bubblePad = compact ? "px-3 py-2" : "px-4 py-3";
+        const maxW = compact ? "max-w-[88%]" : "max-w-[85%]";
+
+        let html = chatHistory
+          .map((msg) => {
+            if (msg.role === "user") {
+              return `
+                <div class="flex justify-end">
+                  <div class="${maxW} rounded-2xl rounded-br-sm bg-nearbuy-cobalt text-white ${bubblePad} ${bubbleTextSize} leading-relaxed shadow-sm">
+                    ${escapeHtml(msg.text)}
+                  </div>
+                </div>
+              `;
+            }
+
+            const productsHtml =
+              msg.products && msg.products.length > 0
+                ? `<div class="mt-2.5 space-y-2">${msg.products.map((p) => renderProductCard(p, compact)).join("")}</div>`
+                : "";
+
+            return `
+              <div class="flex justify-start">
+                <div class="${compact ? "w-full" : "w-full max-w-[92%]"}">
+                  <div class="inline-block ${maxW} rounded-2xl rounded-bl-sm bg-white border border-slate-200 text-nearbuy-charcoal ${bubblePad} ${bubbleTextSize} leading-relaxed shadow-sm">
+                    ${escapeHtml(msg.text)}
+                  </div>
+                  ${productsHtml}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        if (isTyping) {
+          html += `
+            <div class="flex justify-start">
+              <div class="inline-flex items-center gap-1.5 rounded-2xl rounded-bl-sm bg-white border border-slate-200 px-3.5 py-2.5 shadow-sm">
+                <span class="typing-dot w-1.5 h-1.5 rounded-full bg-nearbuy-cobalt"></span>
+                <span class="typing-dot w-1.5 h-1.5 rounded-full bg-nearbuy-cobalt"></span>
+                <span class="typing-dot w-1.5 h-1.5 rounded-full bg-nearbuy-cobalt"></span>
               </div>
             </div>
           `;
         }
 
-        const bubblePad = isFullscreen ? "px-4 py-3 text-sm" : "px-3 py-2.5 text-xs";
-        const avatarSize = isFullscreen ? "w-8 h-8" : "w-6 h-6";
-        const productsHtml = Array.isArray(msg.products) && msg.products.length > 0
-          ? `<div class="mt-2.5 space-y-2.5">${msg.products.map((p) => renderProductCardHtml(p, isFullscreen)).join("")}</div>`
-          : "";
-
-        return `
-          <div class="flex items-start gap-2.5">
-            <div class="${avatarSize} rounded-full bg-nearbuy-mint border border-nearbuy-cobalt/15 p-1 flex items-center justify-center shrink-0 mt-0.5">
-              <img src="${MASCOT_IMG}" alt="Nearbuy AI" class="w-full h-full object-contain" />
-            </div>
-            <div class="min-w-0 flex-1 max-w-[90%]">
-              <div class="${bubblePad} rounded-2xl rounded-tl-sm bg-white border border-slate-200 text-nearbuy-charcoal leading-relaxed shadow-sm">
-                ${escapeHtml(msg.text)}
-              </div>
-              ${productsHtml}
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const typingHtml = isTyping ? `
-        <div class="flex items-start gap-2.5">
-          <div class="${isFullscreen ? "w-8 h-8" : "w-6 h-6"} rounded-full bg-nearbuy-mint border border-nearbuy-cobalt/15 p-1 flex items-center justify-center shrink-0">
-            <img src="${MASCOT_IMG}" alt="Nearbuy AI" class="w-full h-full object-contain" />
-          </div>
-          <div class="px-4 py-3 rounded-2xl rounded-tl-sm bg-white border border-slate-200 inline-flex items-center gap-1.5 shadow-sm">
-            <span class="typing-dot w-2 h-2 rounded-full bg-nearbuy-cobalt"></span>
-            <span class="typing-dot w-2 h-2 rounded-full bg-nearbuy-cobalt"></span>
-            <span class="typing-dot w-2 h-2 rounded-full bg-nearbuy-cobalt"></span>
-          </div>
-        </div>
-      ` : "";
-
-      return itemsHtml + typingHtml;
-    }
-
-    function renderAllMessages() {
-      const phoneBox = document.getElementById("phone-messages");
-      const fsBox = document.getElementById("fs-messages");
-      const fsScroll = document.getElementById("fs-chat-scroll");
+        return html;
+      };
 
       if (phoneBox) {
-        phoneBox.innerHTML = buildMessagesHtml(false);
+        phoneBox.innerHTML = buildStreamHtml(true);
         phoneBox.scrollTop = phoneBox.scrollHeight;
       }
+
       if (fsBox) {
-        fsBox.innerHTML = buildMessagesHtml(true);
+        fsBox.innerHTML = buildStreamHtml(false);
+        const fsScroll = document.getElementById("fs-chat-scroll");
         if (fsScroll) fsScroll.scrollTop = fsScroll.scrollHeight;
+      }
+    }
+
+    // =========================================================================
+    // 10. LOCAL CATALOG SEARCH & CHAT HANDLER
+    // =========================================================================
+    function searchLocalCatalog(rawQuery) {
+      const t = TRANSLATIONS[currentLang];
+      const q = normalizeText(rawQuery);
+
+      // Friendly greeting detection
+      if (/^(hi|hello|hey|hola|buenas|buenos dias|buenas tardes)[!.,\s]*$/.test(q)) {
+        return { text: t.greeting_reply, products: [] };
+      }
+
+      // Explicit out-of-stock umbrella scenario
+      if (q.includes("umbrella") || q.includes("paragua")) {
+        return { text: t.no_umbrella_reply, products: [] };
+      }
+
+      // Detect district filter if mentioned
+      const districts = [
+        { key: "arguelles", label: "Argüelles" },
+        { key: "salamanca", label: "Salamanca" },
+        { key: "tetuan", label: "Tetuán" }
+      ];
+      const matchedDistrict = districts.find((d) => q.includes(d.key));
+
+      // Tokenize query (ignore very short stop words)
+      const tokens = q.split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
+
+      const scored = LOCAL_CATALOG.map((item) => {
+        let score = 0;
+        const searchable = normalizeText(
+          `${item.product_name} ${item.store_name} ${item.district} ${item.category} ${item.keywords.join(" ")}`
+        );
+
+        tokens.forEach((tok) => {
+          if (item.keywords.some((kw) => normalizeText(kw).includes(tok) || tok.includes(normalizeText(kw)))) {
+            score += 3;
+          } else if (searchable.includes(tok)) {
+            score += 2;
+          }
+        });
+
+        if (matchedDistrict && normalizeText(item.district) === matchedDistrict.key) {
+          score += score > 0 ? 4 : 1;
+        }
+
+        return { item, score };
+      }).filter((entry) => entry.score > 0);
+
+      // If district was requested and we have matches in that district, prioritize them
+      let results = scored.sort((a, b) => b.score - a.score).map((s) => s.item);
+      if (matchedDistrict) {
+        const inDistrict = results.filter((p) => normalizeText(p.district) === matchedDistrict.key);
+        if (inDistrict.length > 0) {
+          results = inDistrict;
+        }
+      }
+
+      if (results.length === 0) {
+        return { text: t.no_match_reply, products: [] };
+      }
+
+      return {
+        text: t.found_intro,
+        products: results.slice(0, 4)
+      };
+    }
+
+    async function handleUserMessage(rawText) {
+      const text = String(rawText || "").trim();
+      if (!text || isTyping) return;
+
+      chatHistory.push({ role: "user", text });
+      isTyping = true;
+      renderChat();
+
+      try {
+        if (BACKEND_API_URL) {
+          const response = await fetch(BACKEND_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: text, lang: currentLang })
+          });
+          if (!response.ok) throw new Error("API error");
+          const data = await response.json();
+          chatHistory.push({
+            role: "assistant",
+            text: data.reply || TRANSLATIONS[currentLang].found_intro,
+            products: Array.isArray(data.products) ? data.products : []
+          });
+        } else {
+          await new Promise((resolve) => setTimeout(resolve, 460));
+          const localResult = searchLocalCatalog(text);
+          chatHistory.push({
+            role: "assistant",
+            text: localResult.text,
+            products: localResult.products
+          });
+        }
+      } catch (err) {
+        const fallbackResult = searchLocalCatalog(text);
+        chatHistory.push({
+          role: "assistant",
+          text: fallbackResult.text,
+          products: fallbackResult.products
+        });
+      } finally {
+        isTyping = false;
+        renderChat();
       }
     }
 
@@ -1476,156 +1661,36 @@
       chatHistory = [
         {
           role: "assistant",
-          isWelcome: true,
-          text: TRANSLATIONS[currentLang].chat_welcome,
-          products: []
+          type: "welcome",
+          text: TRANSLATIONS[currentLang].chat_welcome
         }
       ];
-      renderAllMessages();
-    }
-
-    // =========================================================================
-    // 10. LOCAL DEMO SEARCH & OPTIONAL FASTAPI BACKEND INTEGRATION
-    // =========================================================================
-    function searchLocalCatalog(rawQuery) {
-      const q = normalizeText(rawQuery);
-      const t = TRANSLATIONS[currentLang];
-
-      // Conversational greetings
-      if (/^(hola|hi|hello|hey|buenas|buenos dias|buenas tardes|good morning|good afternoon)[!.\s]*$/.test(q)) {
-        return { text: t.greeting_reply, products: [] };
-      }
-
-      // Honest out-of-stock case (umbrellas / paraguas)
-      if (q.includes("paraguas") || q.includes("umbrella")) {
-        return { text: t.no_umbrella_reply, products: [] };
-      }
-
-      // District detection
-      let requestedDistrict = null;
-      if (q.includes("salamanca")) requestedDistrict = "salamanca";
-      else if (q.includes("arguelles")) requestedDistrict = "arguelles";
-      else if (q.includes("tetuan")) requestedDistrict = "tetuan";
-
-      // Category detection
-      const categoryMatchers = [
-        { cat: "dress", terms: ["dress", "vestido", "vestidos", "ropa", "fashion", "moda"] },
-        { cat: "shoes", terms: ["shoe", "shoes", "zapato", "zapatos", "calzado", "sandal", "sandalia", "bailarina", "flats"] },
-        { cat: "toys", terms: ["toy", "toys", "juguete", "juguetes", "board", "game", "juego", "juegos", "peluche", "plush", "mesa"] },
-        { cat: "flowers", terms: ["flower", "flowers", "flor", "flores", "bouquet", "ramo", "rosa", "rosas", "hortensia"] },
-        { cat: "books", terms: ["book", "books", "libro", "libros", "cuaderno", "leer"] }
-      ];
-
-      let requestedCategory = null;
-      for (const m of categoryMatchers) {
-        if (m.terms.some((term) => q.includes(term))) {
-          requestedCategory = m.cat;
-          break;
-        }
-      }
-
-      // Score catalog items
-      const tokens = q.split(/[^a-z0-9ñ]+/).filter((w) => w.length >= 3);
-      let scored = LOCAL_CATALOG.map((item) => {
-        let score = 0;
-        const itemDistrict = normalizeText(item.district);
-        const itemName = normalizeText(item.product_name);
-        const itemStore = normalizeText(item.store_name);
-
-        if (requestedCategory && item.category === requestedCategory) score += 6;
-        if (requestedDistrict && itemDistrict === requestedDistrict) score += 4;
-
-        tokens.forEach((tok) => {
-          if (itemName.includes(tok)) score += 4;
-          if (itemStore.includes(tok)) score += 3;
-          if (item.keywords.some((kw) => normalizeText(kw).includes(tok))) score += 2;
-        });
-
-        return { item, score };
-      }).filter((entry) => entry.score > 0);
-
-      // If both category and district were asked, prioritize exact intersection
-      if (requestedCategory && requestedDistrict) {
-        const exact = scored.filter(
-          (e) => e.item.category === requestedCategory && normalizeText(e.item.district) === requestedDistrict
-        );
-        if (exact.length > 0) scored = exact;
-      }
-
-      scored.sort((a, b) => b.score - a.score);
-      const topProducts = scored.slice(0, 3).map((e) => e.item);
-
-      if (topProducts.length === 0) {
-        return { text: t.no_match_reply, products: [] };
-      }
-
-      return { text: t.found_intro, products: topProducts };
-    }
-
-    async function handleUserMessage(rawText) {
-      const text = String(rawText || "").trim();
-      if (!text || isTyping) return;
-
-      chatHistory.push({ role: "user", text, products: [] });
-      isTyping = true;
-      renderAllMessages();
-
-      try {
-        if (BACKEND_API_URL) {
-          const res = await fetch(BACKEND_API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ message: text, language: currentLang })
-          });
-          if (!res.ok) throw new Error("Backend request failed");
-          const data = await res.json();
-          isTyping = false;
-          chatHistory.push({
-            role: "assistant",
-            text: data.reply || data.answer || TRANSLATIONS[currentLang].found_intro,
-            products: Array.isArray(data.products) ? data.products : []
-          });
-          renderAllMessages();
-          return;
-        }
-      } catch (err) {
-        console.warn("Falling back to local demo catalog:", err);
-      }
-
-      // Smooth simulated AI response delay for local MVP demo
-      setTimeout(() => {
-        const result = searchLocalCatalog(text);
-        isTyping = false;
-        chatHistory.push({
-          role: "assistant",
-          text: result.text,
-          products: result.products
-        });
-        renderAllMessages();
-      }, 480);
+      renderChat();
     }
 
     // =========================================================================
     // 11. MACOS-STYLE CAMERA POV DIVE-IN & WINDOW EXPANSION ANIMATION
     // =========================================================================
-    function getPhoneScreenClipInset() {
+    function getPhoneClipRect() {
       const screen = document.getElementById("phone-screen");
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
       if (!screen) {
-        return { inset: "inset(15% 15% 15% 15% round 32px)", originX: "50%", originY: "50%" };
+        return {
+          clip: "inset(10% 10% 10% 10% round 32px)",
+          originX: vw / 2,
+          originY: vh / 2
+        };
       }
       const rect = screen.getBoundingClientRect();
-      const vw = window.innerWidth || 1;
-      const vh = window.innerHeight || 1;
-      const top = Math.max(0, rect.top);
-      const right = Math.max(0, vw - rect.right);
-      const bottom = Math.max(0, vh - rect.bottom);
-      const left = Math.max(0, rect.left);
-      const originX = `${Math.round(rect.left + rect.width / 2)}px`;
-      const originY = `${Math.round(rect.top + rect.height / 2)}px`;
+      const top = Math.max(0, Math.round(rect.top));
+      const left = Math.max(0, Math.round(rect.left));
+      const right = Math.max(0, Math.round(vw - rect.right));
+      const bottom = Math.max(0, Math.round(vh - rect.bottom));
       return {
-        inset: `inset(${top}px ${right}px ${bottom}px ${left}px round 38px)`,
-        originX,
-        originY
+        clip: `inset(${top}px ${right}px ${bottom}px ${left}px round 38px)`,
+        originX: Math.round(rect.left + rect.width / 2),
+        originY: Math.round(rect.top + rect.height / 2)
       };
     }
 
@@ -1635,99 +1700,111 @@
         return;
       }
 
-      isAnimatingModal = true;
-      isFullscreenOpen = true;
-
-      const wrapper = document.getElementById("page-wrapper");
       const overlay = document.getElementById("fullscreen-chat");
       const inner = document.getElementById("fs-chat-inner");
-      const fsInput = document.getElementById("fs-chat-input");
+      const wrapper = document.getElementById("page-wrapper");
+      if (!overlay || !inner || !wrapper) return;
 
-      const { inset, originX, originY } = getPhoneScreenClipInset();
+      isAnimatingModal = true;
+      isFullscreenOpen = true;
+      document.body.style.overflow = "hidden";
 
-      // Anchor page camera to the smartphone screen center
-      if (wrapper) {
-        wrapper.style.transformOrigin = `${originX} ${originY}`;
-        wrapper.style.transition = "transform 520ms cubic-bezier(0.22, 1, 0.36, 1), filter 520ms cubic-bezier(0.22, 1, 0.36, 1)";
-      }
+      const { clip, originX, originY } = getPhoneClipRect();
 
-      // Prepare fullscreen overlay clipped exactly to the phone screen
+      // Anchor page POV to smartphone center
+      wrapper.style.transformOrigin = `${originX}px ${originY}px`;
+      wrapper.style.transition = "transform 460ms cubic-bezier(0.22, 1, 0.36, 1), filter 420ms ease";
+
+      // Prepare fullscreen overlay at exact phone screen bounds
       overlay.style.display = "flex";
       overlay.style.transition = "none";
-      overlay.style.clipPath = inset;
+      overlay.style.clipPath = clip;
       overlay.style.opacity = "0";
       overlay.style.pointerEvents = "auto";
       overlay.setAttribute("aria-hidden", "false");
-      if (inner) inner.classList.remove("is-visible");
+      inner.classList.remove("is-visible");
 
-      document.body.style.overflow = "hidden";
-      renderAllMessages();
+      // Force layout before animating
+      overlay.getBoundingClientRect();
 
-      // Trigger synchronized macOS Camera POV dive-in + window expansion
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          if (wrapper) {
-            wrapper.style.transform = "scale(1.36)";
-            wrapper.style.filter = "blur(8px)";
-          }
-          overlay.style.transition = "clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease";
-          overlay.style.clipPath = "inset(0px 0px 0px 0px round 0px)";
-          overlay.style.opacity = "1";
+        wrapper.style.transform = "scale(1.32)";
+        wrapper.style.filter = "blur(8px)";
 
-          setTimeout(() => {
-            if (inner) inner.classList.add("is-visible");
-            if (fsInput) fsInput.focus();
-            isAnimatingModal = false;
-            if (prefillQuery) handleUserMessage(prefillQuery);
-          }, 220);
-        });
+        overlay.style.transition =
+          "clip-path 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease";
+        overlay.style.clipPath = "inset(0px 0px 0px 0px round 0px)";
+        overlay.style.opacity = "1";
+
+        setTimeout(() => {
+          inner.classList.add("is-visible");
+        }, 140);
+
+        setTimeout(() => {
+          isAnimatingModal = false;
+          const fsInput = document.getElementById("fs-chat-input");
+          if (fsInput) fsInput.focus();
+          if (prefillQuery) handleUserMessage(prefillQuery);
+        }, 500);
       });
     }
 
     function closeFullscreenChat() {
       if (!isFullscreenOpen || isAnimatingModal) return;
 
-      isAnimatingModal = true;
-      const wrapper = document.getElementById("page-wrapper");
       const overlay = document.getElementById("fullscreen-chat");
       const inner = document.getElementById("fs-chat-inner");
+      const wrapper = document.getElementById("page-wrapper");
+      if (!overlay || !inner || !wrapper) return;
 
-      if (inner) inner.classList.remove("is-visible");
+      isAnimatingModal = true;
+      inner.classList.remove("is-visible");
 
-      // Compute return target (or centered fallback)
-      const { inset } = getPhoneScreenClipInset();
+      // Restore page wrapper smoothly while collapsing overlay back into phone bounds
+      wrapper.style.transition = "transform 440ms cubic-bezier(0.22, 1, 0.36, 1), filter 380ms ease";
+      wrapper.style.transform = "scale(1)";
+      wrapper.style.filter = "blur(0px)";
 
-      requestAnimationFrame(() => {
-        if (wrapper) {
-          wrapper.style.transition = "transform 460ms cubic-bezier(0.22, 1, 0.36, 1), filter 460ms cubic-bezier(0.22, 1, 0.36, 1)";
-          wrapper.style.transform = "scale(1)";
-          wrapper.style.filter = "blur(0px)";
-        }
+      const { clip } = getPhoneClipRect();
+      overlay.style.transition =
+        "clip-path 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease 100ms";
+      overlay.style.clipPath = clip;
+      overlay.style.opacity = "0";
 
-        overlay.style.transition = "clip-path 440ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease 100ms";
-        overlay.style.clipPath = inset;
-        overlay.style.opacity = "0";
+      setTimeout(() => {
+        overlay.style.display = "none";
         overlay.style.pointerEvents = "none";
-
-        setTimeout(() => {
-          overlay.style.display = "none";
-          overlay.setAttribute("aria-hidden", "true");
-          if (wrapper) {
-            wrapper.style.transform = "";
-            wrapper.style.filter = "";
-            wrapper.style.transition = "";
-            wrapper.style.transformOrigin = "";
-          }
-          document.body.style.overflow = "";
-          isFullscreenOpen = false;
-          isAnimatingModal = false;
-        }, 470);
-      });
+        overlay.setAttribute("aria-hidden", "true");
+        wrapper.style.transform = "";
+        wrapper.style.filter = "";
+        wrapper.style.transition = "";
+        wrapper.style.transformOrigin = "";
+        document.body.style.overflow = "";
+        isFullscreenOpen = false;
+        isAnimatingModal = false;
+      }, 460);
     }
 
     // =========================================================================
     // 12. MOBILE MENU & LEGAL MODALS
     // =========================================================================
+    function playDemoVideo() {
+      const video = document.getElementById("nearbuy-demo-video");
+      const overlay = document.getElementById("video-play-overlay");
+      if (!video) return;
+
+      if (!hasStartedDemoVideo) {
+        video.currentTime = 0;
+        hasStartedDemoVideo = true;
+      }
+      video.controls = true;
+      if (overlay) overlay.classList.add("hidden");
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {});
+      }
+    }
+
     function toggleMobileMenu() {
       const menu = document.getElementById("mobile-menu");
       if (menu) menu.classList.toggle("hidden");
@@ -1803,6 +1880,26 @@
         phoneForm.addEventListener("submit", (e) => {
           e.preventDefault();
           openFullscreenChat();
+        });
+      }
+
+      // Demo video preview frame & centered play overlay lifecycle
+      const demoVideo = document.getElementById("nearbuy-demo-video");
+      const demoOverlay = document.getElementById("video-play-overlay");
+      if (demoVideo) {
+        demoVideo.addEventListener("loadedmetadata", () => {
+          if (!hasStartedDemoVideo && demoVideo.duration > 2.5) {
+            demoVideo.currentTime = 2.2;
+          }
+        });
+        demoVideo.addEventListener("play", () => {
+          if (demoOverlay) demoOverlay.classList.add("hidden");
+          demoVideo.controls = true;
+        });
+        demoVideo.addEventListener("ended", () => {
+          hasStartedDemoVideo = false;
+          demoVideo.controls = false;
+          if (demoOverlay) demoOverlay.classList.remove("hidden");
         });
       }
 
