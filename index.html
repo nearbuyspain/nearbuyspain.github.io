@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nearbuy</title>
   <link rel="icon" type="image/png" href="./favicon.png" />
-  <meta name="description" content="Nearbuy (N-commerce) connects Madrid neighbors in Argüelles, Salamanca & Tetuán with real-time stock at independent local shops using AI." />
+  <meta name="description" content="Nearbuy (N-commerce) connects Madrid neighbors in Chamberí with real-time stock at independent local shops using AI." />
 
   <!-- Google Fonts: Bricolage Grotesque (Headings) & DM Sans (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,9 +20,9 @@
         extend: {
           colors: {
             nearbuy: {
-              cobalt: "#304EB0",
-              cobaltDark: "#243D8F",
-              blue: "#487FC0",
+              cobalt: "#477FC0",
+              cobaltDark: "#3869A6",
+              blue: "#477FC0",
               mint: "#DAF8FA",
               charcoal: "#1E1E1E"
             }
@@ -166,7 +166,7 @@
               <p class="font-display font-bold text-sm sm:text-base text-nearbuy-charcoal truncate" data-i18n="phone_title">Nearbuy AI</p>
               <p class="text-[11px] sm:text-xs text-slate-500 flex items-center gap-1.5 truncate">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-                <span class="truncate" data-i18n="hero_badge">Madrid: Argüelles, Salamanca &amp; Tetuán</span>
+                <span class="truncate" data-i18n="hero_badge">Madrid: Chamberí</span>
               </p>
             </div>
           </div>
@@ -323,7 +323,7 @@
               <!-- Location Pill in Mint / Translucent -->
               <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-nearbuy-mint/35 text-nearbuy-mint text-xs sm:text-sm font-semibold tracking-tight">
                 <span class="w-2 h-2 rounded-full bg-nearbuy-mint shrink-0"></span>
-                <span data-i18n="hero_badge">Madrid: Argüelles, Salamanca &amp; Tetuán</span>
+                <span data-i18n="hero_badge">Madrid: Chamberí</span>
               </div>
 
               <!-- Exact 2-Line Hero Headline -->
@@ -380,7 +380,7 @@
 
                     <!-- Status Bar & Dynamic Island -->
                     <div class="bg-white px-5 pt-2.5 pb-1.5 flex items-center justify-between text-[11px] font-bold text-nearbuy-charcoal shrink-0 relative">
-                      <span>9:41</span>
+                      <span id="phone-clock">9:41</span>
                       <div class="w-[82px] h-[21px] rounded-full bg-[#14171F] absolute left-1/2 -translate-x-1/2 top-2"></div>
                       <div class="flex items-center gap-1.5 text-nearbuy-charcoal">
                         <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
@@ -474,7 +474,7 @@
 
             <!-- Left Column on Desktop (5/12): Neighborhood Illustration -->
             <div class="lg:col-span-5 lg:order-1 order-2">
-              <div class="rounded-3xl bg-white border border-[#487FC0]/20 p-3 sm:p-4 shadow-sm overflow-hidden">
+              <div class="rounded-3xl bg-white border border-[#477FC0]/20 p-3 sm:p-4 shadow-sm overflow-hidden">
                 <div class="relative aspect-[480/452] w-full rounded-2xl overflow-hidden bg-white flex items-center justify-center">
                   <img
                     id="neighborhood-img"
@@ -485,13 +485,13 @@
                   />
                   <!-- Clean SVG Fallback if barrio.png is not yet in the same folder -->
                   <div id="neighborhood-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-slate-50/70">
-                    <svg viewBox="0 0 320 260" class="w-full max-w-[260px] h-auto text-[#487FC0]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg viewBox="0 0 320 260" class="w-full max-w-[260px] h-auto text-[#477FC0]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <polygon points="160,30 270,92 160,154 50,92" fill="#DAF8FA" fill-opacity="0.45" />
                       <path d="M72 104v78l64 36v-78" />
                       <path d="M136 140l48-27v78l-48 27" />
                       <path d="M184 113l64-36v78l-64 36" />
                       <path d="M90 128h18v20H90zM90 160h18v24H90zM204 128h22v22h-22z" fill="#FFFFFF" />
-                      <path d="M148 164l24-14v36l-24 14z" fill="#304EB0" fill-opacity="0.16" />
+                      <path d="M148 164l24-14v36l-24 14z" fill="#477FC0" fill-opacity="0.16" />
                     </svg>
                     <p class="mt-3 text-[11px] font-semibold text-slate-400" data-i18n="illustration_fallback_note">
                       Preview fallback · Place barrio.png next to index.html
@@ -513,15 +513,16 @@
                 <div class="rounded-2xl bg-nearbuy-mint/55 border border-nearbuy-cobalt/15 px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-6">
                   <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-nearbuy-cobalt sm:w-40 shrink-0">NEAR</span>
                   <p class="text-sm sm:text-base text-nearbuy-charcoal/90 leading-relaxed" data-i18n="ncommerce_near_desc">
-                    Buy what you need within walking distance, right around the corner.
+                    Find what you need within walking distance.
                   </p>
                 </div>
 
                 <!-- NOW -->
                 <div class="rounded-2xl bg-nearbuy-mint/55 border border-nearbuy-cobalt/15 px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-6">
                   <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-nearbuy-cobalt sm:w-40 shrink-0">NOW</span>
-                  <p class="text-sm sm:text-base text-nearbuy-charcoal/90 leading-relaxed" data-i18n="ncommerce_now_desc">
-                    Live stock confirmed by the shop owner, with no waiting for deliveries.
+                  <p class="text-sm sm:text-base text-nearbuy-charcoal/90 leading-relaxed">
+                    <span class="block" data-i18n="ncommerce_now_desc_1">Live stock confirmed by the owner.</span>
+                    <span class="block" data-i18n="ncommerce_now_desc_2">No need to wait for deliveries.</span>
                   </p>
                 </div>
 
@@ -578,7 +579,7 @@
                   id="video-play-overlay"
                   onclick="playDemoVideo()"
                   aria-label="Play Nearbuy demo video"
-                  class="group absolute inset-0 z-10 w-full h-full flex items-center justify-center bg-[#304EB0]/10 hover:bg-[#304EB0]/15 transition-colors cursor-pointer focus:outline-none"
+                  class="group absolute inset-0 z-10 w-full h-full flex items-center justify-center bg-[#477FC0]/10 hover:bg-[#477FC0]/15 transition-colors cursor-pointer focus:outline-none"
                 >
                   <span class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-nearbuy-cobalt group-hover:bg-nearbuy-cobaltDark text-white shadow-xl ring-8 ring-white/80 flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
                     <svg class="w-9 h-9 sm:w-11 sm:h-11 translate-x-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -607,24 +608,24 @@
       </section>
 
       <!-- =====================================================================
-           5. SECTION 3: COMMUNITY & SENSE OF BELONGING (PURE WHITE #FFFFFF)
+           5. SECTION 3: WHAT DRIVES US — PEOPLE OVER BRANDS (PURE WHITE #FFFFFF)
            ===================================================================== -->
       <section id="community" class="bg-white text-nearbuy-charcoal py-16 sm:py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
-          <!-- Split Editorial Layout: Human Story Left + Real Shopkeeper Photo Right -->
+          <!-- Split Editorial Layout: Human Purpose Left + Real Shopkeeper Photo Right -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
-            <!-- Left Column (6/12): Belonging Copy & 3 Human Pillars -->
+            <!-- Left Column (6/12): Belonging Copy & 3 Purpose Pillars -->
             <div class="lg:col-span-6 space-y-6">
               <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.12] tracking-tight text-nearbuy-charcoal" data-i18n="comm_title">
-                A neighborhood isn't just where you live. It's who knows your name.
+                We believe cities feel like home when local shops stay alive.
               </h2>
               <p class="text-base sm:text-lg text-slate-600 leading-relaxed" data-i18n="comm_subtitle">
-                Behind every shop window in Madrid is a neighbor who opens the shutter every morning, remembers what you like, and gives your streets their own pulse.
+                Every time a neighborhood shop closes, a street loses part of its soul. We started Nearbuy because technology should bring neighbors closer to the people behind the counter, not replace them with warehouses.
               </p>
 
-              <!-- 3 Warm Community Highlights -->
+              <!-- 3 Authentic Purpose Pillars -->
               <div class="space-y-4 pt-2">
                 <div class="flex items-start gap-3.5">
                   <span class="w-9 h-9 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt flex items-center justify-center shrink-0 mt-0.5">
@@ -633,9 +634,9 @@
                     </svg>
                   </span>
                   <div>
-                    <h3 class="font-display font-bold text-base text-nearbuy-charcoal" data-i18n="comm_p1_title">Real advice across the counter</h3>
+                    <h3 class="font-display font-bold text-base text-nearbuy-charcoal" data-i18n="comm_p1_title">People before algorithms</h3>
                     <p class="text-sm text-slate-600 leading-relaxed" data-i18n="comm_p1_desc">
-                      Ask someone who knows their craft instead of scrolling through endless anonymous reviews.
+                      Behind every independent shop window is a family pouring their craft and time into the barrio. Your everyday purchases keep their doors open.
                     </p>
                   </div>
                 </div>
@@ -647,9 +648,9 @@
                     </svg>
                   </span>
                   <div>
-                    <h3 class="font-display font-bold text-base text-nearbuy-charcoal" data-i18n="comm_p2_title">Keep your streets alive</h3>
+                    <h3 class="font-display font-bold text-base text-nearbuy-charcoal" data-i18n="comm_p2_title">Neighborhoods with real identity</h3>
                     <p class="text-sm text-slate-600 leading-relaxed" data-i18n="comm_p2_desc">
-                      Every five-minute walk to a local shop helps keep shutters open and neighborhoods full of character.
+                      We want streets where you recognize the faces around you, get honest advice across the counter, and feel proud to belong.
                     </p>
                   </div>
                 </div>
@@ -661,9 +662,9 @@
                     </svg>
                   </span>
                   <div>
-                    <h3 class="font-display font-bold text-base text-nearbuy-charcoal" data-i18n="comm_p3_title">Zero boxes, 100% barrio</h3>
+                    <h3 class="font-display font-bold text-base text-nearbuy-charcoal" data-i18n="comm_p3_title">Convenience without the waste</h3>
                     <p class="text-sm text-slate-600 leading-relaxed" data-i18n="comm_p3_desc">
-                      No cardboard waste, no delivery vans blocking the street, and every euro stays close to home.
+                      Walking a few minutes down the block means zero cardboard boxes, zero plastic packaging, and zero delivery emissions on your street.
                     </p>
                   </div>
                 </div>
@@ -683,7 +684,7 @@
                   />
 
                   <!-- Warm Editorial Fallback until community.jpeg is uploaded -->
-                  <div id="community-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#DAF8FA]/70 via-white to-[#487FC0]/15">
+                  <div id="community-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#DAF8FA]/70 via-white to-[#477FC0]/15">
                     <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-nearbuy-cobalt/15 flex items-center justify-center text-nearbuy-cobalt mb-4">
                       <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
@@ -696,14 +697,6 @@
                     <p class="mt-1 text-xs text-slate-500 max-w-xs leading-relaxed" data-i18n="comm_photo_placeholder_desc">
                       Upload a warm photo of a local shopkeeper chatting with a customer as community.jpeg next to index.html.
                     </p>
-                  </div>
-
-                  <!-- Subtle Location Caption Badge -->
-                  <div class="absolute bottom-3 left-3 right-3 sm:right-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/92 backdrop-blur-sm border border-slate-200/80 shadow-sm">
-                    <span class="w-2 h-2 rounded-full bg-nearbuy-cobalt shrink-0"></span>
-                    <span class="text-xs font-bold text-nearbuy-charcoal" data-i18n="comm_photo_caption">
-                      Real conversations across Madrid's counters
-                    </span>
                   </div>
                 </div>
               </div>
@@ -718,7 +711,7 @@
                 Want Nearbuy in your barrio next?
               </h3>
               <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                <span class="block" data-i18n="comm_vote_sub_1">We're starting in Argüelles, Salamanca and Tetuán.</span>
+                <span class="block" data-i18n="comm_vote_sub_1">We're starting in Chamberí.</span>
                 <span class="block" data-i18n="comm_vote_sub_2">Tap your neighborhood so we know which streets to bring online next.</span>
               </p>
             </div>
@@ -819,9 +812,9 @@
     const FALLBACK_PRODUCT_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">' +
       '<rect width="120" height="120" fill="#DAF8FA"/>' +
-      '<path d="M40 48h40l-4 40H44l-4-40z" fill="#304EB0" opacity="0.22"/>' +
-      '<path d="M48 48v-6a12 12 0 0124 0v6" fill="none" stroke="#304EB0" stroke-width="4" stroke-linecap="round"/>' +
-      '<circle cx="60" cy="68" r="5" fill="#304EB0"/>' +
+      '<path d="M40 48h40l-4 40H44l-4-40z" fill="#477FC0" opacity="0.22"/>' +
+      '<path d="M48 48v-6a12 12 0 0124 0v6" fill="none" stroke="#477FC0" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="60" cy="68" r="5" fill="#477FC0"/>' +
       '</svg>'
     );
 
@@ -1031,7 +1024,7 @@
         nav_ncommerce: "N-commerce",
         nav_community: "What drives us",
         nav_how: "How it works",
-        hero_badge: "Madrid: Argüelles, Salamanca & Tetuán",
+        hero_badge: "Madrid: Chamberí",
         hero_title_1: "The speed of e-commerce.",
         hero_title_2: "The soul of your neighborhood.",
         hero_subtitle: "Find what you need at local independent shops in seconds, and support the people who bring your streets to life.",
@@ -1042,7 +1035,7 @@
         phone_online: "Online",
         phone_live_api: "Live API connected",
         chat_placeholder: "Ask for a product & area...",
-        chat_welcome: "Hi! I'm Nearbuy AI. Tell me what you're looking for in Argüelles, Salamanca, or Tetuán and I'll find real in-stock items at independent neighborhood shops nearby.",
+        chat_welcome: "Hi! I'm Nearbuy AI. Tell me what you're looking for in Chamberí and I'll find real in-stock items at independent neighborhood shops nearby.",
         stock_label: "in stock",
         maps_cta: "Open in Google Maps →",
         chips: [
@@ -1052,23 +1045,24 @@
           "Umbrella near María de Molina"
         ],
         mission_title_prefix: "Introducing",
-        ncommerce_near_desc: "Buy what you need within walking distance, right around the corner.",
-        ncommerce_now_desc: "Live stock confirmed by the shop owner, with no waiting for deliveries.",
+        ncommerce_near_desc: "Find what you need within walking distance.",
+        ncommerce_now_desc_1: "Live stock confirmed by the owner.",
+        ncommerce_now_desc_2: "No need to wait for deliveries.",
         ncommerce_neighbour_desc: "Independent shops keep 52% of revenue in the community, compared to 14% at big retail chains.",
         illustration_fallback_note: "Preview fallback · Place barrio.png next to index.html",
-        comm_title: "A neighborhood isn't just where you live. It's who knows your name.",
-        comm_subtitle: "Behind every shop window in Madrid is a neighbor who opens the shutter every morning, remembers what you like, and gives your streets their own pulse.",
-        comm_p1_title: "Real advice across the counter",
-        comm_p1_desc: "Ask someone who knows their craft instead of scrolling through endless anonymous reviews.",
-        comm_p2_title: "Keep your streets alive",
-        comm_p2_desc: "Every five-minute walk to a local shop helps keep shutters open and neighborhoods full of character.",
-        comm_p3_title: "Zero boxes, 100% barrio",
-        comm_p3_desc: "No cardboard waste, no delivery vans blocking the street, and every euro stays close to home.",
+        comm_eyebrow: "What drives us",
+        comm_title: "We believe cities feel like home when local shops stay alive.",
+        comm_subtitle: "Every time a neighborhood shop closes, a street loses part of its soul. We started Nearbuy because technology should bring neighbors closer to the people behind the counter, not replace them with warehouses.",
+        comm_p1_title: "People before algorithms",
+        comm_p1_desc: "Behind every independent shop window is a family pouring their craft and time into the barrio. Your everyday purchases keep their doors open.",
+        comm_p2_title: "Neighborhoods with real identity",
+        comm_p2_desc: "We want streets where you recognize the faces around you, get honest advice across the counter, and feel proud to belong.",
+        comm_p3_title: "Convenience without the waste",
+        comm_p3_desc: "Walking a few minutes down the block means zero cardboard boxes, zero plastic packaging, and zero delivery emissions on your street.",
         comm_photo_placeholder_title: "Shopkeeper & neighbor photo",
         comm_photo_placeholder_desc: "Upload a warm photo of a local shopkeeper chatting with a customer as community.jpeg next to index.html.",
-        comm_photo_caption: "Real conversations across Madrid's counters",
         comm_vote_title: "Want Nearbuy in your barrio next?",
-        comm_vote_sub_1: "We're starting in Argüelles, Salamanca and Tetuán.",
+        comm_vote_sub_1: "We're starting in Chamberí.",
         comm_vote_sub_2: "Tap your neighborhood so we know which streets to bring online next.",
         comm_vote_thanks: "Vote counted for {barrio}! We'll work hard to add your neighborhood to our roadmap.",
         how_title: "See Nearbuy in 40 seconds.",
@@ -1087,23 +1081,23 @@
         shop_feat_2_desc: "No website needed, no marketing department required. Built for shops with 1 to 5 people.",
         shop_feat_3_title: "Neighbors at your door",
         shop_feat_3_desc: "High-intent local buyers who live or work minutes away walk straight into your shop.",
-        shops_bar_title: "Own an independent shop in Argüelles, Salamanca or Tetuán?",
+        shops_bar_title: "Own an independent shop in Chamberí?",
         shops_bar_sub: "Join the growing community of Madrid shopkeepers putting their shelves on the map.",
         shops_cta: "Join the neighborhood network →",
         footer_tagline: "Keep your barrio alive, one walk at a time.",
         footer_copy: "© 2026 Nearbuy · N-commerce Madrid. All rights reserved.",
         footer_terms: "Terms & Conditions",
         footer_privacy: "Privacy Policy",
-        greeting_reply: "Hi! Tell me what you're looking for (for example: a dress in Salamanca, a board game, shoes, flowers, or a book) and I'll check live neighborhood stock.",
+        greeting_reply: "Hi! Tell me what you're looking for (for example: a dress, a board game, shoes, flowers, or a book) and I'll check live neighborhood stock.",
         found_intro: "Here is what I found in stock at nearby Madrid shops:",
-        no_umbrella_reply: "I checked our connected shops near María de Molina and across Argüelles, Salamanca, and Tetuán, and none currently have umbrellas in stock. Try asking for dresses, footwear, board games, flowers, or books!",
-        no_match_reply: "I couldn't find an exact match in stock right now across Argüelles, Salamanca, or Tetuán. In this live demo you can try searching for a dress, shoes, board game, toy, flowers, or a book."
+        no_umbrella_reply: "I checked our connected shops in Chamberí and nearby streets, and none currently have umbrellas in stock. Try asking for dresses, footwear, board games, flowers, or books!",
+        no_match_reply: "I couldn't find an exact match in stock right now in Chamberí. In this live demo you can try searching for a dress, shoes, board game, toy, flowers, or a book."
       },
       es: {
         nav_ncommerce: "N-commerce",
         nav_community: "Lo que nos mueve",
         nav_how: "Cómo funciona",
-        hero_badge: "Madrid: Argüelles, Salamanca y Tetuán",
+        hero_badge: "Madrid: Chamberí",
         hero_title_1: "La rapidez del e-commerce.",
         hero_title_2: "El alma de tu barrio.",
         hero_subtitle: "Encuentra lo que necesitas en tiendas locales independientes en segundos, y apoya a quienes dan vida a tus calles.",
@@ -1114,7 +1108,7 @@
         phone_online: "En línea",
         phone_live_api: "API en directo conectada",
         chat_placeholder: "Pide un producto y zona...",
-        chat_welcome: "¡Hola! Soy Nearbuy IA. Dime qué buscas en Argüelles, Salamanca o Tetuán y encontraré stock real en tiendas independientes de tu barrio.",
+        chat_welcome: "¡Hola! Soy Nearbuy IA. Dime qué buscas en Chamberí y encontraré stock real en tiendas independientes de tu barrio.",
         stock_label: "en stock",
         maps_cta: "Abrir en Google Maps →",
         chips: [
@@ -1124,23 +1118,24 @@
           "Paraguas cerca de María de Molina"
         ],
         mission_title_prefix: "Te presentamos el",
-        ncommerce_near_desc: "Compra lo que necesitas a pocos minutos a pie, a la vuelta de la esquina.",
-        ncommerce_now_desc: "Stock en tiempo real confirmado por el comercio, sin esperar envíos.",
+        ncommerce_near_desc: "Encuentra lo que buscas a pocos pasos de ti.",
+        ncommerce_now_desc_1: "Stock en tiempo real confirmado por el comercio.",
+        ncommerce_now_desc_2: "Sin esperar envíos.",
         ncommerce_neighbour_desc: "Los comercios independientes devuelven el 52 % a tu barrio, frente al 14 % de las grandes cadenas.",
         illustration_fallback_note: "Vista previa · Coloca barrio.png junto a index.html",
-        comm_title: "Un barrio no es solo donde vives. Es quien te llama por tu nombre.",
-        comm_subtitle: "Detrás de cada escaparate en Madrid hay un vecino que levanta la persiana cada mañana, recuerda lo que te gusta y da pulso propio a tus calles.",
-        comm_p1_title: "Consejo real detrás del mostrador",
-        comm_p1_desc: "Pregunta a alguien que conoce su oficio en lugar de pasar horas leyendo reseñas anónimas.",
-        comm_p2_title: "Mantén tus calles con vida",
-        comm_p2_desc: "Cada paseo de cinco minutos a una tienda local ayuda a mantener las persianas abiertas y el carácter de tu barrio.",
-        comm_p3_title: "Cero cajas, 100 % barrio",
-        comm_p3_desc: "Sin residuos de cartón, sin furgonetas bloqueando la calle y dejando cada euro cerca de casa.",
+        comm_eyebrow: "Lo que nos mueve",
+        comm_title: "Creemos que una ciudad se siente hogar cuando sus tiendas siguen vivas.",
+        comm_subtitle: "Cada vez que cierra un comercio de barrio, la calle pierde parte de su alma. Creamos Nearbuy porque la tecnología debe acercar a los vecinos a quienes están detrás del mostrador, no sustituirlos por almacenes.",
+        comm_p1_title: "Personas antes que algoritmos",
+        comm_p1_desc: "Detrás de cada escaparate independiente hay una familia poniendo su oficio y su tiempo en el barrio. Tus compras diarias mantienen sus puertas abiertas.",
+        comm_p2_title: "Barrios con identidad propia",
+        comm_p2_desc: "Queremos calles donde reconozcas las caras de siempre, recibas consejo honesto al otro lado del mostrador y sientas orgullo de pertenecer.",
+        comm_p3_title: "Inmediatez sin residuos ni emisiones",
+        comm_p3_desc: "Caminar unos minutos por tu calle significa cero cajas de cartón, cero plásticos innecesarios y cero furgonetas de reparto contaminando tu barrio.",
         comm_photo_placeholder_title: "Foto de tendero y vecino",
         comm_photo_placeholder_desc: "Sube una foto cercana de un comerciante hablando con un cliente como community.jpeg junto a index.html.",
-        comm_photo_caption: "Conversaciones reales al otro lado del mostrador",
         comm_vote_title: "¿Quieres Nearbuy pronto en tu barrio?",
-        comm_vote_sub_1: "Empezamos en Argüelles, Salamanca y Tetuán.",
+        comm_vote_sub_1: "Empezamos en Chamberí.",
         comm_vote_sub_2: "Pulsa en tu barrio para decidir qué calles conectamos después.",
         comm_vote_thanks: "¡Voto registrado para {barrio}! Trabajaremos duro para añadir tu barrio a nuestra hoja de ruta.",
         how_title: "Descubre Nearbuy en 40 segundos.",
@@ -1159,17 +1154,17 @@
         shop_feat_2_desc: "Sin necesidad de página web ni departamento de marketing. Pensado para equipos de 1 a 5 personas.",
         shop_feat_3_title: "Vecinos en tu puerta",
         shop_feat_3_desc: "Compradores locales con intención real que viven o trabajan a pocos minutos caminando.",
-        shops_bar_title: "¿Tienes un comercio independiente en Argüelles, Salamanca o Tetuán?",
+        shops_bar_title: "¿Tienes un comercio independiente en Chamberí?",
         shops_bar_sub: "Únete a la comunidad de comerciantes de Madrid que ya ponen sus estanterías en el mapa.",
         shops_cta: "Únete a la red de comercios →",
         footer_tagline: "Mantén vivo tu barrio, paso a paso.",
         footer_copy: "© 2026 Nearbuy · N-commerce Madrid. Todos los derechos reservados.",
         footer_terms: "Términos y Condiciones",
         footer_privacy: "Política de Privacidad",
-        greeting_reply: "¡Hola! Dime qué necesitas (por ejemplo: un vestido en Salamanca, un juego de mesa, zapatos, flores o un libro) y miro el stock real de tu barrio.",
+        greeting_reply: "¡Hola! Dime qué necesitas (por ejemplo: un vestido, un juego de mesa, zapatos, flores o un libro) y miro el stock real de tu barrio.",
         found_intro: "Esto es lo que he encontrado en stock en comercios cercanos de Madrid:",
-        no_umbrella_reply: "He revisado los comercios conectados cerca de María de Molina y en Argüelles, Salamanca y Tetuán, y ninguno tiene paraguas en stock ahora mismo. ¡Prueba buscando vestidos, calzado, juegos de mesa, flores o libros!",
-        no_match_reply: "No he encontrado una coincidencia exacta en stock ahora mismo en Argüelles, Salamanca o Tetuán. En esta demo puedes probar buscando un vestido, zapatos, juego de mesa, juguete, flores o un libro."
+        no_umbrella_reply: "He revisado los comercios conectados en Chamberí y calles cercanas, y ninguno tiene paraguas en stock ahora mismo. ¡Prueba buscando vestidos, calzado, juegos de mesa, flores o libros!",
+        no_match_reply: "No he encontrado una coincidencia exacta en stock ahora mismo en Chamberí. En esta demo puedes probar buscando un vestido, zapatos, juego de mesa, juguete, flores o un libro."
       }
     };
 
@@ -1182,7 +1177,7 @@
           title: "Terms & Conditions",
           body: `
             <p><strong>Last updated:</strong> 2026 · Nearbuy (N-commerce Madrid MVP)</p>
-            <p><strong>1. Purpose of the platform:</strong> Nearbuy connects neighbors in Madrid (currently piloting in Argüelles, Salamanca, and Tetuán) with real-time product availability from independent local shops through an AI discovery assistant.</p>
+            <p><strong>1. Purpose of the platform:</strong> Nearbuy connects neighbors in Madrid (currently piloting in Chamberí) with real-time product availability from independent local shops through an AI discovery assistant.</p>
             <p><strong>2. In-store inventory &amp; pricing:</strong> Product photos, stock counts, opening hours, and prices are synced from participating merchants' POS/TPV systems or pilot catalogs. Because items are sold in physical stores, final availability is confirmed at the shop counter.</p>
             <p><strong>3. No direct checkout:</strong> Nearbuy acts strictly as a local discovery bridge. Purchases, exchanges, and warranties take place directly between the customer and the neighborhood shop.</p>
             <p><strong>4. Contact:</strong> For merchant onboarding or legal inquiries, reach out via Instagram at <strong>@nearbuyspain</strong>.</p>
@@ -1192,7 +1187,7 @@
           title: "Términos y Condiciones",
           body: `
             <p><strong>Última actualización:</strong> 2026 · Nearbuy (MVP N-commerce Madrid)</p>
-            <p><strong>1. Objeto de la plataforma:</strong> Nearbuy conecta a vecinos de Madrid (actualmente en piloto en Argüelles, Salamanca y Tetuán) con la disponibilidad real de productos en comercios locales independientes mediante un asistente de descubrimiento con IA.</p>
+            <p><strong>1. Objeto de la plataforma:</strong> Nearbuy conecta a vecinos de Madrid (actualmente en piloto en Chamberí) con la disponibilidad real de productos en comercios locales independientes mediante un asistente de descubrimiento con IA.</p>
             <p><strong>2. Inventario y precios en tienda:</strong> Las fotografías, precios, horarios y unidades en stock proceden de la sincronización con los TPV de los comercios adheridos o catálogos piloto. Al tratarse de tiendas físicas, la disponibilidad final se confirma en el mostrador.</p>
             <p><strong>3. Sin venta directa intermediada:</strong> Nearbuy actúa únicamente como puente de descubrimiento local. Las compras, cambios y garantías se realizan directamente entre el cliente y el comercio de barrio.</p>
             <p><strong>4. Contacto:</strong> Para altas de comercios o consultas legales, escríbenos en Instagram a <strong>@nearbuyspain</strong>.</p>
@@ -1233,7 +1228,7 @@
     let activeLegalDoc = null;
     let chatHistory = [];
     let hasStartedDemoVideo = false;
-    const NEXT_BARRIOS = ["Chamartín", "Chamberí", "Chueca", "Malasaña", "Retiro"];
+    const NEXT_BARRIOS = ["Argüelles", "Malasaña", "Retiro", "Salamanca", "Tetuán"];
     let votedBarrio = null;
     try {
       votedBarrio = localStorage.getItem("nearbuy_voted_barrio");
@@ -1835,7 +1830,19 @@
     // =========================================================================
     // 13. INITIALIZATION & EVENT LISTENERS
     // =========================================================================
+    function updatePhoneClock() {
+      const clockEl = document.getElementById("phone-clock");
+      if (!clockEl) return;
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, "0");
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      clockEl.textContent = `${hours}:${minutes}`;
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
+      updatePhoneClock();
+      setInterval(updatePhoneClock, 15000);
+
       // Inject official mascot logo across header, phone, fullscreen bar & footer
       ["header-logo-img", "phone-header-logo", "fs-header-logo", "footer-logo-img"].forEach((id) => {
         const img = document.getElementById(id);
