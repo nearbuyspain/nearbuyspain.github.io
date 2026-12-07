@@ -159,6 +159,8 @@
     #legal-modal.is-open #legal-modal-card {
       transform: translateY(0) scale(1);
     }
+    /* Route switch (#shops): a hidden section must stay hidden even with lg:flex */
+    main > section.hidden { display: none !important; }
   </style>
 </head>
 <body class="antialiased selection:bg-nearbuy-mint selection:text-nearbuy-cobalt">
@@ -348,8 +350,8 @@
       <!-- =====================================================================
            2. HERO SECTION (CORPORATE COBALT BLUE #304EB0)
            ===================================================================== -->
-      <section class="bg-nearbuy-cobalt text-white py-14 sm:py-20 lg:py-24 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="hero" class="bg-nearbuy-cobalt text-white py-14 sm:py-20 lg:py-8 lg:flex lg:items-center lg:min-h-[calc(100vh-81px)] overflow-hidden">
+        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
             <!-- Left Column (7/12): Editorial Copy & CTAs -->
@@ -367,9 +369,8 @@
               </h1>
 
               <!-- Warm, Belonging-Focused Subtitle -->
-              <p class="text-base sm:text-lg text-white/85 max-w-xl mx-auto lg:mx-0 leading-relaxed" data-i18n="hero_subtitle">
-                Find what you need at local independent shops in seconds, and support the people who bring your streets to life.
-              </p>
+              <p class="text-base sm:text-lg text-white/85 max-w-xl mx-auto lg:mx-0 leading-relaxed whitespace-pre-line" data-i18n="hero_subtitle">Find what you need at local independent shops in seconds,
+and support the people who bring your streets to life.</p>
 
               <!-- Primary CTA & Community Secondary Link -->
               <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
@@ -395,7 +396,7 @@
 
             <!-- Right Column (5/12): Realistic 9:19.5 Smartphone (300x610) -->
             <div class="lg:col-span-5 flex justify-center lg:justify-end">
-              <div class="relative flex items-center justify-center w-[300px] h-[610px] max-w-full">
+              <div id="hero-phone" class="relative flex items-center justify-center w-[300px] h-[610px] max-w-full">
                 <!-- Outer Hardware Chassis with Tactile Hover Elevation -->
                 <div
                   id="phone-mockup"
@@ -447,10 +448,10 @@
                       <div class="relative rounded-[18px] bg-nearbuy-cobalt text-white p-2.5 overflow-hidden">
                         <img src="./mascot-hello.png" alt="Nearbuy" class="absolute right-2 top-2 w-[62px] h-auto select-none pointer-events-none" />
                         <p class="font-display font-bold text-[12.5px] leading-snug pr-14">
-                          <span class="block" data-i18n="phone_greeting_1">Hi! I am Nearbuy,</span>
+                          <span class="block" data-i18n="phone_greeting_1">Hi! I am Nearbuy.</span>
                           <span class="block" data-i18n="phone_greeting_2">What do you need today?</span>
                         </p>
-                        <p class="mt-1 text-[9.5px] leading-snug text-white/90 pr-12"><span class="block" data-i18n="phone_intro_1">Describe your needs in your own words.</span><span class="block" data-i18n="phone_intro_2">I will find the right item in a nearby shop.</span></p>
+                        <p class="mt-1 text-[9.5px] leading-snug text-white/90 pr-12"><span class="block" data-i18n="phone_intro_1">Describe your needs in your own words,</span><span class="block" data-i18n="phone_intro_2">I will find the right item in a nearby shop.</span></p>
 
                         <form id="chat-form" class="mt-2 bg-white rounded-xl px-2.5 py-2 flex items-center gap-2 ring-0 hover:ring-2 hover:ring-nearbuy-mint transition-shadow">
                           <button type="button" onclick="openCamera('phone')" aria-label="Take a photo" class="text-slate-400 hover:text-nearbuy-cobalt transition-colors cursor-pointer shrink-0">
@@ -791,8 +792,8 @@
       <!-- =====================================================================
            3. SECTION 1: INTRODUCING N-COMMERCE (PURE WHITE #FFFFFF)
            ===================================================================== -->
-      <section id="ncommerce" class="bg-white text-nearbuy-charcoal py-16 sm:py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="ncommerce" class="fit-section bg-white text-nearbuy-charcoal py-16 sm:py-24 lg:py-8 lg:flex lg:items-center lg:min-h-[calc(100vh-81px)] scroll-mt-[81px]">
+        <div class="fit-inner w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
 
             <!-- Left Column on Desktop (5/12): Neighborhood Illustration -->
@@ -853,7 +854,7 @@
                 <div class="rounded-2xl bg-nearbuy-mint/55 border border-nearbuy-cobalt/15 px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-6">
                   <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-nearbuy-cobalt sm:w-40 shrink-0">NEIGHBORHOOD</span>
                   <p class="text-sm sm:text-base text-nearbuy-charcoal/90 leading-relaxed" data-i18n="ncommerce_neighbour_desc">
-                    Independent shops keep 52% of revenue in the community, compared to 14% at big retail chains.
+                    Independent shops keep most of their revenue in the community, while big chains send theirs far away.
                   </p>
                 </div>
               </div>
@@ -866,21 +867,24 @@
       <!-- =====================================================================
            4. SECTION 2: HOW IT WORKS + VIDEO (COBALT BLUE #304EB0)
            ===================================================================== -->
-      <section id="how" class="bg-nearbuy-cobalt text-white py-16 sm:py-24">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="how" class="fit-section bg-nearbuy-cobalt text-white py-16 sm:py-24 lg:pt-8 lg:pb-0 lg:flex lg:items-stretch lg:min-h-[calc(100vh-81px)] scroll-mt-[81px]">
+        <div id="how-inner" class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 lg:flex lg:flex-col">
 
           <!-- Centered Editorial Header -->
-          <div class="text-center max-w-2xl mx-auto space-y-3 mb-10 sm:mb-12">
+          <div id="how-text" class="text-center max-w-2xl lg:max-w-3xl mx-auto space-y-3 mb-10 sm:mb-12 lg:mb-0">
             <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.12] tracking-tight text-white" data-i18n="how_title">
-              See Nearbuy in 40 seconds.
+              Discover Nearbuy in 40 seconds.
             </h2>
-            <p class="text-base sm:text-lg text-white/85 leading-relaxed" data-i18n="how_subtitle">
-              Lucía's charger just broke at 19:00. Watch how she finds one around the corner, reserves it in one tap, and picks it up in 5 minutes.
-            </p>
+            <div class="pt-1 text-sm sm:text-base text-white/85 leading-relaxed">
+              <p class="empty:hidden mb-5" data-i18n="how_subtitle_hook">Lucía's charger just broke at 19:00.</p>
+              <p class="whitespace-pre-line" data-i18n="how_subtitle">Watch how she finds one around the corner, reserves it in one tap,
+and picks it up in 5 minutes.</p>
+            </div>
           </div>
 
-          <!-- Centered Video Frame -->
-          <div class="max-w-4xl mx-auto">
+          <!-- Centered Video Frame (desktop: vertically centred in the space below the text) -->
+          <div class="lg:flex-1 lg:flex lg:flex-col lg:justify-center">
+          <div id="how-video-frame" class="w-full max-w-4xl mx-auto">
             <div class="rounded-3xl bg-white p-2 sm:p-3 shadow-phone border border-white/25 overflow-hidden">
               <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-[#F4F8FC] flex items-center justify-center">
                 <video
@@ -926,6 +930,7 @@
               </div>
             </div>
           </div>
+          </div>
 
         </div>
       </section>
@@ -940,7 +945,8 @@
 
           <div class="text-center max-w-3xl mx-auto space-y-3">
             <p class="text-xs sm:text-sm font-bold tracking-[0.14em] text-nearbuy-cobalt" data-i18n="shops_eyebrow">FOR LOCAL SHOPS</p>
-            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.12] tracking-tight" data-i18n="shops_title">Built for solo shopkeepers, not tech teams.</h2>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.12] tracking-tight whitespace-pre-line" data-i18n="shops_title">Built for everyday shopkeepers,
+not tech teams.</h2>
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed" data-i18n="shops_desc">Reservations, stock and promotion in one simple panel.</p>
           </div>
 
@@ -993,7 +999,6 @@
                   <span class="w-10 h-10 rounded-xl bg-[#B5482E] text-white font-bold text-sm flex items-center justify-center">FA</span>
                   <div class="leading-tight">
                     <p class="font-bold text-sm">Ferretería Alberto</p>
-                    <p class="text-[11px] text-slate-600 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-nearbuy-charcoal"></span><span data-i18n="db_open_until">Open until 21:00</span></p>
                   </div>
                 </div>
               </aside>
@@ -1012,7 +1017,7 @@
                 <div data-db-pane="overview" class="db-pane space-y-5">
                   <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
                     <div>
-                      <h3 class="font-display font-bold text-2xl sm:text-3xl" data-i18n="db_greeting">Good afternoon, Alberto</h3>
+                      <h3 class="font-display font-bold text-2xl sm:text-3xl" data-i18n="db_greeting">Good morning, Alberto</h3>
                       <p class="text-sm text-slate-600 mt-1" data-i18n="db_date">Thursday 5 November · here is what's happening in your shop today</p>
                     </div>
                     <div class="flex items-center gap-2.5 shrink-0">
@@ -1021,13 +1026,12 @@
                         <span data-i18n="db_synced">Stock synced 2 min ago</span>
                       </span>
                       <button type="button" data-db-go="stock" class="px-4 py-2.5 rounded-xl bg-nearbuy-cobalt hover:bg-nearbuy-cobaltDark text-white text-sm font-bold cursor-pointer transition-colors" data-i18n="db_add_product">+ Add product</button>
-                      <span class="w-10 h-10 rounded-full overflow-hidden bg-[#D7E3EA] text-white pt-2 px-1.5 shrink-0" aria-label="Profile"><svg class="w-full h-full" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="9" r="4" /><path d="M4 21c.8-4 4.2-6.5 8-6.5s7.2 2.5 8 6.5z" /></svg></span>
                     </div>
                   </div>
 
                   <div class="grid grid-cols-2 xl:grid-cols-4 gap-3">
                     <div class="rounded-2xl bg-white p-4"><p class="text-sm" data-i18n="db_stat1_label">Reservations today</p><p class="font-display font-bold text-3xl my-1">12</p><p class="text-xs text-slate-600" data-i18n="db_stat1_sub">2 waiting for you to confirm</p></div>
-                    <div class="rounded-2xl bg-white p-4"><p class="text-sm" data-i18n="db_stat2_label">Ready to collect</p><p class="font-display font-bold text-3xl my-1">3</p><p class="text-xs text-slate-600" data-i18n="db_stat2_sub">Next pickup at 19:00</p></div>
+                    <div class="rounded-2xl bg-white p-4"><p class="text-sm" data-i18n="db_stat2_label">Ready to collect</p><p class="font-display font-bold text-3xl my-1">3</p><p class="text-xs text-slate-600" data-i18n="db_stat2_sub">Next pickup at 10:00</p></div>
                     <div class="rounded-2xl bg-white p-4"><p class="text-sm" data-i18n="db_stat3_label">Sales this week</p><p class="font-display font-bold text-3xl my-1">€342</p><p class="text-xs text-slate-600" data-i18n="db_stat3_sub">Paid in shop</p></div>
                     <div class="rounded-2xl bg-white p-4"><p class="text-sm" data-i18n="db_stat4_label">Rating</p><p class="font-display font-bold text-3xl my-1">4.9 <span class="text-2xl">(38)</span></p></div>
                   </div>
@@ -1216,125 +1220,87 @@
             </div>
             <a id="shops-cta-link" href="https://www.instagram.com/nearbuyspain/" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-white hover:bg-nearbuy-mint text-nearbuy-cobalt font-bold text-sm sm:text-base transition-colors" data-i18n="shops_cta">Join the neighborhood network →</a>
           </div>
+
+          <!-- Branded bags & merchandise for partner shops -->
+          <div class="rounded-3xl bg-nearbuy-mint/55 border border-nearbuy-cobalt/15 p-4 sm:p-5 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-5 md:gap-8 items-center">
+            <img src="./shop-bags.webp" alt="Nearbuy shopping bags" width="1280" height="768" class="block w-full h-auto rounded-2xl" loading="lazy" />
+            <div class="px-1 sm:px-2 pb-2 md:pb-0">
+              <p class="text-xs sm:text-sm font-bold tracking-[0.14em] text-nearbuy-cobalt" data-i18n="shops_merch_eyebrow">NEARBUY MERCH</p>
+              <h3 class="mt-2 font-display font-extrabold text-xl sm:text-2xl leading-snug" data-i18n="shops_merch_title">Branded bags for your counter.</h3>
+              <p class="mt-2 text-sm sm:text-base text-nearbuy-charcoal/85 leading-relaxed whitespace-pre-line" data-i18n="shops_merch_desc">Partner shops can also get bags and merchandise.
+Every purchase shows your neighbors you're part of the network.</p>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- =====================================================================
            5. SECTION 3: WHAT DRIVES US — PEOPLE OVER BRANDS (PURE WHITE #FFFFFF)
            ===================================================================== -->
-      <section id="community" class="border-t border-slate-100 bg-white text-nearbuy-charcoal py-16 sm:py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-
-          <!-- Split Editorial Layout: Human Purpose Left + Real Shopkeeper Photo Right -->
+      <section id="community" class="fit-section border-t border-slate-100 bg-white text-nearbuy-charcoal py-16 sm:py-24 lg:py-8 lg:flex lg:items-center lg:min-h-[calc(100vh-81px)] scroll-mt-[81px]">
+        <div id="community-inner" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
-            <!-- Left Column (6/12): Belonging Copy & 3 Purpose Pillars -->
-            <div class="lg:col-span-6 space-y-6">
-              <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.12] tracking-tight text-nearbuy-charcoal" data-i18n="comm_title">
-                We believe cities feel like home when local shops stay alive.
+            <!-- Manifesto: identity (title) + why we exist (mission) -->
+            <div class="lg:col-span-5">
+              <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.65rem] leading-[1.12] tracking-tight text-nearbuy-charcoal">
+                <span class="block" data-i18n="comm_title_1">Your street.</span>
+                <span class="block" data-i18n="comm_title_2">Your shops.</span>
+                <span class="block text-nearbuy-cobalt" data-i18n="comm_title_3">Your people.</span>
               </h2>
-              <p class="text-base sm:text-lg text-slate-600 leading-relaxed" data-i18n="comm_subtitle">
-                Every time a neighborhood shop closes, a street loses part of its soul. We started Nearbuy because technology should bring neighbors closer to the people behind the counter, not replace them with warehouses.
-              </p>
-
-              <!-- 3 Authentic Purpose Pillars -->
-              <div class="space-y-4 pt-2">
-                <div class="flex items-start gap-3.5">
-                  <span class="w-9 h-9 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt flex items-center justify-center shrink-0 mt-0.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </span>
-                  <div>
-                    <h3 class="font-display font-bold text-base text-nearbuy-charcoal" data-i18n="comm_p1_title">People before algorithms</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="comm_p1_desc">
-                      Behind every independent shop window is a family pouring their craft and time into the barrio. Your everyday purchases keep their doors open.
-                    </p>
-                  </div>
-                </div>
-
-                <div class="flex items-start gap-3.5">
-                  <span class="w-9 h-9 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt flex items-center justify-center shrink-0 mt-0.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 10l1.5-4.5A2 2 0 016.4 4h11.2a2 2 0 011.9 1.5L21 10M4 10h16v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9z" />
-                    </svg>
-                  </span>
-                  <div>
-                    <h3 class="font-display font-bold text-base text-nearbuy-charcoal" data-i18n="comm_p2_title">Neighborhoods with real identity</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="comm_p2_desc">
-                      We want streets where you recognize the faces around you, get honest advice across the counter, and feel proud to belong.
-                    </p>
-                  </div>
-                </div>
-
-                <div class="flex items-start gap-3.5">
-                  <span class="w-9 h-9 rounded-xl bg-nearbuy-mint text-nearbuy-cobalt flex items-center justify-center shrink-0 mt-0.5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                    </svg>
-                  </span>
-                  <div>
-                    <h3 class="font-display font-bold text-base text-nearbuy-charcoal" data-i18n="comm_p3_title">Convenience without the waste</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed" data-i18n="comm_p3_desc">
-                      Walking a few minutes down the block means zero cardboard boxes, zero plastic packaging, and zero delivery emissions on your street.
-                    </p>
-                  </div>
-                </div>
+              <div class="mt-8 pt-6 border-t border-slate-200 max-w-md lg:max-w-none">
+                <p class="font-display font-bold text-xl sm:text-2xl leading-snug text-nearbuy-charcoal" data-i18n="comm_mission">Bring life back to your barrio.</p>
+                <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="comm_mission_desc">We want every barrio to stay unique, keep its own essence and feel like a community you belong to.</p>
+                <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="comm_mission_desc_2">That's why we support both long-standing local shops and the new ones bringing fresh energy to their street.</p>
               </div>
             </div>
 
-            <!-- Right Column (6/12): Warm Shopkeeper & Neighbor Photo Frame -->
-            <div class="lg:col-span-6">
-              <div class="rounded-3xl bg-slate-50 border border-slate-200 p-3 sm:p-4 shadow-sm overflow-hidden">
-                <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-nearbuy-mint/45 flex items-center justify-center">
+            <!-- Photo at its natural 4:3 ratio -->
+            <div class="lg:col-span-7">
+              <div id="community-photo" class="w-full lg:ml-auto rounded-3xl bg-slate-50 border border-slate-200 p-2.5 sm:p-3 shadow-sm overflow-hidden">
+                <div id="community-photo-box" class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-nearbuy-mint/45 flex items-center justify-center">
                   <img
                     id="community-img"
                     src="./community.jpeg"
                     alt="Local shopkeeper smiling and talking with a neighbor in Madrid"
                     onerror="this.classList.add('hidden'); document.getElementById('community-fallback').classList.remove('hidden');"
-                    class="w-full h-full object-cover"
+                    class="w-full h-full object-cover object-[center_40%]"
                   />
-
-                  <!-- Warm Editorial Fallback until community.jpeg is uploaded -->
                   <div id="community-fallback" class="hidden w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#DAF8FA]/70 via-white to-[#477FC0]/15">
-                    <div class="w-16 h-16 rounded-2xl bg-white shadow-sm border border-nearbuy-cobalt/15 flex items-center justify-center text-nearbuy-cobalt mb-4">
-                      <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                      </svg>
-                    </div>
-                    <p class="font-display font-bold text-base text-nearbuy-charcoal" data-i18n="comm_photo_placeholder_title">
-                      Shopkeeper &amp; neighbor photo
-                    </p>
-                    <p class="mt-1 text-xs text-slate-500 max-w-xs leading-relaxed" data-i18n="comm_photo_placeholder_desc">
-                      Upload a warm photo of a local shopkeeper chatting with a customer as community.jpeg next to index.html.
-                    </p>
+                    <p class="font-display font-bold text-base text-nearbuy-charcoal" data-i18n="comm_photo_placeholder_title">Shopkeeper &amp; neighbor photo</p>
+                    <p class="mt-1 text-xs text-slate-500 max-w-xs leading-relaxed" data-i18n="comm_photo_placeholder_desc">Upload a warm photo of a local shopkeeper chatting with a customer as community.jpeg next to index.html.</p>
                   </div>
                 </div>
               </div>
             </div>
 
           </div>
+        </div>
+      </section>
 
-          <!-- Interactive Neighborhood Belonging Strip (Vote Next Barrio) -->
-          <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-8 lg:p-10 space-y-6">
-            <div class="space-y-1.5">
-              <h3 class="font-display font-extrabold text-xl sm:text-2xl text-nearbuy-charcoal" data-i18n="comm_vote_title">
-                Want Nearbuy in your barrio next?
-              </h3>
-              <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                <span class="block" data-i18n="comm_vote_sub_1">We're starting in Argüelles, Salamanca and Tetuán.</span>
-                <span class="block" data-i18n="comm_vote_sub_2">Tap your neighborhood so we know which streets to bring online next.</span>
-              </p>
-            </div>
-
-            <div id="barrio-vote-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-              <!-- Rendered dynamically by JS -->
-            </div>
-
-            <p id="barrio-vote-feedback" class="hidden text-sm font-bold text-nearbuy-cobalt"></p>
+      <!-- =====================================================================
+           5b. CLOSING CALL TO ACTION: VOTE YOUR BARRIO (own block, before footer)
+           ===================================================================== -->
+      <section id="vote" class="bg-white text-nearbuy-charcoal pt-4 pb-16 sm:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Interactive Neighborhood Belonging Strip (Vote Next Barrio) -->
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 sm:p-8 lg:p-10 space-y-6">
+          <div class="space-y-1.5">
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-nearbuy-charcoal" data-i18n="comm_vote_title">
+              Want Nearbuy in your barrio next?
+            </h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              <span class="block" data-i18n="comm_vote_sub_1">We're starting in Argüelles, Salamanca and Tetuán.</span>
+              <span class="block" data-i18n="comm_vote_sub_2">Tap your neighborhood so we know which streets to bring online next.</span>
+            </p>
           </div>
 
+          <div id="barrio-vote-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <!-- Rendered dynamically by JS -->
+          </div>
+
+          <p id="barrio-vote-feedback" class="hidden text-sm font-bold text-nearbuy-cobalt"></p>
+        </div>
         </div>
       </section>
     </main>
@@ -1661,9 +1627,9 @@
         nav_how: "How it works",
         nav_shops: "For shops",
         phone_pickup: "Pick up in",
-        phone_greeting_1: "Hi! I am Nearbuy,",
+        phone_greeting_1: "Hi! I am Nearbuy.",
         phone_greeting_2: "What do you need today?",
-        phone_intro_1: "Describe your needs in your own words.",
+        phone_intro_1: "Describe your needs in your own words,",
         phone_intro_2: "I will find the right item in a nearby shop.",
         ps_search: "USB-C charger",
         ps_f_open: "Open now",
@@ -1748,14 +1714,14 @@
         db_nav_settings: "Settings",
         db_new: "New",
         db_open_until: "Open until 21:00",
-        db_greeting: "Good afternoon, Alberto",
+        db_greeting: "Good morning, Alberto",
         db_date: "Thursday 5 November · here is what's happening in your shop today",
         db_synced: "Stock synced 2 min ago",
         db_add_product: "+ Add product",
         db_stat1_label: "Reservations today",
         db_stat1_sub: "2 waiting for you to confirm",
         db_stat2_label: "Ready to collect",
-        db_stat2_sub: "Next pickup at 19:00",
+        db_stat2_sub: "Next pickup at 10:00",
         db_stat3_label: "Sales this week",
         db_stat3_sub: "Paid in shop",
         db_stat4_label: "Rating",
@@ -1849,7 +1815,7 @@
         hero_badge: "Madrid: Argüelles · Salamanca · Tetuán",
         hero_title_1: "The speed of e-commerce.",
         hero_title_2: "The soul of your neighborhood.",
-        hero_subtitle: "Find what you need at local independent shops in seconds, and support the people who bring your streets to life.",
+        hero_subtitle: "Find what you need at local independent shops in seconds,\nand support the people who bring your streets to life.",
         hero_cta_primary: "Try the AI assistant",
         hero_cta_secondary: "Register your shop",
         back_to_nearbuy: "← Back to Nearbuy",
@@ -1871,28 +1837,34 @@
         ncommerce_near_desc: "Find what you need within walking distance.",
         ncommerce_now_desc_1: "Live stock confirmed by the owner.",
         ncommerce_now_desc_2: "No need to wait for deliveries.",
-        ncommerce_neighbour_desc: "Independent shops keep 52% of revenue in the community, compared to 14% at big retail chains.",
+        ncommerce_neighbour_desc: "Independent shops keep most of their revenue in the community, while big chains send theirs far away.",
         illustration_fallback_note: "Preview fallback · Place barrio.png next to index.html",
         comm_eyebrow: "What drives us",
-        comm_title: "We believe cities feel like home when local shops stay alive.",
-        comm_subtitle: "Every time a neighborhood shop closes, a street loses part of its soul. We started Nearbuy because technology should bring neighbors closer to the people behind the counter, not replace them with warehouses.",
+        comm_title_1: "Your street.",
+        comm_title_2: "Your shops.",
+        comm_title_3: "Your people.",
+        comm_mission: "Bring life back to your barrio.",
+        comm_mission_desc: "We want every barrio to stay unique, keep its own essence and feel like a community you belong to.",
+        comm_mission_desc_2: "That's why we support both long-standing local shops and the new ones bringing fresh energy to their street.",
+        comm_subtitle: "Local shops give every neighborhood its identity. Behind each one there's a face you know, advice you can trust and a story worth keeping.",
         comm_p1_title: "People before algorithms",
-        comm_p1_desc: "Behind every independent shop window is a family pouring their craft and time into the barrio. Your everyday purchases keep their doors open.",
-        comm_p2_title: "Neighborhoods with real identity",
-        comm_p2_desc: "We want streets where you recognize the faces around you, get honest advice across the counter, and feel proud to belong.",
-        comm_p3_title: "Convenience without the waste",
-        comm_p3_desc: "Walking a few minutes down the block means zero cardboard boxes, zero plastic packaging, and zero delivery emissions on your street.",
+        comm_p1_desc: "Face-to-face advice from someone who knows your name.",
+        comm_p2_title: "Streets with identity",
+        comm_p2_desc: "Every shop makes your barrio unlike any other.",
+        comm_p3_title: "Zero boxes, zero vans",
+        comm_p3_desc: "A short walk instead of a delivery.",
         comm_photo_placeholder_title: "Shopkeeper & neighbor photo",
         comm_photo_placeholder_desc: "Upload a warm photo of a local shopkeeper chatting with a customer as community.jpeg next to index.html.",
         comm_vote_title: "Want Nearbuy in your barrio next?",
         comm_vote_sub_1: "We're starting in Argüelles, Salamanca and Tetuán.",
         comm_vote_sub_2: "Tap your neighborhood so we know which streets to bring online next.",
         comm_vote_thanks: "Vote counted for {barrio}! We'll work hard to add your neighborhood to our roadmap.",
-        how_title: "See Nearbuy in 40 seconds.",
-        how_subtitle: "Lucía's charger just broke at 19:00. Watch how she finds one around the corner, reserves it in one tap, and picks it up in 5 minutes.",
+        how_title: "Discover Nearbuy in 40 seconds.",
+        how_subtitle_hook: "Lucía's charger just broke at 19:00.",
+        how_subtitle: "Watch how she finds one around the corner, reserves it in one tap,\nand picks it up in 5 minutes.",
         video_fallback_note: "Preview fallback · Place nearbuy.mp4 next to index.html",
         shops_eyebrow: "FOR LOCAL SHOPS",
-        shops_title: "Built for solo shopkeepers, not tech teams.",
+        shops_title: "Built for everyday shopkeepers,\nnot tech teams.",
         shops_desc: "Reservations, stock and promotion in one simple panel. Neighbors reserve in the app and pay when they pick up in your shop, and your stock syncs from the POS you already use.",
         tpv_1: "Your current POS",
         tpv_2: "Automated inventory export",
@@ -1907,6 +1879,9 @@
         shops_bar_title: "Own an independent shop in Argüelles, Salamanca or Tetuán?",
         shops_bar_sub: "Join the growing community of Madrid shopkeepers putting their shelves on the map.",
         shops_cta: "Join the neighborhood network →",
+        shops_merch_eyebrow: "NEARBUY MERCH",
+        shops_merch_title: "Branded bags for your counter.",
+        shops_merch_desc: "Partner shops can also get bags and merchandise.\nEvery purchase shows your neighbors you're part of the network.",
         footer_tagline: "Keep your barrio alive, one walk at a time.",
         footer_copy: "© 2026 Nearbuy · N-commerce Madrid. All rights reserved.",
         footer_terms: "Terms & Conditions",
@@ -1956,8 +1931,8 @@
         phone_pickup: "Recoger en",
         phone_greeting_1: "¡Hola! Soy Nearbuy,",
         phone_greeting_2: "¿Qué necesitas hoy?",
-        phone_intro_1: "Cuéntame con tus palabras lo que necesitas.",
-        phone_intro_2: "Encontraré el artículo adecuado en una tienda cercana.",
+        phone_intro_1: "Cuéntame lo que necesitas.",
+        phone_intro_2: "Lo encontraré en la tienda más cercana.",
         ps_search: "Cargador USB-C",
         ps_f_open: "Abierto ahora",
         ps_f_closest: "Más cerca",
@@ -2041,14 +2016,14 @@
         db_nav_settings: "Ajustes",
         db_new: "Nuevo",
         db_open_until: "Abierto hasta las 21:00",
-        db_greeting: "Buenas tardes, Alberto",
+        db_greeting: "Buenos días, Alberto",
         db_date: "Jueves 5 de noviembre · esto es lo que pasa hoy en tu tienda",
         db_synced: "Stock sincronizado hace 2 min",
         db_add_product: "+ Añadir producto",
         db_stat1_label: "Reservas hoy",
         db_stat1_sub: "2 esperan tu confirmación",
         db_stat2_label: "Listas para recoger",
-        db_stat2_sub: "Próxima recogida a las 19:00",
+        db_stat2_sub: "Próxima recogida a las 10:00",
         db_stat3_label: "Ventas esta semana",
         db_stat3_sub: "Pagado en tienda",
         db_stat4_label: "Valoración",
@@ -2164,17 +2139,22 @@
         ncommerce_near_desc: "Encuentra lo que buscas a pocos pasos de ti.",
         ncommerce_now_desc_1: "Stock en tiempo real confirmado por el comercio.",
         ncommerce_now_desc_2: "Sin esperar envíos.",
-        ncommerce_neighbour_desc: "Los comercios independientes devuelven el 52 % a tu barrio, frente al 14 % de las grandes cadenas.",
+        ncommerce_neighbour_desc: "Los comercios independientes dejan en tu barrio la mayor parte de lo que ganan, mientras que las grandes cadenas se lo llevan fuera.",
         illustration_fallback_note: "Vista previa · Coloca barrio.png junto a index.html",
         comm_eyebrow: "Lo que nos mueve",
-        comm_title: "Creemos que una ciudad se siente hogar cuando sus tiendas siguen vivas.",
-        comm_subtitle: "Cada vez que cierra un comercio de barrio, la calle pierde parte de su alma. Creamos Nearbuy porque la tecnología debe acercar a los vecinos a quienes están detrás del mostrador, no sustituirlos por almacenes.",
+        comm_title_1: "Tu calle.",
+        comm_title_2: "Tus tiendas.",
+        comm_title_3: "Tu gente.",
+        comm_mission: "Devuélvele la vida a tu barrio.",
+        comm_mission_desc: "Queremos que cada barrio siga siendo único, conserve su esencia y sea una comunidad a la que sientas que perteneces.",
+        comm_mission_desc_2: "Por eso apoyamos tanto a las tiendas de toda la vida como a las nuevas que traen aire fresco a su calle.",
+        comm_subtitle: "Los comercios locales dan identidad a cada barrio. Detrás de cada uno hay una cara conocida, un consejo de confianza y una historia que cuidar.",
         comm_p1_title: "Personas antes que algoritmos",
-        comm_p1_desc: "Detrás de cada escaparate independiente hay una familia poniendo su oficio y su tiempo en el barrio. Tus compras diarias mantienen sus puertas abiertas.",
-        comm_p2_title: "Barrios con identidad propia",
-        comm_p2_desc: "Queremos calles donde reconozcas las caras de siempre, recibas consejo honesto al otro lado del mostrador y sientas orgullo de pertenecer.",
-        comm_p3_title: "Inmediatez sin residuos ni emisiones",
-        comm_p3_desc: "Caminar unos minutos por tu calle significa cero cajas de cartón, cero plásticos innecesarios y cero furgonetas de reparto contaminando tu barrio.",
+        comm_p1_desc: "Consejo cara a cara de alguien que sabe tu nombre.",
+        comm_p2_title: "Calles con identidad",
+        comm_p2_desc: "Cada tienda hace que tu barrio no se parezca a ningún otro.",
+        comm_p3_title: "Cero cajas, cero furgonetas",
+        comm_p3_desc: "Un paseo corto en lugar de un envío.",
         comm_photo_placeholder_title: "Foto de tendero y vecino",
         comm_photo_placeholder_desc: "Sube una foto cercana de un comerciante hablando con un cliente como community.jpeg junto a index.html.",
         comm_vote_title: "¿Quieres Nearbuy pronto en tu barrio?",
@@ -2182,10 +2162,11 @@
         comm_vote_sub_2: "Pulsa en tu barrio para decidir qué calles conectamos después.",
         comm_vote_thanks: "¡Voto registrado para {barrio}! Trabajaremos duro para añadir tu barrio a nuestra hoja de ruta.",
         how_title: "Descubre Nearbuy en 40 segundos.",
-        how_subtitle: "A Lucía se le acaba de romper el cargador a las 19:00. Mira cómo encuentra uno a la vuelta de la esquina, lo reserva en un toque y lo recoge en 5 minutos.",
+        how_subtitle_hook: "A Lucía se le acaba de romper el cargador a las 19:00.",
+        how_subtitle: "Mira cómo encuentra uno a la vuelta de la esquina, lo reserva en un toque\ny lo recoge en 5 minutos.",
         video_fallback_note: "Vista previa · Coloca nearbuy.mp4 junto a index.html",
         shops_eyebrow: "PARA COMERCIOS LOCALES",
-        shops_title: "Hecho para tenderos de a pie, no para equipos técnicos.",
+        shops_title: "Hecho para tenderos de a pie,\nno para equipos técnicos.",
         shops_desc: "Reservas, stock y promoción en un panel sencillo. Los vecinos reservan en la app y pagan al recoger en tu tienda, y tu stock se sincroniza desde el TPV que ya usas.",
         tpv_1: "Tu TPV actual",
         tpv_2: "Exportación automática de stock",
@@ -2200,6 +2181,9 @@
         shops_bar_title: "¿Tienes un comercio independiente en Argüelles, Salamanca o Tetuán?",
         shops_bar_sub: "Únete a la comunidad de comerciantes de Madrid que ya ponen sus estanterías en el mapa.",
         shops_cta: "Únete a la red de comercios →",
+        shops_merch_eyebrow: "MERCHANDISING NEARBUY",
+        shops_merch_title: "Bolsas con nuestra marca.",
+        shops_merch_desc: "Los comercios asociados también pueden recibir bolsas y merchandising.\nCada compra muestra a tus vecinos que formas parte de la red.",
         footer_tagline: "Mantén vivo tu barrio, paso a paso.",
         footer_copy: "© 2026 Nearbuy · N-commerce Madrid. Todos los derechos reservados.",
         footer_terms: "Términos y Condiciones",
@@ -3654,15 +3638,15 @@
     };
 
     const DB_ORDERS = [
-      { id: 82, customer: "Jorge P.", fullName: "Jorge Pérez", items: { en: "Cable repair", es: "Reparación de cable" }, qty: 1, before: "20:30", total: 6, status: "confirm" },
-      { id: 81, customer: "Ana M.", fullName: "Ana Martín", items: { en: "USB-C charger 20W", es: "Cargador USB-C 20W" }, qty: 1, before: "19:00", total: 9, status: "confirm" },
-      { id: 79, customer: "Lucía G.", fullName: "Lucía García", items: { en: "Wireless charger pad", es: "Base de carga inalámbrica" }, qty: 1, before: "20:00", total: 19.9, status: "ready" },
-      { id: 78, customer: "Carmen R.", fullName: "Carmen Richards", items: { en: "USB-C charger 20W", es: "Cargador USB-C 20W" }, qty: 1, before: "19:30", total: 9, status: "ready" },
-      { id: 77, customer: "Marta S.", fullName: "Marta Sanz", items: { en: "Phone case", es: "Funda de móvil" }, qty: 2, before: "18:00", total: 24, status: "ready" },
-      { id: 74, customer: "Diego L.", fullName: "Diego López", items: { en: "USB-C charger 20W", es: "Cargador USB-C 20W" }, qty: 2, before: "13:00", total: 18, status: "picked" },
-      { id: 73, customer: "Ekaitz V.", fullName: "Ekaitz V.", items: { en: "Portable charger", es: "Batería portátil" }, qty: 1, before: "12:30", total: 18, status: "picked" },
-      { id: 72, customer: "Alice B.", fullName: "Alice B.", items: { en: "Phone holder", es: "Soporte de móvil" }, qty: 1, before: "12:30", total: 6, status: "picked" },
-      { id: 71, customer: "Pietro A.", fullName: "Pietro A.", items: { en: "Cable repair", es: "Reparación de cable" }, qty: 1, before: "12:30", total: 6, status: "picked" }
+      { id: 82, customer: "Jorge P.", fullName: "Jorge Pérez", items: { en: "Cable repair", es: "Reparación de cable" }, qty: 1, before: "12:30", total: 6, status: "confirm" },
+      { id: 81, customer: "Ana M.", fullName: "Ana Martín", items: { en: "USB-C charger 20W", es: "Cargador USB-C 20W" }, qty: 1, before: "11:00", total: 9, status: "confirm" },
+      { id: 79, customer: "Lucía G.", fullName: "Lucía García", items: { en: "Wireless charger pad", es: "Base de carga inalámbrica" }, qty: 1, before: "11:30", total: 19.9, status: "ready" },
+      { id: 78, customer: "Carmen R.", fullName: "Carmen Richards", items: { en: "USB-C charger 20W", es: "Cargador USB-C 20W" }, qty: 1, before: "10:30", total: 9, status: "ready" },
+      { id: 77, customer: "Marta S.", fullName: "Marta Sanz", items: { en: "Phone case", es: "Funda de móvil" }, qty: 2, before: "10:00", total: 24, status: "ready" },
+      { id: 74, customer: "Diego L.", fullName: "Diego López", items: { en: "USB-C charger 20W", es: "Cargador USB-C 20W" }, qty: 2, before: "09:45", total: 18, status: "picked" },
+      { id: 73, customer: "Ekaitz V.", fullName: "Ekaitz V.", items: { en: "Portable charger", es: "Batería portátil" }, qty: 1, before: "09:45", total: 18, status: "picked" },
+      { id: 72, customer: "Alice B.", fullName: "Alice B.", items: { en: "Phone holder", es: "Soporte de móvil" }, qty: 1, before: "09:30", total: 6, status: "picked" },
+      { id: 71, customer: "Pietro A.", fullName: "Pietro A.", items: { en: "Cable repair", es: "Reparación de cable" }, qty: 1, before: "09:30", total: 6, status: "picked" }
     ];
 
     const DB_PRODUCTS = [
@@ -3708,7 +3692,7 @@
       orderQuery: "",
       selectedOrder: 78,
       productFilter: "all",
-      lastSync: "18:20",
+      lastSync: "09:38",
       syncedNow: false,
       reminder: false,
       promoTab: "social",
@@ -4347,6 +4331,66 @@
       resetChat();
       setLanguage("en");
     });
-  </script>
+  
+    // Desktop: shrink the hero phone just enough that the whole hero fits on screen
+    function fitHeroPhone() {
+      const phone = document.getElementById("hero-phone");
+      const header = document.querySelector("header.sticky");
+      if (!phone) return;
+      if (window.innerWidth < 1024) { phone.style.zoom = ""; return; }
+      const available = window.innerHeight - (header ? header.offsetHeight : 0) - 64;
+      const scale = Math.max(0.6, Math.min(1, available / 610));
+      phone.style.zoom = scale < 1 ? scale.toFixed(3) : "";
+    }
+
+    // Desktop: each nav section fills one screen; if its content is taller, scale it down to fit
+    function fitSections() {
+      const header = document.querySelector("header.sticky");
+      const available = window.innerHeight - (header ? header.offsetHeight : 0) - 64;
+      document.querySelectorAll(".fit-section .fit-inner").forEach((inner) => {
+        inner.style.zoom = "";
+        if (window.innerWidth < 1024) return;
+        const scale = available / inner.offsetHeight;
+        if (scale < 1) inner.style.zoom = Math.max(0.7, scale).toFixed(3);
+      });
+    }
+    // How it works: keep the text at full size and shrink only the video so the section fits
+    function fitHowVideo() {
+      const text = document.getElementById("how-text");
+      const frame = document.getElementById("how-video-frame");
+      const header = document.querySelector("header.sticky");
+      if (!text || !frame) return;
+      frame.style.maxWidth = "";
+      if (window.innerWidth < 1024) return;
+      // Space under the text, minus a minimum gap above and below the video
+      const available = window.innerHeight - (header ? header.offsetHeight : 0) - 32 - text.offsetHeight - 2 * 36;
+      const maxWidth = Math.max(420, (available - 26) * 16 / 9 + 26);
+      if (maxWidth < frame.offsetWidth) frame.style.maxWidth = Math.round(maxWidth) + "px";
+    }
+    // What drives us: keep text at full size; the photo takes whatever height is left (capped)
+    // What drives us: photo keeps 4:3; on short screens it is only cropped in height so the section fits
+    function fitCommunityPhoto() {
+      const photo = document.getElementById("community-photo");
+      const box = document.getElementById("community-photo-box");
+      const header = document.querySelector("header.sticky");
+      if (!photo || !box) return;
+      box.style.height = "";
+      if (window.innerWidth < 1024) return;
+      const frame = photo.offsetHeight - box.offsetHeight;
+      const available = window.innerHeight - (header ? header.offsetHeight : 0) - 64 - frame;
+      if (box.offsetHeight > available) box.style.height = Math.round(Math.max(320, available)) + "px";
+    }
+    window.addEventListener("resize", fitCommunityPhoto);
+    window.addEventListener("load", fitCommunityPhoto);
+    document.addEventListener("DOMContentLoaded", fitCommunityPhoto);
+    window.addEventListener("resize", fitHowVideo);
+    window.addEventListener("load", fitHowVideo);
+    document.addEventListener("DOMContentLoaded", fitHowVideo);
+    window.addEventListener("resize", fitSections);
+    window.addEventListener("load", fitSections);
+    document.addEventListener("DOMContentLoaded", fitSections);
+    window.addEventListener("resize", fitHeroPhone);
+    document.addEventListener("DOMContentLoaded", fitHeroPhone);
+    </script>
 </body>
 </html>
